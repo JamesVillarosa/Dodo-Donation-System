@@ -1,20 +1,21 @@
+import 'package:cmsc_23_project/pages/donors-view/UseComponents.dart';
 import 'package:flutter/material.dart';
 
-void main() {
-  runApp(const MainApp());
+
+void main(){
+  runApp(const MyApp());
 }
 
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
+// method to define theme data (for more organization of codes)
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return const MaterialApp(
-      home: Scaffold(
-        body: Center(
-          child: Text('Hello World!'),
-        ),
-      ),
+      title: 'How to use components',
+      home: ExampleComponents(), // main widget
     );
   }
 }
