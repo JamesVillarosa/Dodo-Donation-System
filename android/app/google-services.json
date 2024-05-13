@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "953564522138",
+    "project_id": "cmsc-23-project-2c90c",
+    "storage_bucket": "cmsc-23-project-2c90c.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:953564522138:android:7f82642805e86bc3872123",
+        "android_client_info": {
+          "package_name": "com.example.cmsc_23_project"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "953564522138-8g8j59smqi35qfsml7qk7s6norajqf45.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC9QBhZ1BGIqdEgsiz9_ocGxq4Zqp4WDds"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "953564522138-8g8j59smqi35qfsml7qk7s6norajqf45.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "953564522138-mm8bvdkvnnkt5u7a6ea12pdhgmk7m6s1.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.cmsc23Project"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
