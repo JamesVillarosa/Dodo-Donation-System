@@ -1,12 +1,12 @@
-import 'package:cmsc_23_project/api/auth_api.dart';
+import 'package:cmsc_23_project/api/user_auth_api.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
-class AuthProvider with ChangeNotifier {
+class UserAuthProvider with ChangeNotifier {
   late AuthApi authApi;
   late Stream<User?> userStream;
 
-  AuthProvider() {
+  UserAuthProvider() {
     authApi = AuthApi();
     fetchAuth();
   }
@@ -17,12 +17,12 @@ class AuthProvider with ChangeNotifier {
   }
 
   Future<void> signInWithGoogle() async {
-    final credential = await authApi.signInWithGoogle();
+    await authApi.signInWithGoogle();
     notifyListeners();
   }
 
   Future<void> linkGoogleWithEmailPassword(User? user, String email, String password) async {
-    final credential = await authApi.linkGoogleWithEmailPassword(user, email, password);
+    await authApi.linkGoogleWithEmailPassword(user, email, password);
     notifyListeners();
   }
 

@@ -1,4 +1,4 @@
-import 'package:cmsc_23_project/providers/auth_provider.dart';
+import 'package:cmsc_23_project/providers/user_auth_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:provider/provider.dart';
@@ -12,7 +12,7 @@ void main() async {
   runApp(
     MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (context) => AuthProvider()),
+        ChangeNotifierProvider(create: (context) => UserAuthProvider()),
       ],
       child: const MainApp(),
     ),
@@ -33,7 +33,7 @@ class MainApp extends StatelessWidget {
               ElevatedButton(
                 onPressed: () async {
                     if (context.mounted) {
-                      await context.read<AuthProvider>().signInWithGoogle();
+                      await context.read<UserAuthProvider>().signInWithGoogle();
                       //check if user exists in db and has a password.
 
                       //get user details from db
@@ -47,7 +47,7 @@ class MainApp extends StatelessWidget {
               ElevatedButton(
                 onPressed: () async {
                   if (context.mounted) {
-                    await context.read<AuthProvider>().signOut();
+                    await context.read<UserAuthProvider>().signOut();
                   }
                 },
                 child: const Text('Sign out'),
