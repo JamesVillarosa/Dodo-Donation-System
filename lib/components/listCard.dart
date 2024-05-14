@@ -1,0 +1,55 @@
+import 'package:flutter/material.dart';
+
+class CardList extends StatefulWidget {
+  const CardList({super.key, required this.donationTitle, required this.donationSubtitle});
+
+  final String donationTitle;
+  final String donationSubtitle;
+
+  @override
+  State<CardList> createState() => _CardListState();
+}
+
+class _CardListState extends State<CardList> {
+@override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Container(
+        width: 355,
+        decoration: BoxDecoration(
+          color: const Color(0xFF44CD7B),
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: ListTile(
+          leading: const Material(
+            shape: CircleBorder(),
+            color: Color(0xFFFFFFFF),
+            child: Padding(
+              padding: EdgeInsets.all(10.0), // Adjust the padding as needed
+              child: Icon(
+                Icons.volunteer_activism,
+                size: 35,
+              ),
+            ),
+          ),
+          title: Text(
+            widget.donationTitle,     // get the donation title
+            style: const TextStyle(
+              fontSize: 22,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          subtitle: Text(
+            widget.donationSubtitle,    // get the donation subtitle
+            style: const TextStyle(
+              color: Color(0xFF61677A),
+              fontSize: 16,
+              fontWeight: FontWeight.w500,
+              fontStyle: FontStyle.normal,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
