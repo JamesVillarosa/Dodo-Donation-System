@@ -25,6 +25,8 @@ class _DonationDriveState extends State<DonationDrive> {
               padding: const EdgeInsets.all(20.0),
               child: const Row(
                 children: [
+                  SizedBox(width: 5),
+
                   Text(
                     'Donation Drives',
                     style: TextStyle(
@@ -32,7 +34,9 @@ class _DonationDriveState extends State<DonationDrive> {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  Spacer(),
+
+                  SizedBox(width: 90),
+                  
                   Text(
                     'Filter',
                     style: TextStyle(
