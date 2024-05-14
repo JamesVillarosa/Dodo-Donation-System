@@ -33,7 +33,7 @@ class MainApp extends StatelessWidget {
               ElevatedButton(
                 onPressed: () async {
                     if (context.mounted) {
-                      final credential = await context.read<AuthProvider>().signInWithGoogle();
+                      await context.read<AuthProvider>().signInWithGoogle();
                       //check if user exists in db and has a password.
 
                       //get user details from db

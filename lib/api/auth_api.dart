@@ -2,7 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 class AuthApi {
-  Future<UserCredential?> signInWithGoogle() async {
+  Future<void> signInWithGoogle() async {
     try {
       final GoogleSignInAccount? googleUser = await GoogleSignIn().signIn();
       final GoogleSignInAuthentication? googleAuth = await googleUser?.authentication;
@@ -11,20 +11,18 @@ class AuthApi {
         idToken: googleAuth?.idToken,
       );
 
-      return await FirebaseAuth.instance.signInWithCredential(oAuthCredential);
+      await FirebaseAuth.instance.signInWithCredential(oAuthCredential);
     } on FirebaseAuthException catch (e) {
       print(e.code);
-      return null;
     }
   }
 
-  Future<UserCredential?> linkGoogleWithEmailPassword(User? user, email, String password) async {
+  Future<void> linkGoogleWithEmailPassword(User? user, email, String password) async {
     final emailPasswordCredential = EmailAuthProvider.credential(email: email, password: password);
     try {
-      return await user?.linkWithCredential(emailPasswordCredential);
+      await user?.linkWithCredential(emailPasswordCredential);
     } on FirebaseAuthException catch (e) {
       print(e.code);
-      return null;
     }
   }
 
