@@ -1,6 +1,5 @@
 import "package:cmsc_23_project/components/buttons.dart";
 import "package:cmsc_23_project/components/formField.dart";
-import "package:cmsc_23_project/components/navbar.dart";
 import "package:flutter/material.dart";
 
 

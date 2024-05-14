@@ -1,5 +1,4 @@
 import 'package:cmsc_23_project/components/navbar.dart';
-import 'package:cmsc_23_project/pages/exampleComponents/UseComponents.dart';
 import 'package:flutter/material.dart';
 
 
