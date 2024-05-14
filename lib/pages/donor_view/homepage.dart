@@ -1,4 +1,5 @@
 import 'package:cmsc_23_project/pages/donor_view/donation.dart';
+import 'package:cmsc_23_project/pages/donor_view/donationDrives.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 
@@ -135,10 +136,9 @@ class _DonorHomeState extends State<DonorHome> {
                       ),
                     ),
 
-      
                     const SizedBox(width: 5),
               
-                    //card for donation status
+                    //card for affiliated donation
                     GestureDetector(
                       onTap: () {
                         // navigate to other page when donor status is clicked
@@ -192,7 +192,7 @@ class _DonorHomeState extends State<DonorHome> {
       
                     const SizedBox(width: 5),
               
-                    //card for donation status
+                    //card for profile
                     GestureDetector(
                       onTap: () {
                         // navigate to other page when donor status is clicked
@@ -247,17 +247,10 @@ class _DonorHomeState extends State<DonorHome> {
                 ),
               ),
             ),
-          
-            ClipRRect(
-              borderRadius: const BorderRadius.only(
-                topLeft: Radius.circular(30.0),
-                topRight: Radius.circular(30.0),
-              ),
-              child: Container(
-                color: Colors.white,
-                height: MediaQuery.of(context).size.height - 300, // half of the page is white
-              ),
-            )
+
+            //donation drive list
+            const DonationDrive()
+
           ],
         ),
       ),
