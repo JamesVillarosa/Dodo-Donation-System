@@ -32,9 +32,14 @@ class MainApp extends StatelessWidget {
             children: [
               ElevatedButton(
                 onPressed: () async {
-                    final oAuthCredential = await context.read<AuthProvider>().createGoogleUser();
                     if (context.mounted) {
-                      final credential = await context.read<AuthProvider>().signInWithGoogle(oAuthCredential);
+                      final credential = await context.read<AuthProvider>().signInWithGoogle();
+                      //check if user exists in db and has a password.
+
+                      //get user details from db
+
+                      //link google and email password sign in
+                      //await context.read<AuthProvider>().linkGoogleWithEmailPassword(credential?.user, email, password);
                     }
                 },
                 child: const Text('Sign in with google'),

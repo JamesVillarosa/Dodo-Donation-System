@@ -16,14 +16,14 @@ class AuthProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  Future<OAuthCredential?> createGoogleUser() async {
-    final oAuthCredential = await authApi.createGoogleUser();
+  Future<UserCredential?> signInWithGoogle() async {
+    final credential = await authApi.signInWithGoogle();
     notifyListeners();
-    return oAuthCredential;
+    return credential;
   }
 
-  Future<UserCredential?> signInWithGoogle(OAuthCredential? oAuthCredential) async {
-    final credential = await authApi.signInWithGoogle(oAuthCredential);
+  Future<UserCredential?> linkGoogleWithEmailPassword(User? user, String email, String password) async {
+    final credential = await authApi.linkGoogleWithEmailPassword(user, email, password);
     notifyListeners();
     return credential;
   }
