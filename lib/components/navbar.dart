@@ -29,7 +29,7 @@ class _NavBarState extends State<NavigationPage> {
       ),
 
       bottomNavigationBar: Padding(
-        padding: const EdgeInsets.all(25),
+        padding: const EdgeInsets.all(30),
         child: Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(30),
@@ -59,9 +59,9 @@ class _NavBarState extends State<NavigationPage> {
               currentIndex: pageIndex, // update the button being selected
             
               items: const [
-                BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
-                BottomNavigationBarItem(icon: Icon(Icons.star), label: "Donate"),
-                BottomNavigationBarItem(icon: Icon(Icons.person), label: "Account")
+                BottomNavigationBarItem(icon: Icon(IconData(0xf7f5, fontFamily: 'MaterialIcons')), label: "Home"),
+                BottomNavigationBarItem(icon: Icon(IconData(0xf01d4, fontFamily: 'MaterialIcons')), label: "Donate"),
+                BottomNavigationBarItem(icon: Icon(IconData(0xf522, fontFamily: 'MaterialIcons')), label: "Account")
               ],),
           ),
         ),),);}}

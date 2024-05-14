@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cmsc_23_project/pages/donor_view/donation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 
@@ -14,154 +14,253 @@ class _DonorHomeState extends State<DonorHome> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFF23BE61),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const SizedBox(height: 100),
-
-          const Padding(
-            padding: EdgeInsets.fromLTRB(25, 0, 0, 0),
-            child: Text(
-                'Hi, User!',
+      body: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SizedBox(height: 100),
+      
+            const Padding(
+              padding: EdgeInsets.fromLTRB(25, 0, 0, 0),
+              child: Text(
+                  'Hi, User!',
+                  style: TextStyle(
+                    color: Color(0xFFFFFFFF),
+                    fontWeight: FontWeight.bold,
+                    fontSize: 50,
+                  ),
+              ),
+            ),  
+            const Padding(
+              padding: EdgeInsets.fromLTRB(25, 0, 25, 0),
+              child: Text(
+                'Welcome to the App Name!',
                 style: TextStyle(
-                  color: Color(0xFF3D3B40),
-                  fontWeight: FontWeight.bold,
-                  fontSize: 50,
+                  color: Color(0xFFFFFFFF),
+                  fontStyle: FontStyle.italic,
                 ),
-            ),
-          ),  
-          const Padding(
-            padding: EdgeInsets.fromLTRB(25, 0, 25, 0),
-            child: Text(
-              'Welcome to the App Name!',
-              style: TextStyle(
-                color: Color(0xFF3D3B40),
-                fontStyle: FontStyle.italic,
               ),
             ),
-          ),
-
-          const SizedBox(height: 30),
-
-          const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 25.0),
-            child: Text(
-              'Shorcuts',
-              style: TextStyle(
-                color: Color(0xFF3D3B40),
-                fontWeight: FontWeight.bold
-              ),
-            ),
-          ),
-
-
-          //cards for shortcuts
-          Padding(
-            padding: const EdgeInsets.fromLTRB(25, 0, 25, 0),
-            child: SizedBox(
-              height: 200,
-              child: ListView(
-                scrollDirection: Axis.horizontal,
+      
+            const SizedBox(height: 30),
+      
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 25.0),
+              child: Row(
                 children: [
-    
-                  Card(
-                    child: Container(
-                      margin: const EdgeInsets.all(15),
-                      child: const Column(
-                         mainAxisAlignment: MainAxisAlignment.center,
-                         crossAxisAlignment: CrossAxisAlignment.center,
-                         children: [
-                          SizedBox(
-                            height: 70,
-                            width: 120,
-                            child: Icon(
-                              IconData(0xe4f8, fontFamily: 'MaterialIcons'),
-                            ),
-                          ),
-                          SizedBox(height: 10),
-                          Text(
-                            'Donation Status'
-                          )
-                         ],
-                      ),
+                  SizedBox(width: 5),
+                  Text(
+                    'Shortcuts',
+                    style: TextStyle(
+                      color: Color(0xFF3D3B40),
+                      fontWeight: FontWeight.bold
                     ),
                   ),
-    
-    
-    
-                  const SizedBox(width: 5),
-            
-                  Card(
-                    child: Container(
-                      margin: const EdgeInsets.all(15),
-                      child: const Column(
-                         mainAxisAlignment: MainAxisAlignment.center,
-                         crossAxisAlignment: CrossAxisAlignment.center,
-                         children: [
-                          SizedBox(
-                            height: 70,
-                            width: 120,
-                            child: Icon(
-                              IconData(0xf637, fontFamily: 'MaterialIcons')
-                            ),
-                          ),
-                          SizedBox(height: 10),
-            
-                          Text(
-                            'Affiliated Donation'
-                          )
-                         ],
-                      ),
+
+                  SizedBox(width: 200),
+
+                  Text(
+                    'See all',
+                    style: TextStyle(
+                      color: Color(0xFF3D3B40),
+                      fontWeight: FontWeight.bold
                     ),
                   ),
-    
-                  const SizedBox(width: 5),
-            
-                  Card(
-                    child: Container(
-                      margin: const EdgeInsets.all(15),
-                      child: const Column(
-                         mainAxisAlignment: MainAxisAlignment.center,
-                         crossAxisAlignment: CrossAxisAlignment.center,
-                         children: [
-                          SizedBox(
-                            height: 70,
-                            width: 120,
-                            child: Icon(
-                              IconData(0xf0870, fontFamily: 'MaterialIcons')
-                            ),
-                          ),
-                          SizedBox(height: 10),
-            
-                          Text(
-                            'Account'
-                          )
-                         ],
-                      ),
-                    ),
-                  )
-            
-            
+
+                  Icon(
+                    Icons.navigate_next,
+                  ),
                 ],
               ),
             ),
-          ),
-        
-          Expanded(
-            child: ClipRRect(
-              borderRadius: const BorderRadius.only(
-              topLeft: Radius.circular(30.0),
-              topRight: Radius.circular(30.0),
-            ),
-              child: Container(
-                color: Colors.white 
+      
+            // Cards for shortcuts
+            Padding(
+              padding: const EdgeInsets.fromLTRB(25, 0, 25, 0),
+              child: SizedBox(
+                height: 103,
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  children: [
+
+                    //card for donation status
+                    GestureDetector(
+                      onTap: () {
+                        // navigate to other page when donor status is clicked
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => const DonorDonate()),
+                        );
+                      },
+                      child: Card(
+                        child: Padding(
+                          padding: const EdgeInsets.all(20.0), // Padding around the Card content
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start, // Align children at the start (top)
+                            children: [
+                              Ink(
+                                decoration: ShapeDecoration(
+                                  color: const Color(0xFF44CD7B),
+                                  shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(20.0),
+                                  ),
+                                  
+                                ),
+                                child: const Padding(
+                                  padding: EdgeInsets.symmetric(horizontal: 10), // Padding inside the Ink widget
+                                  child: Center(
+                                    child: Icon(
+                             
+                                      Icons.pending_actions,
+                      
+                                      color: Colors.white,
+                                      size: 30.0,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                      
+                              const SizedBox(width: 12.0), // Space between the icon and the text
+                              
+                              const Column(
+                                crossAxisAlignment: CrossAxisAlignment.start, // Align text to the start (left)
+                                children: [
+                                  Text('Donation', style: TextStyle(fontSize: 20.0, fontWeight: FontWeight.bold)), // First line of text
+                                  Text('Status', style: TextStyle(fontSize: 18.0, fontWeight: FontWeight.bold)), // Second line of text
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+
+      
+                    const SizedBox(width: 5),
+              
+                    //card for donation status
+                    GestureDetector(
+                      onTap: () {
+                        // navigate to other page when donor status is clicked
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => const DonorDonate()),
+                        );
+                      },
+                      child: Card(
+                        child: Padding(
+                          padding: const EdgeInsets.all(20.0), // Padding around the Card content
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start, // Align children at the start (top)
+                            children: [
+                              Ink(
+                                decoration: ShapeDecoration(
+                                  color: const Color(0xFF44CD7B),
+                                  shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(20.0),
+                                  ),
+                                  
+                                ),
+                                child: const Padding(
+                                  padding: EdgeInsets.symmetric(horizontal: 10), // Padding inside the Ink widget
+                                  child: Center(
+                                    child: Icon(
+                             
+                                      Icons.stream,
+                      
+                                      color: Colors.white,
+                                      size: 30.0,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                      
+                              const SizedBox(width: 12.0), // Space between the icon and the text
+                              
+                              const Column(
+                                crossAxisAlignment: CrossAxisAlignment.start, // Align text to the start (left)
+                                children: [
+                                  Text('Affiliated', style: TextStyle(fontSize: 20.0, fontWeight: FontWeight.bold)), // First line of text
+                                  Text('Donation', style: TextStyle(fontSize: 18.0, fontWeight: FontWeight.bold)), // Second line of text
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+      
+                    const SizedBox(width: 5),
+              
+                    //card for donation status
+                    GestureDetector(
+                      onTap: () {
+                        // navigate to other page when donor status is clicked
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => const DonorDonate()),
+                        );
+                      },
+                      child: Card(
+                        child: Padding(
+                          padding: const EdgeInsets.all(20.0), // Padding around the Card content
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start, // Align children at the start (top)
+                            children: [
+                              Ink(
+                                decoration: ShapeDecoration(
+                                  color: const Color(0xFF44CD7B),
+                                  shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(20.0),
+                                  ),
+                                  
+                                ),
+                                child: const Padding(
+                                  padding: EdgeInsets.symmetric(horizontal: 10), // Padding inside the Ink widget
+                                  child: Center(
+                                    child: Icon(
+                             
+                                      Icons.person,
+                      
+                                      color: Colors.white,
+                                      size: 30.0,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                      
+                              const SizedBox(width: 12.0), // Space between the icon and the text
+                              
+                              const Column(
+                                crossAxisAlignment: CrossAxisAlignment.start, // Align text to the start (left)
+                                children: [
+                                  Text('Account', style: TextStyle(fontSize: 20.0, fontWeight: FontWeight.bold)), // First line of text
+                                  Text('Profile', style: TextStyle(fontSize: 18.0, fontWeight: FontWeight.bold)), // Second line of text
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
-          )
-        ],
-
-        
-      )
+          
+            ClipRRect(
+              borderRadius: const BorderRadius.only(
+                topLeft: Radius.circular(30.0),
+                topRight: Radius.circular(30.0),
+              ),
+              child: Container(
+                color: Colors.white,
+                height: MediaQuery.of(context).size.height - 300, // half of the page is white
+              ),
+            )
+          ],
+        ),
+      ),
     );
   }
 }
