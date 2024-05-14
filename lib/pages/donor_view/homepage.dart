@@ -23,6 +23,9 @@ class _DonorHomeState extends State<DonorHome> {
       
             const Padding(
               padding: EdgeInsets.fromLTRB(25, 0, 0, 0),
+
+              //backend needed here
+              //display the name of the user
               child: Text(
                   'Hi, User!',
                   style: TextStyle(
@@ -76,6 +79,7 @@ class _DonorHomeState extends State<DonorHome> {
             ),
       
             // Cards for shortcuts
+            // no backend needed here hehe
             Padding(
               padding: const EdgeInsets.fromLTRB(25, 0, 25, 0),
               child: SizedBox(
@@ -249,7 +253,7 @@ class _DonorHomeState extends State<DonorHome> {
             ),
 
             //donation drive list
-            const DonationDrive()
+            const DonationDrive() // driveList.dart
 
           ],
         ),

@@ -1,3 +1,4 @@
+import 'package:cmsc_23_project/components/driveList.dart';
 import 'package:flutter/material.dart';
 
 class DonationDrive extends StatefulWidget {
@@ -36,7 +37,9 @@ class _DonationDriveState extends State<DonationDrive> {
                   ),
 
                   SizedBox(width: 90),
-                  
+
+
+                  //filter should be able to filter donation by org name (?)
                   Text(
                     'Filter',
                     style: TextStyle(
@@ -49,7 +52,23 @@ class _DonationDriveState extends State<DonationDrive> {
                 ],
               ),
             ),
-            // Add more widgets here if needed
+
+
+            // make it a loop na lang for each donation drives pag sa backend na
+            // para di na gagawa ng gagawa ng instance ng DonationList
+            // may component naman na
+            //constant icon
+            const DonationList(
+              donationTitle: "Donation Drive Name",
+              donationSubtitle: "Organization Name that spearheaded the donation dive",
+            ),
+
+            const SizedBox(height: 15),
+
+            const DonationList(
+              donationTitle: "Donation Drive Name",
+              donationSubtitle: "Organization Name that spearheaded the donation dive",
+            )
           ],
         ),
       ),
