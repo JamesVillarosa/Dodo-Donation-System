@@ -1,5 +1,4 @@
-import 'package:cmsc_23_project/components/navbar.dart';
-import 'package:cmsc_23_project/pages/exampleComponents/UseComponents.dart';
+import 'package:cmsc_23_project/pages/donor_view/homepage.dart';
 import 'package:flutter/material.dart';
 
 
@@ -16,7 +15,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return const MaterialApp(
       title: 'How to use components',
-      home: NavigationPage(), // main widget
+      home: ExampleComponents(), // main widget
     );
   }
 }
