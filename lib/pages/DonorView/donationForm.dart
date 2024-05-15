@@ -9,11 +9,11 @@ class DonationForm extends StatefulWidget {
 }
 
 class _DonationFormState extends State<DonationForm> {
-  bool checkboxFood = false;
-  bool checkboxClothes = false;
-  bool checkboxCash = false;
-  bool checkboxNecessities = false;
-   final otherDonationController = TextEditingController();
+
+  // initialization of empty set where the selected item to donate will be stored
+  final Set<String> selectedItems = {};
+
+  final otherDonationController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -64,10 +64,10 @@ class _DonationFormState extends State<DonationForm> {
                       donationIcon(
                         icon: Icons.fastfood,
                         label: 'Food',
-                        isSelected: checkboxFood,
+                        isSelected: selectedItems.contains('Food'),
                         onTap: () {
                           setState(() {
-                            checkboxFood = !checkboxFood;
+                            toggleSelection('Food'); // add food to set if toggled
                           });
                         },
                       ),
@@ -75,10 +75,10 @@ class _DonationFormState extends State<DonationForm> {
                       donationIcon(
                         icon: Icons.checkroom,
                         label: 'Clothes',
-                        isSelected: checkboxClothes,
-                        onTap: () {
+                        isSelected: selectedItems.contains('Clothes'),
+                        onTap: () { // toggle the "checkbox" as selected
                           setState(() {
-                            checkboxClothes = !checkboxClothes;
+                            toggleSelection('Clothes'); // add clothes to set
                           });
                         },
                       ),
@@ -86,10 +86,10 @@ class _DonationFormState extends State<DonationForm> {
                       donationIcon(
                         icon: Icons.payments,
                         label: 'Cash',
-                        isSelected: checkboxCash,
+                        isSelected: selectedItems.contains('Cash'),
                         onTap: () {
                           setState(() {
-                            checkboxCash = !checkboxCash;
+                            toggleSelection('Cash');
                           });
                         },
                       ),
@@ -97,10 +97,10 @@ class _DonationFormState extends State<DonationForm> {
                       donationIcon(
                         icon: Icons.medical_services,
                         label: 'Necessities',
-                        isSelected: checkboxNecessities,
+                        isSelected: selectedItems.contains('Necessities'),
                         onTap: () {
                           setState(() {
-                            checkboxNecessities = !checkboxNecessities;
+                            toggleSelection('Necessities');
                           });
                         },
                       ),
@@ -149,51 +149,55 @@ class _DonationFormState extends State<DonationForm> {
     );
   }
 
-  //checkbox for items to donate
+  // add the toggled donation item to the list
+  void toggleSelection(String item) {
+    if (selectedItems.contains(item)) { // checks if item is on the set
+      selectedItems.remove(item); // if "checkbox" unselected it remove the item from the list
+    } else {
+      selectedItems.add(item);
+    }
+  }
 
-  Widget donationIcon({
-    required IconData icon,
-    required String label,
-    required bool isSelected,
-    required void Function() onTap,
+  //make shift checkbox for items to donate
+ Widget donationIcon({
+  required IconData icon,
+  required String label,
+  required bool isSelected,
+  required void Function() onTap,
   }) {
-
     return GestureDetector(
       onTap: onTap,
-
       child: Column(
         children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(0, 0, 0, 0),
-            child: Material(//wrapped with material para mag render yung bg
-              child: Ink( // background of the icons
-                decoration: ShapeDecoration(
-                  color: const Color(0xFFC7C8CC),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10.0),
-                  ),
+          Material(
+            child: Ink(
+              decoration: ShapeDecoration(
+                color: isSelected ? Colors.green : const Color(0xFFC7C8CC), // change background color based on selection
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10.0),
                 ),
-
-                child: Padding(
-                  padding: const EdgeInsets.all(5),
-                  child: Icon(
-                    icon, //accepts icon param
-                    color: isSelected ? const Color(0xFF44CD7B) : const Color(0xFFFFFFFF),
-                    size: 70.0,
-                  ),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(5),
+                child: Icon(
+                  icon,
+                  color:const Color(0xFFFFFFFF),
+                  size: 70.0,
                 ),
-
               ),
             ),
           ),
           const SizedBox(height: 5.0),
-          Text(label, // accept text param
-          style: TextStyle(
+          Text(
+            label,
+            style: TextStyle(
               fontSize: 15,
-              color: isSelected ? Colors.green : Colors.grey,
-          ),),
+              color: isSelected ? Colors.green : Colors.grey, //change  text color
+            ),
+          ),
         ],
       ),
     );
   }
+
 }
