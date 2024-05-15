@@ -172,7 +172,7 @@ class _DonationFormState extends State<DonationForm> {
           Material(
             child: Ink(
               decoration: ShapeDecoration(
-                color: isSelected ? Colors.green : const Color(0xFFC7C8CC), // change background color based on selection
+                color: isSelected ? const Color(0xFF23BE61) : const Color(0xFFC7C8CC), // change background color based on selection
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10.0),
                 ),
@@ -192,7 +192,7 @@ class _DonationFormState extends State<DonationForm> {
             label,
             style: TextStyle(
               fontSize: 15,
-              color: isSelected ? Colors.green : Colors.grey, //change  text color
+              color: isSelected ? const Color(0xFF23BE61) : Colors.grey, //change  text color
             ),
           ),
         ],
