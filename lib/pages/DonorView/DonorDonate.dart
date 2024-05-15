@@ -1,6 +1,10 @@
+import 'package:cmsc_23_project/components/backArrow.dart';
+import 'package:cmsc_23_project/components/navbar.dart';
 import 'package:cmsc_23_project/pages/DonorView/donationForm.dart';
+import 'package:cmsc_23_project/pages/DonorView/homepage/DonorHomepage.dart';
 import 'package:cmsc_23_project/pages/DonorView/homepage/donationDrives.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 class DonorDonate extends StatefulWidget {
   const DonorDonate({super.key});
@@ -18,7 +22,13 @@ class _DonorDonateState extends State<DonorDonate> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(height: 100),
+            SizedBox(height: 80),
+
+            BackArrow(pageToNavigate: NavigationPage()),
+
+
+            SizedBox(height: 20),
+            
       
             Padding(
               padding: EdgeInsets.fromLTRB(25, 0, 0, 0),
@@ -26,18 +36,20 @@ class _DonorDonateState extends State<DonorDonate> {
               //backend needed here
               //display the name of the user
               child: Text(
-                  'Hi, User!',
+                  'Donation Drive Name',
                   style: TextStyle(
                     color: Color(0xFFFFFFFF),
                     fontWeight: FontWeight.bold,
-                    fontSize: 50,
+                    fontSize: 30,
                   ),
               ),
             ),  
+
+
             Padding(
               padding: EdgeInsets.fromLTRB(25, 0, 25, 0),
               child: Text(
-                'Welcome to the App Name!',
+                'donation drive description',
                 style: TextStyle(
                   color: Color(0xFFFFFFFF),
                   fontStyle: FontStyle.italic,
@@ -46,36 +58,6 @@ class _DonorDonateState extends State<DonorDonate> {
             ),
       
             SizedBox(height: 30),
-      
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 25.0),
-              child: Row(
-                children: [
-                  SizedBox(width: 5),
-                  Text(
-                    'Shortcuts',
-                    style: TextStyle(
-                      color: Color(0xFF3D3B40),
-                      fontWeight: FontWeight.bold
-                    ),
-                  ),
-
-                  SizedBox(width: 200),
-
-                  Text(
-                    'See all',
-                    style: TextStyle(
-                      color: Color(0xFF3D3B40),
-                      fontWeight: FontWeight.bold
-                    ),
-                  ),
-
-                  Icon(
-                    Icons.navigate_next,
-                  ),
-                ],
-              ),
-            ),
       
 
             //donation forms

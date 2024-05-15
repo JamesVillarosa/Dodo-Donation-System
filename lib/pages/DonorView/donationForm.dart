@@ -55,21 +55,7 @@ class _DonationFormState extends State<DonationForm> {
             ),
 
 
-            // make it a loop na lang for each donation drives pag sa backend na
-            // para di na gagawa ng gagawa ng instance ng DonationList
-            // may component naman na
-            //constant icon
-            const DonationList(
-              donationTitle: "Donation Drive Name",
-              donationSubtitle: "Organization Name that spearheaded the donation dive",
-            ),
 
-            const SizedBox(height: 15),
-
-            const DonationList(
-              donationTitle: "Donation Drive Name",
-              donationSubtitle: "Organization Name that spearheaded the donation dive",
-            )
           ],
         ),
       ),

@@ -18,7 +18,7 @@ class _DonorHomeState extends State<DonorHome> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SizedBox(height: 100),
+            const SizedBox(height: 70),
       
             const Padding(
               padding: EdgeInsets.fromLTRB(25, 0, 0, 0),
