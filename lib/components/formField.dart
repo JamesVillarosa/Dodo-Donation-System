@@ -17,7 +17,7 @@ class CustomFormField extends StatelessWidget {
     return SizedBox(
       height: 40, // width of the form field
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 25),
+        padding: const EdgeInsets.symmetric(horizontal: 10),
         child: TextField(
           //textAlign: TextAlign.center,
           controller: controller,
