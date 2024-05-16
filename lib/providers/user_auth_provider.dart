@@ -18,9 +18,11 @@ class UserAuthProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> signInWithGoogle() async {
-    await authApi.signInWithGoogle();
+  Future<UserCredential?> signInWithGoogle() async {
+    final credential = await authApi.signInWithGoogle();
+    fetchAuth();
     notifyListeners();
+    return credential;
   }
 
   Future<void> linkGoogleWithEmailPassword(User? user, String email, String password) async {
@@ -30,6 +32,7 @@ class UserAuthProvider with ChangeNotifier {
 
   Future<void> signIn(String email, String password) async {
     await authApi.signIn(email, password);
+    fetchAuth();
     notifyListeners();
   }
 
@@ -40,6 +43,7 @@ class UserAuthProvider with ChangeNotifier {
 
   Future<void> signOut() async {
     await authApi.signOut();
+    fetchAuth();
     notifyListeners();
   }
 }
