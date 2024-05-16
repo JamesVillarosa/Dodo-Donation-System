@@ -1,55 +1,56 @@
+import 'package:cmsc_23_project/components/buttons.dart';
 import 'package:cmsc_23_project/components/formField.dart';
 import 'package:flutter/material.dart';
-import 'package:group_button/group_button.dart';
 
 class DonationForm extends StatefulWidget {
-  const DonationForm({super.key});
+  final void Function(String view) onNext;
+
+  const DonationForm({required this.onNext, Key? key}) : super(key: key);
 
   @override
   State<DonationForm> createState() => _DonationFormState();
 }
 
 class _DonationFormState extends State<DonationForm> {
-
-  // initialization of empty set where the selected item to donate will be stored
   final Set<String> selectedItems = {};
 
   final otherDonationController = TextEditingController();
   final weightController = TextEditingController();
-  String? _selectedTransportService; // value of selected transport service will be stored here
+  String? _selectedTransportService;
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: ClipRRect(
-        borderRadius: const BorderRadius.only(
-          topLeft: Radius.circular(30.0),
-          topRight: Radius.circular(30.0),
-        ),
-        child: Container(
-          color: Colors.white,
-          height: MediaQuery.of(context).size.height - 300,
-          child: Column(
-            children: [
-              Container(
-                color: Colors.white,
-                width: 900,
-                padding: const EdgeInsets.all(20.0),
+    return ClipRRect(
+      borderRadius: const BorderRadius.only(
+        topLeft: Radius.circular(30.0),
+        topRight: Radius.circular(30.0),
+      ),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          return Container(
+            width: 900,
+            height: 1000,
+            color: Colors.white,
+            child: SingleChildScrollView(
+              child: Padding(
+                padding: const EdgeInsets.all(20),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     const SizedBox(width: 5),
-      
+
+
                     const Text(
-                      'Donation Item*', // check box and should be required
+                      'Donation Item*',
                       style: TextStyle(
                         fontSize: 20.0,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-      
+
                     const SizedBox(width: 5),
-      
+
+                    
                     const Text(
                       'check items that you wish to donate',
                       style: TextStyle(
@@ -59,9 +60,11 @@ class _DonationFormState extends State<DonationForm> {
                         fontStyle: FontStyle.italic,
                       ),
                     ),
-      
+
+
                     const SizedBox(height: 15),
-      
+
+                    //checkbox
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
@@ -71,22 +74,20 @@ class _DonationFormState extends State<DonationForm> {
                           isSelected: selectedItems.contains('Food'),
                           onTap: () {
                             setState(() {
-                              toggleSelection('Food'); // add food to set if toggled
+                              toggleSelection('Food');
                             });
                           },
                         ),
-                        
                         donationIcon(
                           icon: Icons.checkroom,
                           label: 'Clothes',
                           isSelected: selectedItems.contains('Clothes'),
-                          onTap: () { // toggle the "checkbox" as selected
+                          onTap: () {
                             setState(() {
-                              toggleSelection('Clothes'); // add clothes to set
+                              toggleSelection('Clothes');
                             });
                           },
                         ),
-      
                         donationIcon(
                           icon: Icons.payments,
                           label: 'Cash',
@@ -97,7 +98,6 @@ class _DonationFormState extends State<DonationForm> {
                             });
                           },
                         ),
-      
                         donationIcon(
                           icon: Icons.medical_services,
                           label: 'Necessities',
@@ -110,11 +110,11 @@ class _DonationFormState extends State<DonationForm> {
                         ),
                       ],
                     ),
-      
+
                     const SizedBox(height: 10),
-      
+
                     const Padding(
-                      padding: EdgeInsets.fromLTRB(15,0,0,0),
+                      padding: EdgeInsets.fromLTRB(15, 0, 0, 0),
                       child: Text(
                         'others (please specify):',
                         style: TextStyle(
@@ -124,30 +124,33 @@ class _DonationFormState extends State<DonationForm> {
                         ),
                       ),
                     ),
-      
+
                     const SizedBox(height: 10),
-      
+
                     CustomFormField(
-                      controller: otherDonationController , 
-                      hintText: 'Specify what you want to donate', 
-                      obscureText: false
+                      controller: otherDonationController,
+                      hintText: 'Specify what you want to donate',
+                      obscureText: false,
                     ),
-      
+
                     const SizedBox(height: 20),
-      
+
+
                     const Text(
-                      'Transport Service:*', // check box and should be required
+                      'Transport Service:*',
                       style: TextStyle(
                         fontSize: 20.0,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-      
+
+
                     const SizedBox(height: 5),
-      
-                    DropdownButtonFormField( 
+
+
+                    DropdownButtonFormField(
                       value: _selectedTransportService,
-                      items: <String>['Pick-up', 'Drop-off'] 
+                      items: <String>['Pick-up', 'Drop-off']
                           .map<DropdownMenuItem<String>>((String value) {
                         return DropdownMenuItem<String>(
                           value: value,
@@ -156,57 +159,60 @@ class _DonationFormState extends State<DonationForm> {
                       }).toList(),
                       onChanged: (String? newValue) {
                         setState(() {
-                          _selectedTransportService = newValue; // update selected value
+                          _selectedTransportService = newValue;
                         });
                       },
                       decoration: InputDecoration(
-                        contentPadding: const EdgeInsets.symmetric(vertical: 5.0, horizontal: 10.0),
+                        contentPadding:
+                            const EdgeInsets.symmetric(vertical: 5.0, horizontal: 10.0),
                         enabledBorder: OutlineInputBorder(
                           borderSide: const BorderSide(color: Color(0xFF23BE61)),
                           borderRadius: BorderRadius.circular(10.0),
                         ),
                         focusedBorder: const OutlineInputBorder(
-                          borderSide: BorderSide(color:Color(0xFF23BE61)),
+                          borderSide: BorderSide(color: Color(0xFF23BE61)),
                         ),
                         fillColor: const Color(0xFFFFFFFF),
                         filled: true,
                       ),
                     ),
-      
+
                     const SizedBox(height: 20),
-      
+
                     Row(
                       children: [
                         const Text(
-                          'Weight:*', // should be required
+                          'Weight:*',
                           style: TextStyle(
                             fontSize: 20.0,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
-      
                         Expanded(
                           child: CustomFormField(
-                            controller: weightController , 
-                            hintText: 'Enter weight in kg/lbs', 
-                            obscureText: false
+                            controller: weightController,
+                            hintText: 'Enter weight in kg/lbs',
+                            obscureText: false,
                           ),
                         ),
                       ],
                     ),
-      
+
+
                     const SizedBox(height: 20),
-      
+
                     const Text(
-                      'Photo of items to donate', // check box and should be required
+                      'Please upload photo of items to donate',
                       style: TextStyle(
                         fontSize: 12.0,
                         fontWeight: FontWeight.normal,
                       ),
                     ),
-      
+
+                    
                     const SizedBox(height: 5),
-      
+
+
                     SizedBox(
                       width: double.infinity,
                       child: Container(
@@ -215,7 +221,7 @@ class _DonationFormState extends State<DonationForm> {
                           borderRadius: BorderRadius.circular(10.0),
                         ),
                         padding: const EdgeInsets.all(10.0),
-                        child: Center(
+                        child: const Center(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
@@ -227,35 +233,47 @@ class _DonationFormState extends State<DonationForm> {
                         ),
                       ),
                     ),
-      
-      
-      
-      
+
+
+                    const SizedBox(height: 20),
+
+
+                    CustomButton(
+                      onTap: () {
+                        if (_selectedTransportService == 'Pick-up') {
+                          widget.onNext('pickUp');
+                        } else {
+                          widget.onNext('dropOff');
+                        }
+                      },
+                      text: 'NEXT',
+                    ),
+
+
+                    const SizedBox(height: 200),
                   ],
                 ),
               ),
-            ],
-          ),
-        ),
+            ),
+          );
+        },
       ),
     );
   }
 
-  // add the toggled donation item to the list
   void toggleSelection(String item) {
-    if (selectedItems.contains(item)) { // checks if item is on the set
-      selectedItems.remove(item); // if "checkbox" unselected it remove the item from the list
+    if (selectedItems.contains(item)) {
+      selectedItems.remove(item);
     } else {
       selectedItems.add(item);
     }
   }
 
-  //make shift checkbox for items to donate
- Widget donationIcon({
-  required IconData icon,
-  required String label,
-  required bool isSelected,
-  required void Function() onTap,
+  Widget donationIcon({
+    required IconData icon,
+    required String label,
+    required bool isSelected,
+    required VoidCallback onTap,
   }) {
     return GestureDetector(
       onTap: onTap,
@@ -264,7 +282,7 @@ class _DonationFormState extends State<DonationForm> {
           Material(
             child: Ink(
               decoration: ShapeDecoration(
-                color: isSelected ? const Color(0xFF23BE61) : const Color(0xFFC7C8CC), // change background color based on selection
+                color: isSelected ? const Color(0xFF23BE61) : const Color(0xFFC7C8CC),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10.0),
                 ),
@@ -273,7 +291,7 @@ class _DonationFormState extends State<DonationForm> {
                 padding: const EdgeInsets.all(5),
                 child: Icon(
                   icon,
-                  color:const Color(0xFFFFFFFF),
+                  color: const Color(0xFFFFFFFF),
                   size: 70.0,
                 ),
               ),
@@ -284,12 +302,11 @@ class _DonationFormState extends State<DonationForm> {
             label,
             style: TextStyle(
               fontSize: 15,
-              color: isSelected ? const Color(0xFF23BE61) : Colors.grey, //change  text color
+              color: isSelected ? const Color(0xFF23BE61) : Colors.grey,
             ),
           ),
         ],
       ),
     );
   }
-
 }

@@ -134,6 +134,8 @@ class _DonationDriveState extends State<DonationDrive> {
                     donationTitle: "Donation Drive Name",
                     donationSubtitle: "Organization Name that spearheaded the donation dive",
                   ),
+
+                  const SizedBox(height: 200),
                 ],
               ),
             ),
