@@ -35,7 +35,9 @@ class _DonationSuccessState extends State<DonationSuccess> {
                   color: Colors.white,
                 ),
               ),
+              
               const SizedBox(height: 10),
+
               const Text(
                 'Your donation has been recorded.\nYour support makes a huge impact.',
                 textAlign: TextAlign.center,
@@ -45,6 +47,8 @@ class _DonationSuccessState extends State<DonationSuccess> {
                 ),
               ),
               const SizedBox(height: 30),
+
+
               CustomButton(
                 onTap: () {
                   Navigator.pushReplacement(
@@ -56,6 +60,8 @@ class _DonationSuccessState extends State<DonationSuccess> {
                 color: Colors.white, // Make the button white
                 textColor: const Color(0xFF23BE61), // Make the text green
               ),
+
+
             ],
           ),
         ),

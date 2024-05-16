@@ -1,5 +1,6 @@
 import 'package:cmsc_23_project/components/buttons.dart';
-import 'package:cmsc_23_project/pages/donorDonates/donationSuccess.dart';
+import 'package:cmsc_23_project/pages/DonorView/donorDonates/DonorDonate.dart';
+import 'package:cmsc_23_project/pages/DonorView/donorDonates/donationSuccess.dart';
 import 'package:flutter/material.dart';
 import 'package:table_calendar/table_calendar.dart';
 

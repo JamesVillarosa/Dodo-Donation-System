@@ -3,6 +3,7 @@ import 'package:cmsc_23_project/components/navbar.dart';
 import 'package:cmsc_23_project/pages/DonorView/donorDonates/addressForm.dart';
 import 'package:cmsc_23_project/pages/DonorView/donorDonates/dateTime.dart';
 import 'package:cmsc_23_project/pages/DonorView/donorDonates/donationForm.dart';
+import 'package:cmsc_23_project/pages/DonorView/donorDonates/qrPage.dart';
 import 'package:flutter/material.dart';
 
 class DonorDonate extends StatefulWidget {
@@ -29,7 +30,7 @@ class _DonorDonateState extends State<DonorDonate> {
       case 'pickUp':   
         return FormAddress(onNext: _navigateTo);     // if user chooses pick-up, this should appear when next is clicked
       case 'dropOff':
-        return const DateAndTime(); // otherwise this
+        return const SaveQRPage(); // otherwise this directed to qr code
       case 'form':    // form == donationForm (items to donate etc.)
       default:
         return DonationForm(onNext: _navigateTo);
