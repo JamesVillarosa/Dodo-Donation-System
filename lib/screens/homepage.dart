@@ -15,10 +15,8 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
-    Stream<User?> uStream = context.watch<UserAuthProvider>().userStream;
-
     return StreamBuilder( // If user is still not logged in, LoginPage will be shown
-      stream: uStream,
+      stream: FirebaseAuth.instance.authStateChanges(),
       builder: (context, snapshot) {
         if (snapshot.hasError) {
           return Center(

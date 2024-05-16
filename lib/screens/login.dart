@@ -71,17 +71,9 @@ class _LoginPageState extends State<LoginPage> {
       padding: const EdgeInsets.symmetric(vertical: 16.0),
       child: ElevatedButton(
         onPressed: () async {
-          if (context.mounted) {
-              UserCredential? credential = await context.read<UserAuthProvider>().signInWithGoogle();
-              //check if user exists in db and has a password.
-
-              //get user details from db
-
-              //link google and email password sign in
-              await context.read<UserAuthProvider>().linkGoogleWithEmailPassword(credential?.user, 'jatcv.27@gmail.com', 'password');
-
-              Navigator.of(context).pushNamed('/');
-            }
+          UserCredential? credential = await context.read<UserAuthProvider>().signInWithGoogle();
+          if (context.mounted) await context.read<UserAuthProvider>().linkGoogleWithEmailPassword(credential?.user, 'jatcv.27@gmail.com', 'password');
+          if (context.mounted) Navigator.of(context).pushNamed('/');
         },
         child: const Text('Sign in with google', style: TextStyle(color: Colors.black)),
       ),

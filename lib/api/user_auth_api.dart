@@ -5,7 +5,8 @@ class AuthApi {
   Future<UserCredential?> signInWithGoogle() async {
     try {
       final GoogleSignInAccount? googleUser = await GoogleSignIn().signIn();
-      final GoogleSignInAuthentication? googleAuth = await googleUser?.authentication;
+      final GoogleSignInAuthentication? googleAuth =
+          await googleUser?.authentication;
       final oAuthCredential = GoogleAuthProvider.credential(
         accessToken: googleAuth?.accessToken,
         idToken: googleAuth?.idToken,
@@ -18,8 +19,10 @@ class AuthApi {
     }
   }
 
-  Future<void> linkGoogleWithEmailPassword(User? user, email, String password) async {
-    final emailPasswordCredential = EmailAuthProvider.credential(email: email, password: password);
+  Future<void> linkGoogleWithEmailPassword(
+      User? user, email, String password) async {
+    final emailPasswordCredential =
+        EmailAuthProvider.credential(email: email, password: password);
     try {
       await user?.linkWithCredential(emailPasswordCredential);
     } on FirebaseAuthException catch (e) {
@@ -27,15 +30,11 @@ class AuthApi {
     }
   }
 
-  Stream<User?> getUser() {
-    return FirebaseAuth.instance.authStateChanges();
-  }
-
-    Future<void> signIn(String email, String password) async {
+  Future<void> signIn(String email, String password) async {
     UserCredential credential;
     try {
-      final credential = await FirebaseAuth.instance.signInWithEmailAndPassword(
-          email: email, password: password);
+      final credential = await FirebaseAuth.instance
+          .signInWithEmailAndPassword(email: email, password: password);
 
       //let's print the object returned by signInWithEmailAndPassword
       //you can use this object to get the user's id, email, etc.
@@ -74,7 +73,7 @@ class AuthApi {
       print(e);
     }
   }
-  
+
   Future<void> signOut() async {
     try {
       await FirebaseAuth.instance.signOut();
