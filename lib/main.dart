@@ -4,6 +4,9 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:provider/provider.dart';
 import 'firebase_options.dart';
 
+import '../screens/login.dart';
+import '../screens/homepage.dart';
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(
@@ -25,37 +28,15 @@ class MainApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      home: Scaffold(
-        body: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              ElevatedButton(
-                onPressed: () async {
-                    if (context.mounted) {
-                      await context.read<UserAuthProvider>().signInWithGoogle();
-                      //check if user exists in db and has a password.
-
-                      //get user details from db
-
-                      //link google and email password sign in
-                      //await context.read<AuthProvider>().linkGoogleWithEmailPassword(credential?.user, email, password);
-                    }
-                },
-                child: const Text('Sign in with google'),
-              ),
-              ElevatedButton(
-                onPressed: () async {
-                  if (context.mounted) {
-                    await context.read<UserAuthProvider>().signOut();
-                  }
-                },
-                child: const Text('Sign out'),
-              ),
-            ],
-          ),
-        ),
+      title: 'Project',
+      initialRoute: '/',
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
       ),
+      routes: {
+        '/': (context) => const HomePage(),
+        '/login': (context) => const LoginPage(),         
+      },
     );
   }
 }
