@@ -1,6 +1,7 @@
 import 'package:cmsc_23_project/pages/DonorView/DonorDonate.dart';
 import 'package:cmsc_23_project/pages/DonorView/homepage/donationDrives.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 class DonorHome extends StatefulWidget {
   const DonorHome({super.key});
@@ -251,9 +252,13 @@ class _DonorHomeState extends State<DonorHome> {
               ),
             ),
 
-            //donation drive list
-            const DonationDrive() // driveList.dart
-
+            // Call for donation drive list
+            SizedBox(
+              height: MediaQuery.of(context).size.height - 300, // Adjust the height as needed
+              child: const Flexible(
+                child: DonationDrive(), // Assuming DonationDrive is the correct widget to be called here
+              ),
+            ),
           ],
         ),
       ),
