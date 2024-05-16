@@ -11,6 +11,8 @@ class UserAuthProvider with ChangeNotifier {
     fetchAuth();
   }
 
+  Stream<User?> get uStream => userStream;
+
   void fetchAuth() {
     userStream = authApi.getUser();
     notifyListeners();
@@ -23,6 +25,16 @@ class UserAuthProvider with ChangeNotifier {
 
   Future<void> linkGoogleWithEmailPassword(User? user, String email, String password) async {
     await authApi.linkGoogleWithEmailPassword(user, email, password);
+    notifyListeners();
+  }
+
+  Future<void> signIn(String email, String password) async {
+    await authApi.signIn(email, password);
+    notifyListeners();
+  }
+
+  Future<void> signUp(String email, String password) async {
+    await authApi.signUp(email, password);
     notifyListeners();
   }
 
