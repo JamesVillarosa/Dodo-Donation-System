@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/user_auth_provider.dart';
@@ -71,13 +72,15 @@ class _LoginPageState extends State<LoginPage> {
       child: ElevatedButton(
         onPressed: () async {
           if (context.mounted) {
-              await context.read<UserAuthProvider>().signInWithGoogle();
+              UserCredential? credential = await context.read<UserAuthProvider>().signInWithGoogle();
               //check if user exists in db and has a password.
 
               //get user details from db
 
               //link google and email password sign in
-              //await context.read<AuthProvider>().linkGoogleWithEmailPassword(credential?.user, email, password);
+              await context.read<UserAuthProvider>().linkGoogleWithEmailPassword(credential?.user, 'jatcv.27@gmail.com', 'password');
+
+              Navigator.of(context).pushNamed('/');
             }
         },
         child: const Text('Sign in with google', style: TextStyle(color: Colors.black)),
