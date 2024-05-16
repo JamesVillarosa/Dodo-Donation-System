@@ -51,32 +51,35 @@ class _DateAndTimeState extends State<DateAndTime> {
                     const SizedBox(height: 5),
 
 
-                    DropdownButtonFormField(
-                      value: _selectedTransportService,
-                      items: <String>['Pick-up', 'Drop-off']
-                          .map<DropdownMenuItem<String>>((String value) {
-                        return DropdownMenuItem<String>(
-                          value: value,
-                          child: Text(value),
-                        );
-                      }).toList(),
-                      onChanged: (String? newValue) {
-                        setState(() {
-                          _selectedTransportService = newValue;
-                        });
-                      },
-                      decoration: InputDecoration(
-                        contentPadding:
-                            const EdgeInsets.symmetric(vertical: 5.0, horizontal: 10.0),
-                        enabledBorder: OutlineInputBorder(
-                          borderSide: const BorderSide(color: Color(0xFF23BE61)),
-                          borderRadius: BorderRadius.circular(10.0),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(15, 0, 15, 0),
+                      child: DropdownButtonFormField(
+                        value: _selectedTransportService,
+                        items: <String>['Pick-up', 'Drop-off']
+                            .map<DropdownMenuItem<String>>((String value) {
+                          return DropdownMenuItem<String>(
+                            value: value,
+                            child: Text(value),
+                          );
+                        }).toList(),
+                        onChanged: (String? newValue) {
+                          setState(() {
+                            _selectedTransportService = newValue;
+                          });
+                        },
+                        decoration: InputDecoration(
+                          contentPadding:
+                              const EdgeInsets.symmetric(vertical: 5.0, horizontal: 10.0),
+                          enabledBorder: OutlineInputBorder(
+                            borderSide: const BorderSide(color: Color(0xFF23BE61)),
+                            borderRadius: BorderRadius.circular(10.0),
+                          ),
+                          focusedBorder: const OutlineInputBorder(
+                            borderSide: BorderSide(color: Color(0xFF23BE61)),
+                          ),
+                          fillColor: const Color(0xFFFFFFFF),
+                          filled: true,
                         ),
-                        focusedBorder: const OutlineInputBorder(
-                          borderSide: BorderSide(color: Color(0xFF23BE61)),
-                        ),
-                        fillColor: const Color(0xFFFFFFFF),
-                        filled: true,
                       ),
                     ),
 
