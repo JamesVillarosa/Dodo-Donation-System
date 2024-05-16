@@ -1,5 +1,6 @@
 import 'package:cmsc_23_project/components/buttons.dart';
 import 'package:cmsc_23_project/components/formField.dart';
+import 'package:cmsc_23_project/pages/DonorView/donorDonates/donationSuccess.dart';
 import 'package:flutter/material.dart';
 
 //addressFrom --> address of the donor if they want pick up
@@ -160,7 +161,10 @@ class _FormAddressState extends State<FormAddress> {
 
                     CustomButton(
                       onTap: () {
-                        widget.onNext('dateAndTime');
+                        Navigator.pushReplacement(
+                          context,
+                          MaterialPageRoute(builder: (context) => const DonationSuccess()),
+                        );
                       },
                       text: "NEXT"
                     ),

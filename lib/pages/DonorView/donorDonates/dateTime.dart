@@ -1,17 +1,21 @@
 import 'package:cmsc_23_project/components/buttons.dart';
-import 'package:cmsc_23_project/pages/DonorView/donorDonates/DonorDonate.dart';
-import 'package:cmsc_23_project/pages/DonorView/donorDonates/donationSuccess.dart';
+import 'package:cmsc_23_project/pages/DonorView/donorDonates/qrPage.dart';
 import 'package:flutter/material.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 class DateAndTime extends StatefulWidget {
-  const DateAndTime({super.key});
+  final void Function(String view) onNext;
+  
+  const DateAndTime({super.key, required this.onNext});
 
   @override
   State<DateAndTime> createState() => _DateAndTimeState();
 }
 
 class _DateAndTimeState extends State<DateAndTime> {
+  String? _selectedTransportService;
+
+
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
@@ -32,6 +36,54 @@ class _DateAndTimeState extends State<DateAndTime> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     const SizedBox(height: 5),
+
+                    //1. pick transport service
+
+                    const Text(
+                      'Transport Service:*',
+                      style: TextStyle(
+                        fontSize: 20.0,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+
+
+                    const SizedBox(height: 5),
+
+
+                    DropdownButtonFormField(
+                      value: _selectedTransportService,
+                      items: <String>['Pick-up', 'Drop-off']
+                          .map<DropdownMenuItem<String>>((String value) {
+                        return DropdownMenuItem<String>(
+                          value: value,
+                          child: Text(value),
+                        );
+                      }).toList(),
+                      onChanged: (String? newValue) {
+                        setState(() {
+                          _selectedTransportService = newValue;
+                        });
+                      },
+                      decoration: InputDecoration(
+                        contentPadding:
+                            const EdgeInsets.symmetric(vertical: 5.0, horizontal: 10.0),
+                        enabledBorder: OutlineInputBorder(
+                          borderSide: const BorderSide(color: Color(0xFF23BE61)),
+                          borderRadius: BorderRadius.circular(10.0),
+                        ),
+                        focusedBorder: const OutlineInputBorder(
+                          borderSide: BorderSide(color: Color(0xFF23BE61)),
+                        ),
+                        fillColor: const Color(0xFFFFFFFF),
+                        filled: true,
+                      ),
+                    ),
+
+                    const SizedBox(height: 10),
+
+
+                    //2. pick date and time
 
                     const Text(
                       'Date and Time*',
@@ -82,12 +134,16 @@ class _DateAndTimeState extends State<DateAndTime> {
 
                     CustomButton(
                       onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (context) => const DonationSuccess()),
-                        );
+                        if (_selectedTransportService == 'Pick-up') {
+                          widget.onNext('pickUp');
+                        } else { // else if drop-off go to save qr
+                          Navigator.pushReplacement(
+                            context,
+                            MaterialPageRoute(builder: (context) => const SaveQRPage()),
+                          );
+                        }
                       },
-                      text: "DONATE"
+                      text: "NEXT"
                     ),
                     
                     const SizedBox(height: 200),
