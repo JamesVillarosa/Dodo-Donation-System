@@ -1,3 +1,4 @@
+import 'package:cmsc_23_project/screens/login.dart';
 import 'package:flutter/material.dart';
 import 'signup/signup_personal.dart';
 
@@ -154,7 +155,11 @@ class _SignupPageState extends State<SignupPage> {
         const Text("Already have an account? "),
         InkWell(
           onTap: () async {
-            Navigator.of(context).pop();
+            Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (context) => const LoginPage(),
+              ),
+            );
           },
           child: const Text(
             'Sign In',
