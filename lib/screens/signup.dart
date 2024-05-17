@@ -1,8 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import '../providers/user_auth_provider.dart';
-
-import '../screens/login.dart';
 import '../screens/signup_pages/signup_personal.dart';
 
 class SignupPage extends StatefulWidget {
@@ -15,53 +11,223 @@ class SignupPage extends StatefulWidget {
 class _SignupPageState extends State<SignupPage> {
   @override
   Widget build(BuildContext context) {
-
-    final personalSignup = Padding( // Create a button
-      key: const Key('personalButton'),
-      padding: const EdgeInsets.symmetric(vertical: 16.0),
-      child: ElevatedButton(
-        onPressed: () async {
+    final personalSignup = SizedBox(
+      height: 180,
+      width: 180,
+      child: GestureDetector(
+        onTap: () async {
           Navigator.of(context).push(
             MaterialPageRoute(
               builder: (context) => const SignupPersonalPage(),
             ),
           );
         },
-        child: const Text('Personal', style: TextStyle(color: Colors.black)),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 15),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(12),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.grey.withOpacity(0.18),
+                spreadRadius: 3,
+                blurRadius: 7,
+                offset: const Offset(0, 3),
+              )
+            ],
+          ),
+          child: const Padding(
+            padding: EdgeInsets.fromLTRB(10, 10, 10, 10),
+            child: Center(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    Icons.person,
+                    color: Color(0xFF44CD7B),
+                    size: 50,
+                  ),
+                  Text(
+                    "Personal",
+                    style: TextStyle(
+                      color: Color(0xFF44CD7B),
+                      fontWeight: FontWeight.w500,
+                      fontSize: 18,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
       ),
     );
 
-    final loginButton = Padding( // Create a button
-      key: const Key('loginButton'),
-      padding: const EdgeInsets.symmetric(vertical: 16.0),
-      child: ElevatedButton(
-        onPressed: () async {
+    final organizationSignup = SizedBox(
+      height: 180,
+      width: 180,
+      child: GestureDetector(
+        onTap: () async {
           Navigator.of(context).push(
             MaterialPageRoute(
-              builder: (context) => const LoginPage(),
+              builder: (context) => const SignupPersonalPage(),
             ),
           );
         },
-        child: const Text('Log In', style: TextStyle(color: Colors.black)),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 15),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(12),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.grey.withOpacity(0.18),
+                spreadRadius: 3,
+                blurRadius: 7,
+                offset: const Offset(0, 3),
+              )
+            ],
+          ),
+          child: const Padding(
+            padding: EdgeInsets.fromLTRB(10, 10, 10, 10),
+            child: Center(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    Icons.groups,
+                    color: Color(0xFF44CD7B),
+                    size: 50,
+                  ),
+                  Text(
+                    "Organization",
+                    style: TextStyle(
+                      color: Color(0xFF44CD7B),
+                      fontWeight: FontWeight.w500,
+                      fontSize: 18,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
       ),
     );
 
-    return Scaffold( // This will display the buttons
-      backgroundColor: Colors.white,
-      body: Center(
-        child: ListView(
-          shrinkWrap: true,
-          padding: const EdgeInsets.only(left: 40.0, right: 40.0),
-          children: <Widget>[
-            const Text(
-              "CREATE ACCOUNT",
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 25),
+    final typeDivider = Container(
+      width: 180,
+      margin: const EdgeInsets.symmetric(vertical: 15),
+      child: Row(
+        children: [
+          Expanded(
+            child: Container(
+              margin: const EdgeInsets.symmetric(horizontal: 5),
+              height: 0.5,
+              color: const Color(0xFFA9A9A9),
             ),
-            personalSignup,
-            loginButton,
-          ],
-        ),
+          ),
+          const Text(
+            "or",
+            style: TextStyle(
+              color: Color(0xFFA9A9A9),
+              fontSize: 15,
+              fontWeight: FontWeight.w400,
+            ),
+          ),
+          Expanded(
+            child: Container(
+              margin: const EdgeInsets.symmetric(horizontal: 5),
+              height: 0.5,
+              color: const Color(0xFFA9A9A9),
+            ),
+          ),
+        ],
+      ),
+    );
+
+    final signInButton = Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        const Text("Already have an account? "),
+        InkWell(
+          onTap: () async {
+            Navigator.of(context).pop();
+          },
+          child: const Text(
+            'Sign In',
+            style: TextStyle(
+                color: Color(0xFF44CD7B), fontWeight: FontWeight.bold),
+          ),
+        )
+      ],
+    );
+
+    return Scaffold(
+      backgroundColor: const Color(0xFF44CD7B),
+      body: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Expanded(
+            flex: 1,
+            child: Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: MediaQuery.of(context).size.width * 0.075,
+                vertical: MediaQuery.of(context).size.height * 0.05,
+              ),
+              child: const Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(
+                    "SIGN UP",
+                    style: TextStyle(
+                      color: Colors
+                          .white, // Set the text color to contrast with the background color
+                      fontSize: 40,
+                      fontWeight: FontWeight.bold, // Apply bold font weight
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          Expanded(
+            flex: 2,
+            child: ClipRRect(
+              borderRadius: const BorderRadius.only(
+                topLeft: Radius.circular(20.0), // Make top-left corner rounded
+                topRight:
+                    Radius.circular(20.0), // Make top-right corner rounded
+              ),
+              child: Container(
+                color: Colors.white,
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: MediaQuery.of(context).size.width * 0.075,
+                    vertical: MediaQuery.of(context).size.height * 0.05,
+                  ),
+                  child: Column(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          children: [
+                            personalSignup,
+                            typeDivider,
+                            organizationSignup
+                          ],
+                        ),
+                      ),
+                      signInButton,
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
