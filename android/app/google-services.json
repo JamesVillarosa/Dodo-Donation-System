@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "953564522138-eedkg33mbh48t6ct0n2lkli074r58254.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.cmsc_23_project",
+            "certificate_hash": "0cfe432b53233724ca6f2aab5a076d176a86ab86"
+          }
+        },
+        {
           "client_id": "953564522138-8g8j59smqi35qfsml7qk7s6norajqf45.apps.googleusercontent.com",
           "client_type": 3
         }
