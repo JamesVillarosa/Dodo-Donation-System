@@ -22,6 +22,14 @@
           }
         },
         {
+          "client_id": "953564522138-hdqi84th9t8rol84092tkn3ijsbakeej.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.cmsc_23_project",
+            "certificate_hash": "6d8bed3f46bf7bdc8cbed97a9d3638a70d649c11"
+          }
+        },
+        {
           "client_id": "953564522138-8g8j59smqi35qfsml7qk7s6norajqf45.apps.googleusercontent.com",
           "client_type": 3
         }
