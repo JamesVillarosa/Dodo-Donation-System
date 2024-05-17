@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../screens/signup_pages/signup_personal.dart';
+import 'signup/signup_personal.dart';
 
 class SignupPage extends StatefulWidget {
   const SignupPage({Key? key}) : super(key: key);
@@ -182,7 +182,7 @@ class _SignupPageState extends State<SignupPage> {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Text(
-                    "SIGN UP",
+                    "CREATE \nACCOUNT",
                     style: TextStyle(
                       color: Colors
                           .white, // Set the text color to contrast with the background color
