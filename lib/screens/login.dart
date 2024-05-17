@@ -98,9 +98,9 @@ class _LoginPageState extends State<LoginPage> {
         onPressed: () async {
           UserCredential? credential =
               await context.read<UserAuthProvider>().signInWithGoogle();
-          if (context.mounted)
-            await context.read<UserAuthProvider>().linkGoogleWithEmailPassword(
-                credential?.user, 'jatcv.27@gmail.com', 'password');
+          // if (context.mounted)
+          //   await context.read<UserAuthProvider>().linkGoogleWithEmailPassword(
+          //       credential?.user, 'jatcv.27@gmail.com', 'password');
           if (context.mounted) Navigator.of(context).pushNamed('/');
         },
         style: ElevatedButton.styleFrom(
