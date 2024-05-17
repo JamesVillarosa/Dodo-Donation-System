@@ -1,10 +1,12 @@
+import 'package:cmsc_23_project/components/buttons.dart';
+import 'package:cmsc_23_project/components/input_form_field.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:provider/provider.dart';
 import '../providers/user_auth_provider.dart';
 
 import '../screens/signup.dart';
-
 
 class LoginPage extends StatefulWidget {
   const LoginPage({Key? key}) : super(key: key);
@@ -16,54 +18,77 @@ class LoginPage extends StatefulWidget {
 class _LoginPageState extends State<LoginPage> {
   final _formKey = GlobalKey<FormState>();
 
-  TextEditingController emailController = TextEditingController();
-  TextEditingController passwordController = TextEditingController();
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
-    final email = TextFormField(
+    final email = CustomTextFormField(
       key: const Key('emailField'),
-      controller: emailController,
+      controller: _emailController,
       validator: (value) {
         if (value == null || value.isEmpty) {
           return 'Please enter your email';
         }
         return null;
       },
-      decoration: const InputDecoration(
-        hintText: "Email",
-      ),
+      labelText: "Email",
     );
 
-    final password = TextFormField(
-      key: const Key('pwField'),
-      controller: passwordController,
+    final password = CustomTextFormField(
+      key: const Key('passwordField'),
+      controller: _passwordController,
       validator: (value) {
         if (value == null || value.isEmpty) {
           return 'Please enter your password';
         }
         return null;
       },
-      obscureText: true,
-      decoration: const InputDecoration(
-        hintText: 'Password',
-      ),
+      labelText: "Password",
     );
 
-    final loginButton = Padding(
-      key: const Key('loginButton'),
-      padding: const EdgeInsets.symmetric(vertical: 16.0),
-      child: ElevatedButton(
-        onPressed: () async {
-          if (_formKey.currentState!.validate()) {
-            await context.read<UserAuthProvider>().signIn(
-              emailController.text.trim(),
-              passwordController.text.trim(),
-            );
-          }
-        },
-        child: const Text('Log In', style: TextStyle(color: Colors.black)),
-      ),
+    final loginButton = CustomButton(
+      onTap: () async {
+        if (_formKey.currentState!.validate()) {
+          await context.read<UserAuthProvider>().signIn(
+                _emailController.text.trim(),
+                _passwordController.text.trim(),
+              );
+        }
+      },
+      text: "LOG IN",
+    );
+
+    final loginDivider = Row(
+      children: [
+        Expanded(
+          child: Container(
+            margin: const EdgeInsets.symmetric(horizontal: 5),
+            height: 0.5,
+            color: const Color(0xFFA9A9A9),
+          ),
+        ),
+        const Text(
+          "or log in with",
+          style: TextStyle(
+            color: Color(0xFFA9A9A9),
+            fontSize: 15,
+            fontWeight: FontWeight.w400,
+          ),
+        ),
+        Expanded(
+          child: Container(
+            margin: const EdgeInsets.symmetric(horizontal: 5),
+            height: 0.5,
+            color: const Color(0xFFA9A9A9),
+          ),
+        ),
+      ],
     );
 
     final googleSignIn = Padding(
@@ -72,66 +97,136 @@ class _LoginPageState extends State<LoginPage> {
       child: ElevatedButton(
         onPressed: () async {
           if (context.mounted) {
-              UserCredential? credential = await context.read<UserAuthProvider>().signInWithGoogle();
-              //check if user exists in db and has a password.
+            UserCredential? credential =
+                await context.read<UserAuthProvider>().signInWithGoogle();
+            //check if user exists in db and has a password.
 
-              //get user details from db
+            //get user details from db
 
-              //link google and email password sign in
-              await context.read<UserAuthProvider>().linkGoogleWithEmailPassword(credential?.user, 'jatcv.27@gmail.com', 'password');
+            //link google and email password sign in
+            await context.read<UserAuthProvider>().linkGoogleWithEmailPassword(
+                credential?.user, 'jatcv.27@gmail.com', 'password');
 
-              Navigator.of(context).pushNamed('/');
-            }
+            Navigator.of(context).pushNamed('/');
+          }
         },
-        child: const Text('Sign in with google', style: TextStyle(color: Colors.black)),
+        style: ElevatedButton.styleFrom(
+          // styling the button
+          shape: const CircleBorder(),
+          padding: const EdgeInsets.all(20),
+          backgroundColor: Colors.white, // Button color
+          foregroundColor: Colors.cyan, // Splash color
+        ),
+        child: Container(
+          height: 24,
+          padding: const EdgeInsets.all(0),
+          // decoration: BoxDecoration(color: Colors.blue),
+          child: Image.network(
+              'https://image.similarpng.com/very-thumbnail/2020/06/Logo-google-icon-PNG.png',
+              fit: BoxFit.cover),
+        ),
       ),
     );
 
-    final signupButton = Padding(
-      key: const Key('signUpButton'),
-      padding: const EdgeInsets.symmetric(vertical: 16.0),
-      child: ElevatedButton(
-        onPressed: () async {
-          Navigator.of(context).push(
-            MaterialPageRoute(
-              builder: (context) => const SignupPage(),
-            ),
-          );
-        },
-        child: const Text('Sign up', style: TextStyle(color: Colors.black)),
-      ),
+    final signupButton = Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        const Text("Don't have an account yet? "),
+        InkWell(
+          onTap: () async {
+            Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (context) => const SignupPage(),
+              ),
+            );
+          },
+          child: const Text(
+            'Sign Up',
+            style: TextStyle(
+                color: Color(0xFF44CD7B), fontWeight: FontWeight.bold),
+          ),
+        )
+      ],
     );
 
     return Scaffold(
-      backgroundColor: Colors.white,
-      body: Center(
-        child: Form(
-          key: _formKey,
-          child: ListView(
-            shrinkWrap: true,
-            padding: const EdgeInsets.only(left: 40.0, right: 40.0),
-            children: <Widget>[
-              const Text(
-                "Login",
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 25),
+      backgroundColor: const Color(0xFF44CD7B),
+      body: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Expanded(
+            flex: 1,
+            child: Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: MediaQuery.of(context).size.width * 0.075,
+                vertical: MediaQuery.of(context).size.height * 0.05,
               ),
-              email,
-              password,
-              loginButton,
-              googleSignIn,
-              signupButton
-              // ElevatedButton(
-              //   onPressed: () async {
-              //     if (context.mounted) {
-              //       await context.read<AuthProvider>().signOut();
-              //     }
-              //   },
-              //   child: const Text('Sign out'),
-              // ),
-            ],
+              child: const Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(
+                    "LOGIN",
+                    style: TextStyle(
+                      color: Colors
+                          .white, // Set the text color to contrast with the background color
+                      fontSize: 40,
+                      fontWeight: FontWeight.bold, // Apply bold font weight
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ),
-        ),
+          Expanded(
+            flex: 2,
+            child: ClipRRect(
+              borderRadius: const BorderRadius.only(
+                topLeft: Radius.circular(20.0), // Make top-left corner rounded
+                topRight:
+                    Radius.circular(20.0), // Make top-right corner rounded
+              ),
+              child: Container(
+                color: Colors.white,
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: MediaQuery.of(context).size.width * 0.075,
+                    vertical: MediaQuery.of(context).size.height * 0.05,
+                  ),
+                  child: Column(
+                    children: [
+                      Expanded(
+                        child: Form(
+                          key: _formKey,
+                          child: ListView(
+                            shrinkWrap: true,
+                            children: <Widget>[
+                              email,
+                              const SizedBox(
+                                height: 10,
+                              ),
+                              password,
+                              const SizedBox(
+                                height: 10,
+                              ),
+                              loginButton,
+                              const SizedBox(
+                                height: 20,
+                              ),
+                              loginDivider,
+                              googleSignIn,
+                            ],
+                          ),
+                        ),
+                      ),
+                      signupButton,
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

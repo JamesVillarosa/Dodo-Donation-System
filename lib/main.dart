@@ -32,10 +32,11 @@ class MainApp extends StatelessWidget {
       initialRoute: '/',
       theme: ThemeData(
         primarySwatch: Colors.blue,
+        primaryColor: const Color(0xFF44CD7B),
       ),
       routes: {
         '/': (context) => const HomePage(),
-        '/login': (context) => const LoginPage(),         
+        '/login': (context) => const LoginPage(),
       },
     );
   }
