@@ -96,19 +96,12 @@ class _LoginPageState extends State<LoginPage> {
       padding: const EdgeInsets.symmetric(vertical: 16.0),
       child: ElevatedButton(
         onPressed: () async {
-          if (context.mounted) {
-            UserCredential? credential =
-                await context.read<UserAuthProvider>().signInWithGoogle();
-            //check if user exists in db and has a password.
-
-            //get user details from db
-
-            //link google and email password sign in
+          UserCredential? credential =
+              await context.read<UserAuthProvider>().signInWithGoogle();
+          if (context.mounted)
             await context.read<UserAuthProvider>().linkGoogleWithEmailPassword(
                 credential?.user, 'jatcv.27@gmail.com', 'password');
-
-            Navigator.of(context).pushNamed('/');
-          }
+          if (context.mounted) Navigator.of(context).pushNamed('/');
         },
         style: ElevatedButton.styleFrom(
           // styling the button
@@ -121,9 +114,7 @@ class _LoginPageState extends State<LoginPage> {
           height: 24,
           padding: const EdgeInsets.all(0),
           // decoration: BoxDecoration(color: Colors.blue),
-          child: Image.network(
-              'https://image.similarpng.com/very-thumbnail/2020/06/Logo-google-icon-PNG.png',
-              fit: BoxFit.cover),
+          child: Image.asset('assets/google-icon.png', fit: BoxFit.cover),
         ),
       ),
     );
