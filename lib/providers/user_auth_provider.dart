@@ -4,23 +4,13 @@ import 'package:flutter/material.dart';
 
 class UserAuthProvider with ChangeNotifier {
   late AuthApi authApi;
-  late Stream<User?> userStream;
 
   UserAuthProvider() {
     authApi = AuthApi();
-    fetchAuth();
-  }
-
-  Stream<User?> get uStream => userStream;
-
-  void fetchAuth() {
-    userStream = authApi.getUser();
-    notifyListeners();
   }
 
   Future<UserCredential?> signInWithGoogle() async {
     final credential = await authApi.signInWithGoogle();
-    fetchAuth();
     notifyListeners();
     return credential;
   }
@@ -32,7 +22,6 @@ class UserAuthProvider with ChangeNotifier {
 
   Future<void> signIn(String email, String password) async {
     await authApi.signIn(email, password);
-    fetchAuth();
     notifyListeners();
   }
 
@@ -43,7 +32,6 @@ class UserAuthProvider with ChangeNotifier {
 
   Future<void> signOut() async {
     await authApi.signOut();
-    fetchAuth();
     notifyListeners();
   }
 }
