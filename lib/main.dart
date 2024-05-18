@@ -1,4 +1,5 @@
 import 'package:cmsc_23_project/providers/user_auth_provider.dart';
+import 'package:cmsc_23_project/screens/signup/signup_end.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:provider/provider.dart';
@@ -29,9 +30,12 @@ class MainApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Project',
-      initialRoute: '/',
+      initialRoute: '/end',
       theme: ThemeData(
-        primarySwatch: Colors.blue,
+        colorScheme: ColorScheme.fromSeed(
+          // brightness: MediaQuery.platformBrightnessOf(context),
+          seedColor: const Color(0xFF44CD7B),
+        ),
         primaryColor: const Color(0xFF44CD7B),
       ),
       routes: {

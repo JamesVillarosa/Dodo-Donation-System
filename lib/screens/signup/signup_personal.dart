@@ -3,6 +3,7 @@ import 'package:cmsc_23_project/components/buttons.dart';
 import 'package:cmsc_23_project/components/input_form_field.dart';
 import 'package:cmsc_23_project/components/section_title.dart';
 import 'package:cmsc_23_project/screens/signup.dart';
+import 'package:cmsc_23_project/screens/signup/signup_end.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../providers/user_auth_provider.dart';
@@ -18,7 +19,10 @@ class SignupPersonalPage extends StatefulWidget {
 
 class _SignupPersonalPageState extends State<SignupPersonalPage> {
   final _formKey = GlobalKey<FormState>();
+  final _scrollController = ScrollController();
+  int _currentStep = 1;
 
+  // Define controllers for each step
   final TextEditingController _firstNameController = TextEditingController();
   final TextEditingController _lastNameController = TextEditingController();
   final TextEditingController _contactController = TextEditingController();
@@ -31,6 +35,32 @@ class _SignupPersonalPageState extends State<SignupPersonalPage> {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
   final TextEditingController _confirmPassController = TextEditingController();
+
+  // move to the next step
+  void _nextStep() {
+    if (_formKey.currentState!.validate()) {
+      setState(() {
+        _currentStep++;
+      });
+      _scrollController.animateTo(
+        0,
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeInOut,
+      );
+    }
+  }
+
+  // go back to the previous step
+  void _prevStep() {
+    setState(() {
+      _currentStep--;
+    });
+    _scrollController.animateTo(
+      0,
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeInOut,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -47,6 +77,7 @@ class _SignupPersonalPageState extends State<SignupPersonalPage> {
             "Provide a valid email and a strong password that will be used to access the account");
 
     final firstName = CustomTextFormField(
+      key: const Key('fnameField'),
       controller: _firstNameController,
       validator: (value) {
         if (value == null || value.isEmpty) {
@@ -90,12 +121,10 @@ class _SignupPersonalPageState extends State<SignupPersonalPage> {
       labelText: "Address Line 1",
       hintText: "House No./Name & Street Name",
     );
+
     final secondAddress = CustomTextFormField(
       controller: _secondAddressController,
       validator: (value) {
-        if (value == null || value.isEmpty) {
-          return 'Please enter your address';
-        }
         return null;
       },
       labelText: "Address Line 2",
@@ -172,15 +201,26 @@ class _SignupPersonalPageState extends State<SignupPersonalPage> {
     final confirmPassword = CustomTextFormField(
       key: const Key('confirmPassField'),
       controller: _confirmPassController,
+      obscureText: true,
       validator: (value) {
         if (value == null || value.isEmpty) {
           return 'Please confirm your password';
-        } else if (value != _passwordController) {
+        } else if (value != _passwordController.text) {
           return 'Password does not match';
         }
         return null;
       },
       labelText: "Confirm Password",
+    );
+
+    final nextButton = CustomButton(
+      onTap: _nextStep,
+      text: 'NEXT',
+    );
+
+    final backButton = CustomButton(
+      onTap: _prevStep,
+      text: 'PREVIOUS',
     );
 
     final createAccount = CustomButton(
@@ -190,7 +230,14 @@ class _SignupPersonalPageState extends State<SignupPersonalPage> {
                 .read<UserAuthProvider>()
                 .signUp(_emailController.text, _passwordController.text);
 
-            if (context.mounted) Navigator.pop(context);
+            if (context.mounted) {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                    builder: (context) => const SignUpEndPage(
+                          accountType: "Personal",
+                        )),
+              );
+            }
           }
         },
         text: 'CREATE ACCOUNT');
@@ -213,13 +260,14 @@ class _SignupPersonalPageState extends State<SignupPersonalPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   BackArrow(pageToNavigate: SignupPage()),
-                  Text(
-                    "PERSONAL\nACCOUNT",
-                    style: TextStyle(
-                      color: Colors
-                          .white, // Set the text color to contrast with the background color
-                      fontSize: 40,
-                      fontWeight: FontWeight.bold, // Apply bold font weight
+                  Flexible(
+                    child: Text(
+                      "PERSONAL\nACCOUNT",
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 40,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
                 ],
@@ -241,43 +289,47 @@ class _SignupPersonalPageState extends State<SignupPersonalPage> {
                     horizontal: MediaQuery.of(context).size.width * 0.075,
                     vertical: MediaQuery.of(context).size.height * 0.05,
                   ),
-                  child: Column(
-                    children: [
-                      Expanded(
-                        child: Form(
-                          key: _formKey,
-                          child: ListView(
-                            shrinkWrap: true,
-                            children: <Widget>[
-                              personalInfoHeader,
-                              firstName,
-                              lastName,
-                              contact,
+                  child: Form(
+                    key: _formKey,
+                    child: ListView(
+                      controller: _scrollController,
+                      shrinkWrap: true,
+                      children: <Widget>[
+                        if (_currentStep == 1) ...[
+                          personalInfoHeader,
+                          firstName,
+                          lastName,
+                          contact,
+                        ],
+                        if (_currentStep == 2) ...[
+                          addressHeader,
+                          firstAddress,
+                          secondAddress,
+                          city,
+                          province,
+                          zipCode,
+                        ],
+                        if (_currentStep == 3) ...[
+                          accountCredHeader,
+                          email,
+                          password,
+                          confirmPassword,
+                        ],
+                        const SizedBox(height: 10),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: <Widget>[
+                            if (_currentStep > 1) backButton,
+                            if (_currentStep < 3 && _currentStep != 3) ...[
                               const SizedBox(
-                                height: 10,
-                              ),
-                              addressHeader,
-                              firstAddress,
-                              secondAddress,
-                              city,
-                              province,
-                              zipCode,
-                              const SizedBox(
-                                height: 10,
-                              ),
-                              accountCredHeader,
-                              email,
-                              password,
-                              confirmPassword,
-                              const SizedBox(
-                                height: 10,
-                              ),
-                              createAccount
+                                  width: 10), // Add a SizedBox for spacing
+                              nextButton
                             ],
-                          ),
+                            if (_currentStep == 3) createAccount
+                          ],
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),

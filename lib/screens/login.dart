@@ -43,6 +43,7 @@ class _LoginPageState extends State<LoginPage> {
     final password = CustomTextFormField(
       key: const Key('passwordField'),
       controller: _passwordController,
+      obscureText: true,
       validator: (value) {
         if (value == null || value.isEmpty) {
           return 'Please enter your password';
@@ -101,7 +102,13 @@ class _LoginPageState extends State<LoginPage> {
           // if (context.mounted)
           //   await context.read<UserAuthProvider>().linkGoogleWithEmailPassword(
           //       credential?.user, 'jatcv.27@gmail.com', 'password');
-          if (context.mounted) Navigator.of(context).pushNamed('/');
+          if (context.mounted) {
+            Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (context) => const SignupPage(),
+              ),
+            );
+          }
         },
         style: ElevatedButton.styleFrom(
           // styling the button
@@ -113,7 +120,6 @@ class _LoginPageState extends State<LoginPage> {
         child: Container(
           height: 24,
           padding: const EdgeInsets.all(0),
-          // decoration: BoxDecoration(color: Colors.blue),
           child: Image.asset('assets/google-icon.png', fit: BoxFit.cover),
         ),
       ),
@@ -149,25 +155,26 @@ class _LoginPageState extends State<LoginPage> {
           Expanded(
             flex: 1,
             child: Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: MediaQuery.of(context).size.width * 0.075,
-                vertical: MediaQuery.of(context).size.height * 0.05,
-              ),
-              child: const Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Text(
-                    "LOGIN",
-                    style: TextStyle(
-                      color: Colors
-                          .white, // Set the text color to contrast with the background color
-                      fontSize: 40,
-                      fontWeight: FontWeight.bold, // Apply bold font weight
-                    ),
+                padding: EdgeInsets.symmetric(
+                  horizontal: MediaQuery.of(context).size.width * 0.075,
+                  vertical: MediaQuery.of(context).size.height * 0.05,
+                ),
+                child: const Flexible(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Text(
+                        "LOGIN",
+                        style: TextStyle(
+                          color: Colors
+                              .white, // Set the text color to contrast with the background color
+                          fontSize: 40,
+                          fontWeight: FontWeight.bold, // Apply bold font weight
+                        ),
+                      ),
+                    ],
                   ),
-                ],
-              ),
-            ),
+                )),
           ),
           Expanded(
             flex: 2,
