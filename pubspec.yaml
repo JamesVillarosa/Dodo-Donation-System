@@ -11,9 +11,11 @@ dependencies:
   email_validator: ^2.1.17
   firebase_auth: ^4.19.5
   firebase_core: ^2.31.0
+  firebase_storage: ^11.7.5
   flutter:
     sdk: flutter
   google_sign_in: ^6.2.1
+  image_picker: ^1.1.1
   link_text: ^0.2.1
   provider: ^6.1.2
 
@@ -21,6 +23,7 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^3.0.0
+  mobkit_dashed_border: ^0.0.6
 
 flutter:
   uses-material-design: true

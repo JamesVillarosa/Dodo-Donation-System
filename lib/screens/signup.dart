@@ -1,4 +1,5 @@
 import 'package:cmsc_23_project/screens/login.dart';
+import 'package:cmsc_23_project/screens/signup/signup_organization.dart';
 import 'package:flutter/material.dart';
 import 'signup/signup_personal.dart';
 
@@ -72,7 +73,7 @@ class _SignupPageState extends State<SignupPage> {
         onTap: () async {
           Navigator.of(context).push(
             MaterialPageRoute(
-              builder: (context) => const SignupPersonalPage(),
+              builder: (context) => const SignupOrganizationPage(),
             ),
           );
         },
@@ -183,19 +184,21 @@ class _SignupPageState extends State<SignupPage> {
                 horizontal: MediaQuery.of(context).size.width * 0.075,
                 vertical: MediaQuery.of(context).size.height * 0.05,
               ),
-              child: const Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Text(
-                    "CREATE \nACCOUNT",
-                    style: TextStyle(
-                      color: Colors
-                          .white, // Set the text color to contrast with the background color
-                      fontSize: 40,
-                      fontWeight: FontWeight.bold, // Apply bold font weight
+              child: const Flexible(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text(
+                      "CREATE \nACCOUNT",
+                      style: TextStyle(
+                        color: Colors
+                            .white, // Set the text color to contrast with the background color
+                        fontSize: 40,
+                        fontWeight: FontWeight.bold, // Apply bold font weight
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
