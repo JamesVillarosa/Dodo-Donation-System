@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:cmsc_23_project/components/back_arrow.dart';
@@ -88,17 +89,18 @@ class _SignupOrganizationPageState extends State<SignupOrganizationPage> {
 
   final FirebaseStorage _storage = FirebaseStorage.instance;
 
-  /** FUNCTION - handles file upload. Pa-move na lang siguro sa api. Referenced 'to sa Line 221 */
+  /** FUNCTION - handles file upload. Pa-move na lang siguro sa api. Referenced 'to sa Line 272 */
   Future<void> _uploadFile() async {
     try {
-      // upload file to Firebase Storage
+      // convert to base64
+      List<int> imageBytes = await _file.readAsBytes();
+      String base64Image = base64Encode(imageBytes);
+
       String filePath = 'files/${DateTime.now()}_${_file.path.split('/').last}';
       await _storage.ref().child(filePath).putFile(_file);
 
-      String downloadURL =
-          await _storage.ref().child(filePath).getDownloadURL();
-
-      print('File uploaded successfully. Download URL: $downloadURL');
+      // You can also print the base64 image for debugging purposes
+      print('Base64 Image: $base64Image');
     } catch (e) {
       print('Error uploading file: $e');
     }
