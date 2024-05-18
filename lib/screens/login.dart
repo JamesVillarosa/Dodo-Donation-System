@@ -1,5 +1,6 @@
 import 'package:cmsc_23_project/components/buttons.dart';
 import 'package:cmsc_23_project/components/input_form_field.dart';
+import 'package:cmsc_23_project/screens/homepage.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
@@ -105,7 +106,7 @@ class _LoginPageState extends State<LoginPage> {
           if (context.mounted) {
             Navigator.of(context).push(
               MaterialPageRoute(
-                builder: (context) => const SignupPage(),
+                builder: (context) => const HomePage(),
               ),
             );
           }
