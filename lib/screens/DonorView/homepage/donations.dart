@@ -1,6 +1,7 @@
 import 'package:cmsc_23_project/components/donationList.dart';
 import 'package:cmsc_23_project/providers/organization_provider.dart';
 import 'package:cmsc_23_project/providers/user_auth_provider.dart';
+import 'package:cmsc_23_project/screens/DonorView/donorDonates/DonorDonate.dart';
 import 'package:cmsc_23_project/models/organization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -87,13 +88,37 @@ class _DonationState extends State<Donation> {
                         Organization organization = Organization.fromMap(
                           docs[index].data() as Map<String, dynamic>);
                         organization.id = docs[index].id;
-                        return Padding(
-                          padding: const EdgeInsets.only(bottom: 15.0),
-                          child: DonationList(
-                            donationTitle: organization.name,
-                            donationSubtitle: organization.owner,
-                          ),
-                        );
+                        if(organization.isApproved == true){
+                          if(organization.isOpen == true){
+                            return GestureDetector(
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => DonorDonate(
+                                      id: organization.id,
+                                    ),
+                                  ),
+                                );
+                              },
+                              child: Padding(
+                                padding: const EdgeInsets.only(bottom: 15.0),
+                                child: DonationList(
+                                  donationTitle: organization.name,
+                                  donationSubtitle: "This organization is open for donations",
+                                ),
+                              ),
+                            );
+                          } else {
+                            return Padding(
+                              padding: const EdgeInsets.only(bottom: 15.0),
+                              child: DonationList(
+                                donationTitle: organization.name,
+                                donationSubtitle: "This organization is close for donations",
+                              ),
+                            );
+                          }
+                        }
                       },
                     ),
                     const SizedBox(height: 200),
