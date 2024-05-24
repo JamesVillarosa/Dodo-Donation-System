@@ -1,0 +1,39 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:cmsc_23_project/api/organization_api.dart';
+import 'package:cmsc_23_project/models/organization.dart';
+import 'package:flutter/material.dart';
+
+class OrganizationProvider with ChangeNotifier {
+  late OrganizationApi organizationApi;
+  late Stream<QuerySnapshot> _organizationStream;
+
+  OrganizationProvider() {
+    organizationApi = OrganizationApi();
+    fetchOrganizations();
+  }
+
+  Stream<QuerySnapshot> get organizations => _organizationStream;
+
+  void fetchOrganizations() {
+    _organizationStream = organizationApi.fetchOrganizations();
+    notifyListeners();
+  }
+
+  Future<bool> addOrganization(Organization organization) async {
+    bool result = await organizationApi.addOrganization(organization);
+    notifyListeners();
+    return result;
+  }
+
+  Future<bool> editOrganization(Organization organization) async {
+    bool result = await organizationApi.editOrganization(organization);
+    notifyListeners();
+    return result;
+  }
+
+  Future<bool> deleteOrganization(Organization organization) async {
+    bool result = await organizationApi.deleteOrganization(organization);
+    notifyListeners();
+    return result;
+  }
+}

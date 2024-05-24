@@ -1,7 +1,14 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
+
 class AuthApi {
+  static final FirebaseAuth auth = FirebaseAuth.instance;
+  
+  Stream<User?> getUser() {
+    return auth.authStateChanges();
+  }
+
   Future<UserCredential?> signInWithGoogle() async {
     try {
       final GoogleSignInAccount? googleUser = await GoogleSignIn().signIn();
@@ -50,7 +57,7 @@ class AuthApi {
     }
   }
 
-  Future<void> signUp(String email, String password) async {
+  Future<UserCredential?> signUp(String email, String password) async {
     UserCredential credential;
     try {
       credential = await FirebaseAuth.instance.createUserWithEmailAndPassword(
@@ -61,6 +68,7 @@ class AuthApi {
       //let's print the object returned by signInWithEmailAndPassword
       //you can use this object to get the user's id, email, etc.\
       print(credential);
+      return credential;
     } on FirebaseAuthException catch (e) {
       //possible to return something more useful
       //than just print an error message to improve UI/UX
@@ -69,8 +77,10 @@ class AuthApi {
       } else if (e.code == 'email-already-in-use') {
         print('The account already exists for that email.');
       }
+      return null;
     } catch (e) {
       print(e);
+      return null;
     }
   }
 

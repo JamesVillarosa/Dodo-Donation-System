@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/user_auth_provider.dart';
+import '../components/navbar.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 import '../screens/login.dart';
@@ -15,8 +16,10 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
-    return StreamBuilder( // If user is still not logged in, LoginPage will be shown
-      stream: FirebaseAuth.instance.authStateChanges(),
+    Stream<User?> userStream = context.watch<UserAuthProvider>().uStream;
+
+    return StreamBuilder(
+      stream: userStream,
       builder: (context, snapshot) {
         if (snapshot.hasError) {
           return Center(
@@ -26,37 +29,14 @@ class _HomePageState extends State<HomePage> {
           return const Center(
             child: CircularProgressIndicator(),
           );
-        } else if (!snapshot.hasData) {
+        } else if (snapshot.data == null) {
+          // User is not logged in, redirect to login page
           return const LoginPage();
+        } else {
+          // User is logged in, show navigation page
+          return const NavigationPage();
         }
-        // if user is logged in, display the scaffold containing the streambuilder
-        return displayScaffold(context);
       },
-    );
-  }
-
-  Scaffold displayScaffold(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      body: Center(
-        child: ListView(
-          shrinkWrap: true,
-          padding: const EdgeInsets.only(left: 40.0, right: 40.0),
-          children: <Widget>[
-            const Text(
-              "Welcome",
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 25),
-            ),
-            ElevatedButton(
-        onPressed: () async {
-          context.read<UserAuthProvider>().signOut();
-        },
-        child: const Text('Logout', style: TextStyle(color: Colors.black)),
-        ),
-          ],
-        ),
-      ),
     );
   }
 }

@@ -3,10 +3,26 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 class UserAuthProvider with ChangeNotifier {
+  late AuthApi authService;
+  late Stream<User?> uStream;
+  User? currentUser;
+
   late AuthApi authApi;
 
   UserAuthProvider() {
     authApi = AuthApi();
+    authService = AuthApi();
+    fetchAuthentication();
+  }
+
+  Stream<User?> get userStream => uStream;
+
+  void fetchAuthentication() {
+    uStream = authService.getUser();
+    uStream.listen((user) {
+      currentUser = user;
+      notifyListeners();
+    });
   }
 
   Future<UserCredential?> signInWithGoogle() async {
@@ -25,9 +41,10 @@ class UserAuthProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> signUp(String email, String password) async {
-    await authApi.signUp(email, password);
+  Future<UserCredential?> signUp(String email, String password) async {
+    final credential = await authApi.signUp(email, password);
     notifyListeners();
+    return credential;
   }
 
   Future<void> signOut() async {

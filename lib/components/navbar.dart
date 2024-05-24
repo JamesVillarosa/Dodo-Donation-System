@@ -1,0 +1,78 @@
+import 'package:cmsc_23_project/screens/DonorView/homepage/DonorHomepage.dart';
+import 'package:cmsc_23_project/screens/DonorView/donorDonates/DonorDonate.dart';
+import 'package:cmsc_23_project/screens/DonorView/donor_profile.dart';
+import 'package:flutter/material.dart';
+
+class NavigationPage extends StatefulWidget {
+  const NavigationPage({Key? key});
+
+  @override
+  State<NavigationPage> createState() => _NavBarState();
+}
+
+class _NavBarState extends State<NavigationPage> {
+  int pageIndex = 0;
+
+  //list of pages to navigate
+  List<Widget> pageList = [
+    const DonorHome(),
+    const DonorDonate(),
+    const DonorProfile(),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: pageList[pageIndex], // change what's in the ui depending on the pageIndex
+      ),
+      extendBody: true, // extends the body behind the bottom navigation bar
+      bottomNavigationBar: Padding(
+        padding: const EdgeInsets.all(30),
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(30),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.grey.withOpacity(0.5),
+                spreadRadius: 3,
+                blurRadius: 7,
+                offset: const Offset(0, 3),
+              ),
+            ],
+          ),
+          child: ClipRRect(
+            borderRadius: const BorderRadius.all(
+              Radius.circular(30),
+            ),
+            child: BottomNavigationBar(
+              backgroundColor: Colors.white, // set background color to transparent
+              selectedItemColor: const Color(0xFF44CD7B),
+              type: BottomNavigationBarType.fixed,
+              onTap: (index) {
+                setState(() {
+                  pageIndex = index;
+                });
+              },
+              currentIndex: pageIndex, // update the button being selected
+              items: const [
+                BottomNavigationBarItem(
+                  icon: Icon(IconData(0xf7f5, fontFamily: 'MaterialIcons')),
+                  label: "Home",
+                ),
+                BottomNavigationBarItem(
+                  icon: Icon(IconData(0xf01d4, fontFamily: 'MaterialIcons')),
+                  label: "Donate",
+                ),
+                BottomNavigationBarItem(
+                  icon: Icon(IconData(0xf522, fontFamily: 'MaterialIcons')),
+                  label: "Account",
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
