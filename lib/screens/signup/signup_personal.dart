@@ -7,6 +7,8 @@ import 'package:cmsc_23_project/screens/signup/signup_end.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../providers/user_auth_provider.dart';
+import '../../providers/user_provider.dart';
+import '../../models/user_model.dart';
 
 import 'package:email_validator/email_validator.dart';
 
@@ -226,6 +228,22 @@ class _SignupPersonalPageState extends State<SignupPersonalPage> {
     final createAccount = CustomButton(
         onTap: () async {
           if (_formKey.currentState!.validate()) {
+            _formKey.currentState?.save();
+
+            AppUser temp = AppUser(
+              firstName: _firstNameController.text,
+              lastName: _lastNameController.text,
+              address: [_firstAddressController.text, _secondAddressController.text], 
+              contactNumber: _contactController.text,
+              city: _cityController.text,
+              province: _provinceController.text,
+              zipCode: _zipCodeController.text,
+              userEmail: _emailController.text,
+            );
+
+            var userProvider = context.read<UserProvider>(); // Reads all the functions in the provider
+            userProvider.addUser(temp);
+
             await context
                 .read<UserAuthProvider>()
                 .signUp(_emailController.text, _passwordController.text);
