@@ -34,33 +34,11 @@ class UserProvider with ChangeNotifier {
     fetchUsers(); // Refresh the user list after adding
   }
 
-  // Edit an existing user in Firebase
-  Future<void> editUser(String id, AppUser user) async {
-    String message = await firebaseService.editUser(
-      id,
-      user.firstName,
-      user.lastName,
-      user.address,
-      user.contactNumber,
-      user.city,
-      user.province,
-      user.zipCode,
-      user.userEmail,
-    );
-    print(message);
-    fetchUsers(); // Refresh the user list after editing
-  }
-
   // Delete a user from Firebase
   Future<void> deleteUser(String id) async {
     String message = await firebaseService.deleteUser(id);
     print(message);
     fetchUsers(); // Refresh the user list after deleting
-  }
-
-  // Refetch the users from Firebase
-  void refetchUsers() {
-    fetchUsers();
   }
 
   // Fetch user info using Firebase Authentication
