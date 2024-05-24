@@ -1,0 +1,19 @@
+import 'dart:io';
+
+import 'package:firebase_storage/firebase_storage.dart';
+
+class StorageApi {
+  final storageRef = FirebaseStorage.instance.ref();
+
+  Future<String?> addOrganizationProof(File file) async {
+    final proofRef = storageRef.child('organizations/${file.uri.pathSegments.last}');
+
+    try {
+      await proofRef.putFile(file);
+      final downloadURL = await proofRef.getDownloadURL();
+      return downloadURL;
+    } on FirebaseException {
+      return null;
+    }
+  }
+}

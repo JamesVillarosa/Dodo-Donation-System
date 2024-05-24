@@ -1,3 +1,6 @@
+import 'package:cmsc_23_project/providers/donation_drive_provider.dart';
+import 'package:cmsc_23_project/providers/organization_provider.dart';
+import 'package:cmsc_23_project/providers/storage_provider.dart';
 import 'package:cmsc_23_project/providers/user_auth_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -16,6 +19,9 @@ void main() async {
     MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (context) => UserAuthProvider()),
+        ChangeNotifierProvider(create: (context) => OrganizationProvider()),
+        ChangeNotifierProvider(create: (context) => DonationDriveProvider()),
+        ChangeNotifierProvider(create: (context) => StorageProvider()),
       ],
       child: const MainApp(),
     ),

@@ -25,9 +25,10 @@ class UserAuthProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> signUp(String email, String password) async {
-    await authApi.signUp(email, password);
+  Future<UserCredential?> signUp(String email, String password) async {
+    final credential = await authApi.signUp(email, password);
     notifyListeners();
+    return credential;
   }
 
   Future<void> signOut() async {
