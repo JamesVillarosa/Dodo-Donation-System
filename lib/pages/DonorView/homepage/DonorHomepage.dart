@@ -1,5 +1,7 @@
-import 'package:cmsc_23_project/pages/DonorView/donorDonates/DonorDonate.dart';
+import 'package:cmsc_23_project/pages/DonorView/homepage/affiliated_donations/affiliatedDonation.dart';
 import 'package:cmsc_23_project/pages/DonorView/homepage/donationDrives.dart';
+import 'package:cmsc_23_project/pages/DonorView/homepage/donation_status/donationStatus.dart';
+import 'package:cmsc_23_project/pages/DonorView/profile.dart';
 import 'package:flutter/material.dart';
 
 
@@ -94,7 +96,7 @@ class _DonorHomeState extends State<DonorHome> {
                         // navigate to other page when donor status is clicked
                         Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => const DonorDonate()),
+                          MaterialPageRoute(builder: (context) => const DonationStatusPage()),
                         );
                       },
                       child: Card(
@@ -148,7 +150,7 @@ class _DonorHomeState extends State<DonorHome> {
                         // navigate to other page when donor status is clicked
                         Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => const DonorDonate()),
+                          MaterialPageRoute(builder: (context) => const AfflliatedDonation()),
                         );
                       },
                       child: Card(
@@ -202,7 +204,7 @@ class _DonorHomeState extends State<DonorHome> {
                         // navigate to other page when donor status is clicked
                         Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => const DonorDonate()),
+                          MaterialPageRoute(builder: (context) => const DonorProfile()),
                         );
                       },
                       child: Card(
@@ -252,12 +254,13 @@ class _DonorHomeState extends State<DonorHome> {
               ),
             ),
 
+
+            const SizedBox(height: 20),
+
             // Call for donation drive list
             SizedBox(
               height: MediaQuery.of(context).size.height - 300, // Adjust the height as needed
-              child: const Flexible(
-                child: DonationDrive(), // Assuming DonationDrive is the correct widget to be called here
-              ),
+              child: const DonationDrive(),
             ),
           ],
         ),

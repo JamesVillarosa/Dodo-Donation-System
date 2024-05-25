@@ -1,7 +1,5 @@
 import 'package:cmsc_23_project/components/buttons.dart';
 import 'package:cmsc_23_project/components/formField.dart';
-import 'package:cmsc_23_project/pages/DonorView/donorDonates/donationSuccess.dart';
-import 'package:cmsc_23_project/pages/DonorView/donorDonates/qrPage.dart';
 import 'package:flutter/material.dart';
 
 class DonationForm extends StatefulWidget {
