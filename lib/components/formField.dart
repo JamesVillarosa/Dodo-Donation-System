@@ -36,6 +36,7 @@ class CustomFormField extends StatelessWidget {
             contentPadding: const EdgeInsets.fromLTRB(15.0, 0, 0, 0),
             hintText: hintText,
             hintStyle: const TextStyle(color: Color(0xFFB4B4B8)),
+            labelStyle: const TextStyle(color: Color(0xFF44CD7B)),
             alignLabelWithHint: true,
           ),
         ),

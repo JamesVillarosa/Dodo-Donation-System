@@ -23,6 +23,12 @@ class UserAuthProvider with ChangeNotifier {
       currentUser = user;
       notifyListeners();
     });
+
+    // Listen for authentication state changes
+    FirebaseAuth.instance.authStateChanges().listen((User? user) {
+      currentUser = user;
+      notifyListeners();
+    });
   }
 
   Future<UserCredential?> signInWithGoogle() async {

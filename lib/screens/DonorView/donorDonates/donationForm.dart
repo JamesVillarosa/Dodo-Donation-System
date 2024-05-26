@@ -6,8 +6,9 @@ import 'package:flutter/material.dart';
 
 class DonationForm extends StatefulWidget {
   final void Function(String view) onNext;
+  final String? name;
 
-  const DonationForm({required this.onNext, super.key});
+  const DonationForm({required this.onNext, super.key, required this.name});
 
   @override
   State<DonationForm> createState() => _DonationFormState();
@@ -15,12 +16,14 @@ class DonationForm extends StatefulWidget {
 
 class _DonationFormState extends State<DonationForm> {
   final Set<String> selectedItems = {};
+  final List<String> donationInfo = [];
 
   final otherDonationController = TextEditingController();
   final weightController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
+    
     return ClipRRect(
       borderRadius: const BorderRadius.only(
         topLeft: Radius.circular(30.0),

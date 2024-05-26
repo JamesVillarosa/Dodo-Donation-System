@@ -1,6 +1,10 @@
-import 'package:cmsc_23_project/screens/DonorView/donorDonates/DonorDonate.dart';
+import 'package:cmsc_23_project/screens/DonorView/homepage/affiliated_donations/affiliatedDonation.dart';
 import 'package:cmsc_23_project/screens/DonorView/homepage/donations.dart';
+import 'package:cmsc_23_project/screens/DonorView/homepage/donation_status/donationStatus.dart';
+import 'package:cmsc_23_project/providers/user_auth_provider.dart';
+import 'package:cmsc_23_project/screens/DonorView/donor_profile.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 
 class DonorHome extends StatefulWidget {
@@ -20,10 +24,9 @@ class _DonorHomeState extends State<DonorHome> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const SizedBox(height: 70),
-      
+            
             const Padding(
               padding: EdgeInsets.fromLTRB(25, 0, 0, 0),
-
               //backend needed here
               //display the name of the user
               child: Text(
@@ -94,7 +97,7 @@ class _DonorHomeState extends State<DonorHome> {
                         // navigate to other page when donor status is clicked
                         Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => const DonorDonate()),
+                          MaterialPageRoute(builder: (context) => const DonationStatusPage()),
                         );
                       },
                       child: Card(
@@ -148,7 +151,7 @@ class _DonorHomeState extends State<DonorHome> {
                         // navigate to other page when donor status is clicked
                         Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => const DonorDonate()),
+                          MaterialPageRoute(builder: (context) => const AfflliatedDonation()),
                         );
                       },
                       child: Card(
@@ -202,7 +205,7 @@ class _DonorHomeState extends State<DonorHome> {
                         // navigate to other page when donor status is clicked
                         Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => const DonorDonate()),
+                          MaterialPageRoute(builder: (context) => const DonorProfile()),
                         );
                       },
                       child: Card(
@@ -252,12 +255,13 @@ class _DonorHomeState extends State<DonorHome> {
               ),
             ),
 
+
+            const SizedBox(height: 20),
+
             // Call for donation drive list
             SizedBox(
               height: MediaQuery.of(context).size.height - 300, // Adjust the height as needed
-              child: const Flexible(
-                child: Donation(), // Assuming DonationDrive is the correct widget to be called here
-              ),
+              child: const Donation(),
             ),
           ],
         ),

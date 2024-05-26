@@ -77,7 +77,7 @@ class _FormAddressState extends State<FormAddress> {
                     const SizedBox(height: 5),
 
                     CustomFormField(
-                      controller: add1Controller , 
+                      controller: add2Controller , 
                       hintText: 'ENTER HOUSE NUMBER/NAME & STREET', 
                       obscureText: false
                     ),
@@ -95,7 +95,7 @@ class _FormAddressState extends State<FormAddress> {
                     const SizedBox(height: 5),
 
                     CustomFormField(
-                      controller: add1Controller , 
+                      controller: cityController , 
                       hintText: 'ENTER CITY', 
                       obscureText: false
                     ),
@@ -113,7 +113,7 @@ class _FormAddressState extends State<FormAddress> {
                     const SizedBox(height: 5),
 
                     CustomFormField(
-                      controller: add1Controller , 
+                      controller: provinceController , 
                       hintText: 'ENTER PROVINCE', 
                       obscureText: false
                     ),
@@ -131,7 +131,7 @@ class _FormAddressState extends State<FormAddress> {
                     const SizedBox(height: 5),
 
                     CustomFormField(
-                      controller: add1Controller , 
+                      controller: zipCodeController , 
                       hintText: 'ENTER ZIP CODE', 
                       obscureText: false
                     ),
@@ -149,7 +149,7 @@ class _FormAddressState extends State<FormAddress> {
                     const SizedBox(height: 5),
 
                     CustomFormField(
-                      controller: add1Controller , 
+                      controller: numberController , 
                       hintText: 'ENTER CONTACT NUMBER', 
                       obscureText: false
                     ),

@@ -12,6 +12,17 @@ class FirebaseDonationAPI {
     }
   }
 
+  Future<String> updateDonation(String? id) async {
+    try {
+      Map<String, dynamic> data = {"status": "confirmed"};
+        
+      await db.collection("donations").doc(id).update(data);
+      return "Successfully updated donation!";
+    } on FirebaseException catch (e) {
+      return "Failed with error '${e.code}: ${e.message}'";
+    }
+  }
+
   Stream<QuerySnapshot> getAllDonations() {
     return db.collection("donations").snapshots();
   }

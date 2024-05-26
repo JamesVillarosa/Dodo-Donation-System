@@ -2,20 +2,14 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import '../models/user_model.dart';
 import '../api/user_api.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 
 class UserProvider with ChangeNotifier {
   late FirebaseUserAPI firebaseService;
   late Stream<QuerySnapshot> _userStream;
-  final FirebaseAuth _auth = FirebaseAuth.instance;
 
   UserProvider() {
     firebaseService = FirebaseUserAPI();
     fetchUsers();
-    _auth.authStateChanges().listen((user) {
-      // Fetch user data whenever the auth state changes
-      fetchUserInfo(user);
-    });
   }
 
   // Getter for the user stream
@@ -39,15 +33,5 @@ class UserProvider with ChangeNotifier {
     String message = await firebaseService.deleteUser(id);
     print(message);
     fetchUsers(); // Refresh the user list after deleting
-  }
-
-  // Fetch user info using Firebase Authentication
-  Future<void> fetchUserInfo(User? user) async {
-    if (user != null) {
-      // Get the email of the logged-in user
-      String email = user.email!;
-      print('Logged-in user email: $email');
-      // You can perform additional actions here, such as fetching user data from Firestore
-    }
   }
 }

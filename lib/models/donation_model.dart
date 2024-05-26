@@ -4,12 +4,13 @@ class Donation {
   String? id;
   String userEmail;
   String orgName;
-  String category;
+  List<String> category;
   String mode;
   num weight;
   String photo;
   DateTime date;
   String status;
+  List<String> pickUp;
 
   Donation({
     this.id,
@@ -21,6 +22,7 @@ class Donation {
     required this.photo,
     required this.date,
     required this.status,
+    required this.pickUp,
   });
 
   factory Donation.fromJson(Map<String, dynamic> json) {
@@ -28,12 +30,13 @@ class Donation {
       id: json['id'],
       userEmail: json['userEmail'],
       orgName: json['orgName'],
-      category: json['category'],
+      category: List<String>.from(json['category']),
       mode: json['mode'],
       weight: json['weight'],
       photo: json['photo'],
       date: DateTime.parse(json['date']),
       status: json['status'],
+      pickUp: List<String>.from(json['pickUp'])
     );
   }
 
@@ -52,6 +55,7 @@ class Donation {
       'photo': photo,
       'date': date.toIso8601String(),
       'status': status,
+      'pickUp': pickUp
     };
   }
 }
