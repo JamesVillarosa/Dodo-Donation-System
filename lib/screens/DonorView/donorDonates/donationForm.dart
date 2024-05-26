@@ -3,12 +3,16 @@ import 'package:cmsc_23_project/components/formField.dart';
 import 'package:cmsc_23_project/screens/DonorView/donorDonates/donationSuccess.dart';
 import 'package:cmsc_23_project/screens/DonorView/donorDonates/qrPage.dart';
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
+import 'dart:io';
+import 'dart:convert';
 
 class DonationForm extends StatefulWidget {
-  final void Function(String view) onNext;
-  final String? name;
+  final void Function(String, Map<String, dynamic>) onNext;
+  final String? orgName;
+  final String? userEmail;
 
-  const DonationForm({required this.onNext, super.key, required this.name});
+  const DonationForm({required this.onNext, super.key, required this.orgName, required this.userEmail});
 
   @override
   State<DonationForm> createState() => _DonationFormState();
@@ -17,9 +21,30 @@ class DonationForm extends StatefulWidget {
 class _DonationFormState extends State<DonationForm> {
   final Set<String> selectedItems = {};
   final List<String> donationInfo = [];
+  File? _imageFile;
 
   final otherDonationController = TextEditingController();
   final weightController = TextEditingController();
+
+  Future<void> _uploadImage() async {
+    final picker = ImagePicker();
+    final pickedFile = await picker.pickImage(
+      source: ImageSource.camera, // You can change this to ImageSource.camera to use the device camera
+    );
+
+    if (pickedFile != null) {
+      setState(() {
+        _imageFile = File(pickedFile.path);
+      });
+    } else {
+      print('No image selected.');
+    }
+  }
+
+  String? _convertImageToBase64(File imageFile) {
+    List<int> imageBytes = imageFile.readAsBytesSync();
+    return base64Encode(imageBytes);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -173,22 +198,25 @@ class _DonationFormState extends State<DonationForm> {
                     const SizedBox(height: 5),
 
 
-                    SizedBox(
-                      width: double.infinity,
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: Colors.grey[200],
-                          borderRadius: BorderRadius.circular(10.0),
-                        ),
-                        padding: const EdgeInsets.all(10.0),
-                        child: const Center(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              Icon(Icons.camera_alt),
-                              SizedBox(height: 2),
-                              Text('Upload/Take Photo'),
-                            ],
+                    GestureDetector(
+                      onTap: _uploadImage,
+                      child: SizedBox(
+                        width: double.infinity,
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: Colors.grey[200],
+                            borderRadius: BorderRadius.circular(10.0),
+                          ),
+                          padding: const EdgeInsets.all(10.0),
+                          child: const Center(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                Icon(Icons.camera_alt),
+                                SizedBox(height: 2),
+                                Text('Upload/Take Photo'),
+                              ],
+                            ),
                           ),
                         ),
                       ),
@@ -197,18 +225,30 @@ class _DonationFormState extends State<DonationForm> {
 
                     const SizedBox(height: 20),
 
-
-
-                    //donation form next --> go to date and time
                     CustomButton(
                       onTap: () {
-                        widget.onNext('dateTime');
+                        String? imageBase64;
+                        if (_imageFile != null) {
+                          imageBase64 = _convertImageToBase64(_imageFile!);
+                        }
+                        Map<String, dynamic> donationInfo = {
+                          'orgName': widget.orgName,
+                          'userEmail': widget.userEmail,
+                          'weight': int.tryParse(weightController.text),
+                          'photo': imageBase64,
+                          'category': [
+                            selectedItems.join(','),
+                            otherDonationController.text
+                          ]
+                        };
+                        widget.onNext('dateTime', donationInfo);
                       },
                       text: 'NEXT',
                     ),
 
 
                     const SizedBox(height: 200),
+                    if (_imageFile != null) Image.file(_imageFile!),
                   ],
                 ),
               ),

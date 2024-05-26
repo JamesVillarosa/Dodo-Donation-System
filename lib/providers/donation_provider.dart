@@ -35,8 +35,8 @@ class DonationProvider with ChangeNotifier {
   }
 
   // Delete a donation from Firebase
-  Future<void> updateDonation(String? id) async {
-    String message = await firebaseService.updateDonation(id);
+  Future<void> updateDonation(String? id, String status) async {
+    String message = await firebaseService.updateDonation(id, status);
     print(message);
     fetchDonations(); // Refresh the donation list after deleting
   }

@@ -1,5 +1,5 @@
 import 'package:cmsc_23_project/components/buttons.dart';
-import 'package:cmsc_23_project/screens/DonorView/homepage/DonorHomepage.dart';
+import 'package:cmsc_23_project/components/navbar.dart';
 import 'package:flutter/material.dart';
 
 
@@ -53,7 +53,7 @@ class _DonationSuccessState extends State<DonationSuccess> {
                 onTap: () {
                   Navigator.pushReplacement(
                     context,
-                    MaterialPageRoute(builder: (context) => const DonorHome()),
+                    MaterialPageRoute(builder: (context) => const NavigationPage()),
                   );
                 },
                 text: "BACK TO HOME",

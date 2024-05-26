@@ -2,11 +2,16 @@ import 'package:cmsc_23_project/components/buttons.dart';
 import 'package:cmsc_23_project/screens/DonorView/donorDonates/qrPage.dart';
 import 'package:flutter/material.dart';
 import 'package:table_calendar/table_calendar.dart';
+import 'package:cmsc_23_project/models/donation_model.dart';
+import 'package:cmsc_23_project/providers/donation_provider.dart';
+import 'package:provider/provider.dart';
+
 
 class DateAndTime extends StatefulWidget {
-  final void Function(String view) onNext;
+  final void Function(String, Map<String, dynamic>) onNext;
+  final Map<String, dynamic> donationInfo;
   
-  const DateAndTime({super.key, required this.onNext});
+  const DateAndTime({super.key, required this.onNext, required this.donationInfo});
 
   @override
   State<DateAndTime> createState() => _DateAndTimeState();
@@ -14,7 +19,8 @@ class DateAndTime extends StatefulWidget {
 
 class _DateAndTimeState extends State<DateAndTime> {
   String? _selectedTransportService;
-
+  DateTime? _selectedDate;
+  TimeOfDay? _selectedTime;
 
   @override
   Widget build(BuildContext context) {
@@ -116,37 +122,104 @@ class _DateAndTimeState extends State<DateAndTime> {
                     // add a backend so that user will be able to pick a date
                     // check: https://pub.dev/packages/table_calendar
                     TableCalendar(
-                      firstDay: DateTime.utc(2010, 10, 16),
+                      firstDay: DateTime.now(),
                       lastDay: DateTime.utc(2030, 3, 14),
-                      focusedDay: DateTime.now(),
+                      focusedDay: _selectedDate ?? DateTime.now(),
+                      selectedDayPredicate: (day) => isSameDay(_selectedDate, day),
+                      onDaySelected: (selectedDay, focusedDay) {
+                        setState(() {
+                          _selectedDate = selectedDay;
+                        });
+                      },
                       calendarStyle: const CalendarStyle(
                         todayDecoration: BoxDecoration(
                           color: Color(0xFF44CD7B),
-                          shape: BoxShape.circle
+                          shape: BoxShape.circle,
                         ),
                         selectedDecoration: BoxDecoration(
                           color: Color(0xFF44CD7B),
-                          shape: BoxShape.circle
-                        )
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    ElevatedButton(
+                      onPressed: () async {
+                        TimeOfDay? picked = await showTimePicker(
+                          context: context,
+                          initialTime: TimeOfDay.now(),
+                        );
+                        if (picked != null && picked != _selectedTime) {
+                          setState(() {
+                            _selectedTime = picked;
+                          });
+                        }
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFFFFFFFF),
+                        side: const BorderSide(color: Color(0xFF23BE61)),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10.0),
+                        ),
+                      ),
+                      child: Text(
+                        _selectedTime == null
+                            ? 'Select time'
+                            : 'Selected time: ${_selectedTime!.format(context)}',
+                        style: const TextStyle(color: Colors.black),
                       ),
                     ),
 
-
                     const SizedBox(height: 20),
-
 
                     CustomButton(
                       onTap: () {
-                        if (_selectedTransportService == 'Pick-up') {
-                          widget.onNext('pickUp');
-                        } else { // else if drop-off go to save qr
-                          Navigator.pushReplacement(
-                            context,
-                            MaterialPageRoute(builder: (context) => const SaveQRPage()),
+                        if (_selectedDate != null && _selectedTime != null && _selectedTransportService != null) {
+                          DateTime combinedDateTime = DateTime(
+                            _selectedDate!.year,
+                            _selectedDate!.month,
+                            _selectedDate!.day,
+                            _selectedTime!.hour,
+                            _selectedTime!.minute,
+                          );
+                          String iso8601DateTime = combinedDateTime.toIso8601String();
+
+                          Map<String, dynamic> updatedDonationInfo = {
+                            ...widget.donationInfo,
+                            'date': iso8601DateTime,
+                            'mode': _selectedTransportService,
+                          };
+                          if (_selectedTransportService == 'Pick-up') {
+                            widget.onNext('pickUp', updatedDonationInfo);
+                          } else {
+                            Donation temp = Donation(
+                              id: updatedDonationInfo['id'],
+                              userEmail: updatedDonationInfo['userEmail'],
+                              orgName: updatedDonationInfo['orgName'],
+                              category: List<String>.from(updatedDonationInfo['category']),
+                              mode: updatedDonationInfo['mode'],
+                              weight: updatedDonationInfo['weight'],
+                              photo: updatedDonationInfo['photo'],
+                              date: DateTime.parse(updatedDonationInfo['date']),
+                              status: 'pending',
+                              pickUp: [],
+                            );
+
+                            var donationProvider = context.read<DonationProvider>(); // Reads all the functions in the provider
+                            donationProvider.addDonation(temp);
+
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(builder: (context) => const SaveQRPage()),
+                            );
+                          }
+                        } else {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(content: Text('Please select a date, time, and transport service.')),
                           );
                         }
                       },
-                      text: "NEXT"
+                      text: "NEXT",
                     ),
                     
                     const SizedBox(height: 200),

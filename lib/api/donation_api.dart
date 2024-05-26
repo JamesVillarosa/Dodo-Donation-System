@@ -12,9 +12,9 @@ class FirebaseDonationAPI {
     }
   }
 
-  Future<String> updateDonation(String? id) async {
+  Future<String> updateDonation(String? id, String status) async {
     try {
-      Map<String, dynamic> data = {"status": "confirmed"};
+      Map<String, dynamic> data = {"status": status};
         
       await db.collection("donations").doc(id).update(data);
       return "Successfully updated donation!";

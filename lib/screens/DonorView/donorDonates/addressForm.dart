@@ -2,6 +2,9 @@ import 'package:cmsc_23_project/components/buttons.dart';
 import 'package:cmsc_23_project/components/formField.dart';
 import 'package:cmsc_23_project/screens/DonorView/donorDonates/donationSuccess.dart';
 import 'package:flutter/material.dart';
+import 'package:cmsc_23_project/models/donation_model.dart';
+import 'package:cmsc_23_project/providers/donation_provider.dart';
+import 'package:provider/provider.dart';
 
 //addressFrom --> address of the donor if they want pick up
 // donationForm --> what item to donate, transport service, weight, photo
@@ -9,9 +12,10 @@ import 'package:flutter/material.dart';
 //DonorDonor --> main page
 
 class FormAddress extends StatefulWidget {
-  final void Function(String view) onNext;
+  final void Function(String, Map<String, dynamic>) onNext;
+  final Map<String, dynamic> donationInfo;
   
-  const FormAddress({super.key, required this.onNext});
+  const FormAddress({super.key, required this.onNext, required this.donationInfo});
 
   @override
   State<FormAddress> createState() => _FormAddressState();
@@ -154,13 +158,26 @@ class _FormAddressState extends State<FormAddress> {
                       obscureText: false
                     ),
 
-
-
                     const SizedBox(height: 20),
-
 
                     CustomButton(
                       onTap: () {
+                        Donation temp = Donation(
+                          id: widget.donationInfo['id'],
+                          userEmail: widget.donationInfo['userEmail'],
+                          orgName: widget.donationInfo['orgName'],
+                          category: List<String>.from(widget.donationInfo['category']),
+                          mode: widget.donationInfo['mode'],
+                          weight: widget.donationInfo['weight'],
+                          photo: widget.donationInfo['photo'],
+                          date: DateTime.parse(widget.donationInfo['date']),
+                          status: 'pending',
+                          pickUp: [add1Controller.text, add2Controller.text, cityController.text, provinceController.text, zipCodeController.text, numberController.text],
+                        );
+
+                        var donationProvider = context.read<DonationProvider>();
+                        donationProvider.addDonation(temp);
+
                         Navigator.pushReplacement(
                           context,
                           MaterialPageRoute(builder: (context) => const DonationSuccess()),

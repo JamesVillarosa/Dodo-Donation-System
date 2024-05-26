@@ -90,7 +90,7 @@ class _DonationStatusState extends State<DonationStatus> {
                             return GestureDetector(
                               onLongPress: () {
                                 var donationUpdate = context.read<DonationProvider>();
-                                donationUpdate.updateDonation(donation.id);
+                                donationUpdate.updateDonation(donation.id, "cancelled");
                               },
                               child: Padding(
                                 padding: const EdgeInsets.only(bottom: 15.0),
