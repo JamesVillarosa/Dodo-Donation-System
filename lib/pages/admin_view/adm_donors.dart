@@ -1,4 +1,5 @@
-import 'package:cmsc_23_project/models/organization.dart';
+import 'package:cmsc_23_project/models/dummyModels.dart';
+import 'package:cmsc_23_project/pages/admin_view/adm_donor_expanded.dart';
 import 'package:cmsc_23_project/pages/admin_view/adm_home.dart';
 import 'package:cmsc_23_project/pages/admin_view/adm_pending_expanded.dart';
 import 'package:flutter/material.dart';
@@ -14,9 +15,60 @@ class AdminDonors extends StatefulWidget {
 
 class _AdminDonorsState extends State<AdminDonors> {
   // DUMMY DATA
-  List<Organization> donorsList = [];
+  List<Donor> donorsList = [
+    Donor(
+      name: 'John Doe',
+      email: 'johndoe@example.com',
+      contactNumber: '123-456-7890',
+      address: '123 Main St, Cityville',
+      donations: [
+        Donation(
+            amount: 50.0,
+            date: DateTime(2022, 5, 10),
+            type: DonationType.monetary),
+        Donation(
+          amount: 0.0,
+          date: DateTime(2022, 5, 15),
+          type: DonationType.inKind,
+          items: [
+            Item(name: 'Clothes', quantity: 5),
+            Item(name: 'Books', quantity: 10)
+          ],
+        ),
+      ],
+    )
+  ];
 
   @override
+  final emptyList = const Center(
+    child: Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Icon(
+          Icons.warning_rounded,
+          size: 60,
+          color: Color(0xFF44CD7B),
+        ),
+        Text(
+          textAlign: TextAlign.center,
+          "UH-OH!",
+          style: TextStyle(
+            color: Color(0xFF44CD7B),
+            fontSize: 30,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        Text(
+          textAlign: TextAlign.center,
+          "Looks like there are no registered donors yet.",
+          style: TextStyle(
+            color: Color(0xFF252525),
+          ),
+        ),
+      ],
+    ),
+  );
+
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFF44CD7B),
@@ -76,38 +128,11 @@ class _AdminDonorsState extends State<AdminDonors> {
                                 MediaQuery.of(context).size.height * 0.005,
                           ),
                           child: donorsList.isEmpty
-                              ? const Center(
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Icon(
-                                        Icons.warning_rounded,
-                                        size: 60,
-                                        color: Color(0xFF44CD7B),
-                                      ),
-                                      Text(
-                                        textAlign: TextAlign.center,
-                                        "UH-OH!",
-                                        style: TextStyle(
-                                          color: Color(0xFF44CD7B),
-                                          fontSize: 30,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                                      Text(
-                                        textAlign: TextAlign.center,
-                                        "Looks like there are no registered organizations yet.",
-                                        style: TextStyle(
-                                          color: Color(0xFF252525),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                )
+                              ? emptyList
                               : ListView.builder(
                                   itemCount: donorsList.length,
                                   itemBuilder: (context, index) {
-                                    final organization = donorsList[index];
+                                    final donor = donorsList[index];
                                     final isEvenIndex = index % 2 ==
                                         0; // Check if index is even
                                     final color = isEvenIndex
@@ -128,7 +153,7 @@ class _AdminDonorsState extends State<AdminDonors> {
                                           size: 50,
                                         ),
                                         title: Text(
-                                          organization.name,
+                                          donor.name,
                                           style: const TextStyle(
                                             color: Color(0xFFFFFFFF),
                                             fontSize: 21,
@@ -136,7 +161,7 @@ class _AdminDonorsState extends State<AdminDonors> {
                                           ),
                                         ),
                                         subtitle: Text(
-                                          organization.email,
+                                          donor.email,
                                           style: const TextStyle(
                                             color: Color(0xFFFFFFFF),
                                             fontSize: 15,
@@ -149,11 +174,10 @@ class _AdminDonorsState extends State<AdminDonors> {
                                           size: 20,
                                         ),
                                         onTap: () {
-                                          showDialog(
-                                            context: context,
-                                            builder: (context) =>
-                                                PendingOrganization(
-                                              pendingOrg: organization,
+                                          Navigator.of(context).push(
+                                            MaterialPageRoute(
+                                              builder: (context) =>
+                                                  DonorExpanded(donor: donor),
                                             ),
                                           );
                                         },

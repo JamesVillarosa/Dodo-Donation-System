@@ -1,4 +1,4 @@
-import 'package:cmsc_23_project/models/organization.dart';
+import 'package:cmsc_23_project/models/dummyModels.dart';
 import 'package:cmsc_23_project/pages/admin_view/adm_home.dart';
 import 'package:cmsc_23_project/pages/admin_view/adm_pending_expanded.dart';
 import 'package:flutter/material.dart';
