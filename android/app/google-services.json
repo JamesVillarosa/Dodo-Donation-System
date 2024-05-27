@@ -14,6 +14,38 @@
       },
       "oauth_client": [
         {
+          "client_id": "953564522138-6dsbqhpp7504nt7u7d4lbgovfdnt3g4p.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.cmsc_23_project",
+            "certificate_hash": "5db64fafcb07b80fb96b1ac3592188ecfa1a2a46"
+          }
+        },
+        {
+          "client_id": "953564522138-eedkg33mbh48t6ct0n2lkli074r58254.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.cmsc_23_project",
+            "certificate_hash": "0cfe432b53233724ca6f2aab5a076d176a86ab86"
+          }
+        },
+        {
+          "client_id": "953564522138-hdqi84th9t8rol84092tkn3ijsbakeej.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.cmsc_23_project",
+            "certificate_hash": "6d8bed3f46bf7bdc8cbed97a9d3638a70d649c11"
+          }
+        },
+        {
+          "client_id": "953564522138-kum931lnmska8vm252likgbejr5nuu15.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.cmsc_23_project",
+            "certificate_hash": "e4df0f8e97b872bd1d3dc0ae84ab98c1abd77493"
+          }
+        },
+        {
           "client_id": "953564522138-8g8j59smqi35qfsml7qk7s6norajqf45.apps.googleusercontent.com",
           "client_type": 3
         }

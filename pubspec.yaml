@@ -1,24 +1,32 @@
 name: cmsc_23_project
 description: "A new Flutter project."
-publish_to: 'none'
+publish_to: "none"
 version: 0.1.0
 
 environment:
-  sdk: '>=3.3.1 <4.0.0'
+  sdk: ">=2.17.0 <4.0.0"
 
 dependencies:
   cloud_firestore: ^4.17.3
+  email_validator: ^2.1.17
   firebase_auth: ^4.19.5
   firebase_core: ^2.31.0
+  firebase_storage: ^11.7.6
   flutter:
     sdk: flutter
   google_sign_in: ^6.2.1
+  image_picker: ^1.1.1
+  link_text: ^0.2.1
   provider: ^6.1.2
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^3.0.0
+  mobkit_dashed_border: ^0.0.6
 
 flutter:
   uses-material-design: true
+
+  assets:
+    - assets/google-icon.png
