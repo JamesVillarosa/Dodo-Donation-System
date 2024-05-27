@@ -1,8 +1,7 @@
-import 'package:cmsc_23_project/components/navbar.dart';
+import 'package:cmsc_23_project/components/admin/adm_navbar.dart';
 import 'package:flutter/material.dart';
 
-
-void main(){
+void main() {
   runApp(const MyApp());
 }
 
@@ -15,7 +14,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return const MaterialApp(
       title: 'How to use components',
-      home: NavigationPage(), // main widget
+      home: AdminNavigationBar(), // main widget
     );
   }
 }
