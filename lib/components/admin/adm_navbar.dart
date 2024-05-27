@@ -1,5 +1,4 @@
 import 'package:cmsc_23_project/pages/admin_view/adm_home.dart';
-import 'package:cmsc_23_project/pages/admin_view/adm_pending.dart';
 import 'package:flutter/material.dart';
 
 class AdminNavigationBar extends StatefulWidget {
@@ -15,7 +14,6 @@ class _AdminNavigationBarState extends State<AdminNavigationBar> {
   //list of pages to navigate
   List<Widget> pageList = [
     const AdminHome(),
-    const AdminPending(),
   ];
 
   @override
@@ -60,18 +58,11 @@ class _AdminNavigationBarState extends State<AdminNavigationBar> {
                   icon: Icon(Icons.home_rounded),
                   label: "Home",
                 ),
+                // make this make the user sign oout
                 BottomNavigationBarItem(
-                  icon: Icon(Icons.timelapse_rounded),
-                  label: "Pending",
+                  icon: Icon(Icons.exit_to_app_rounded),
+                  label: "Sign Out",
                 ),
-                // BottomNavigationBarItem(
-                //   icon: Icon(Icons.groups_2_rounded),
-                //   label: "Organizations",
-                // ),
-                // BottomNavigationBarItem(
-                //   icon: Icon(Icons.handshake),
-                //   label: "Donors",
-                // ),
               ],
             ),
           ),

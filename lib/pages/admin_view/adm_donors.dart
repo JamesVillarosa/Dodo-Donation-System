@@ -1,3 +1,4 @@
+import 'package:cmsc_23_project/components/admin/adm_navbar.dart';
 import 'package:cmsc_23_project/models/dummyModels.dart';
 import 'package:cmsc_23_project/pages/admin_view/adm_donor_expanded.dart';
 import 'package:cmsc_23_project/pages/admin_view/adm_home.dart';
@@ -93,7 +94,7 @@ class _AdminDonorsState extends State<AdminDonors> {
                         mainAxisAlignment: MainAxisAlignment.end,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          BackArrow(pageToNavigate: AdminHome()),
+                          BackArrow(pageToNavigate: AdminNavigationBar()),
                           Flexible(
                             child: Text(
                               "DONORS",

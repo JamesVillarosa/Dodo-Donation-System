@@ -1,5 +1,4 @@
 import 'package:cmsc_23_project/components/admin/adm_navcard.dart';
-import 'package:cmsc_23_project/pages/DonorView/profile.dart';
 import 'package:cmsc_23_project/pages/admin_view/adm_donors.dart';
 import 'package:cmsc_23_project/pages/admin_view/adm_organizations.dart';
 import 'package:cmsc_23_project/pages/admin_view/adm_pending.dart';
