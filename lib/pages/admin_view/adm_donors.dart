@@ -14,22 +14,7 @@ class AdminDonors extends StatefulWidget {
 
 class _AdminDonorsState extends State<AdminDonors> {
   // DUMMY DATA
-  List<Organization> donorsList = [
-    Organization(
-      name: "Organization One",
-      email: "org1@example.com",
-      contact: "123-456-7890",
-      address: "123 First St, City, Country",
-      proofImage: "assets/proof1.png",
-    ),
-    Organization(
-      name: "Organization Two",
-      email: "org2@example.com",
-      contact: "098-765-4321",
-      address: "456 Second St, City, Country",
-      proofImage: "assets/proof2.png",
-    ),
-  ];
+  List<Organization> donorsList = [];
 
   @override
   Widget build(BuildContext context) {

@@ -16,19 +16,19 @@ class _AdminPendingState extends State<AdminPending> {
   // DUMMY DATA
   List<Organization> pendingList = [
     Organization(
-      name: "Organization One",
-      email: "org1@example.com",
-      contact: "123-456-7890",
-      address: "123 First St, City, Country",
-      proofImage: "assets/proof1.png",
-    ),
+        name: "Organization One",
+        email: "org1@example.com",
+        contact: "123-456-7890",
+        address: "123 First St, City, Country",
+        proofImages: ["assets/image7.jpg"],
+        initiatives: []),
     Organization(
-      name: "Organization Two",
-      email: "org2@example.com",
-      contact: "098-765-4321",
-      address: "456 Second St, City, Country",
-      proofImage: "assets/proof2.png",
-    ),
+        name: "Organization Two",
+        email: "org2@example.com",
+        contact: "098-765-4321",
+        address: "456 Second St, City, Country",
+        proofImages: ["assets/image7.jpg"],
+        initiatives: []),
   ];
 
   @override

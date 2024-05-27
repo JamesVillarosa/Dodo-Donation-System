@@ -18,11 +18,7 @@ class _PendingOrganizationState extends State<PendingOrganization> {
     Organization organization = widget.pendingOrg;
 
     // DUMMY DATA FOR IMAGES
-    List<String> proofImages = [
-      'assets/image7.jpg',
-      'assets/image7.jpg',
-      'assets/image7.jpg',
-    ];
+    List<String> proofImages = organization.proofImages;
 
     final header = Expanded(
       flex: 1,
@@ -77,28 +73,68 @@ class _PendingOrganizationState extends State<PendingOrganization> {
             ],
           ),
           // Email
-          Text(
-            organization.email,
-            style: const TextStyle(
-                color: Color(0xFF252525),
-                fontWeight: FontWeight.normal,
-                fontSize: 15),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              const Icon(
+                Icons.email_outlined,
+                size: 15,
+                color: Color(0xFF44CD7B),
+              ),
+              const SizedBox(
+                width: 10,
+              ),
+              Text(
+                organization.email,
+                style: const TextStyle(
+                    color: Color(0xFF252525),
+                    fontWeight: FontWeight.normal,
+                    fontSize: 15),
+              ),
+            ],
           ),
           // Phone number
-          Text(
-            organization.contact,
-            style: const TextStyle(
-                color: Color(0xFF252525),
-                fontWeight: FontWeight.normal,
-                fontSize: 15),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              const Icon(
+                Icons.phone_outlined,
+                size: 15,
+                color: Color(0xFF44CD7B),
+              ),
+              const SizedBox(
+                width: 10,
+              ),
+              Text(
+                organization.contact,
+                style: const TextStyle(
+                    color: Color(0xFF252525),
+                    fontWeight: FontWeight.normal,
+                    fontSize: 15),
+              ),
+            ],
           ),
+
           // Address
-          Text(
-            organization.address,
-            style: const TextStyle(
-                color: Color(0xFF252525),
-                fontWeight: FontWeight.normal,
-                fontSize: 15),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              const Icon(
+                Icons.map_outlined,
+                size: 15,
+                color: Color(0xFF44CD7B),
+              ),
+              const SizedBox(
+                width: 10,
+              ),
+              Text(
+                organization.address,
+                style: const TextStyle(
+                    color: Color(0xFF252525),
+                    fontWeight: FontWeight.normal,
+                    fontSize: 15),
+              ),
+            ],
           ),
         ],
       ),
