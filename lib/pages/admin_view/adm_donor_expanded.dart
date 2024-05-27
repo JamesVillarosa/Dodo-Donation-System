@@ -1,5 +1,6 @@
 import 'package:cmsc_23_project/components/backArrow.dart';
 import 'package:cmsc_23_project/models/dummyModels.dart';
+import 'package:cmsc_23_project/pages/admin_view/adm_donors.dart';
 import 'package:cmsc_23_project/pages/admin_view/adm_organizations.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -32,7 +33,7 @@ class _DonorExpandedState extends State<DonorExpanded> {
           mainAxisAlignment: MainAxisAlignment.end,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            BackArrow(pageToNavigate: AdminOrganization()),
+            BackArrow(pageToNavigate: AdminDonors()),
             Flexible(
               child: Text(
                 "PROFILE",
