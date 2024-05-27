@@ -1,6 +1,6 @@
 import 'package:cmsc_23_project/models/organization.dart';
 import 'package:cmsc_23_project/pages/admin_view/adm_home.dart';
-import 'package:cmsc_23_project/pages/admin_view/adm_pending_expanded.dart';
+import 'package:cmsc_23_project/pages/admin_view/adm_organization_expanded.dart';
 import 'package:flutter/material.dart';
 
 import 'package:cmsc_23_project/components/backArrow.dart';
@@ -16,20 +16,66 @@ class _AdminOrganizationState extends State<AdminOrganization> {
   // DUMMY DATA
   List<Organization> organizationList = [
     Organization(
-      name: "Organization One",
-      email: "org1@example.com",
-      contact: "123-456-7890",
-      address: "123 First St, City, Country",
-      proofImage: "assets/proof1.png",
-    ),
-    Organization(
-      name: "Organization Two",
-      email: "org2@example.com",
-      contact: "098-765-4321",
-      address: "456 Second St, City, Country",
-      proofImage: "assets/proof2.png",
+      name: 'Charity Organization',
+      email: 'contact@charity.org',
+      contact: '123-456-7890',
+      address: '123 Charity Lane',
+      proofImages: [
+        'assets/image1.png',
+        'assets/image2.png',
+        'assets/image3.png'
+      ],
+      initiatives: [
+        Initiative(
+          name: 'Medical Aid',
+          createdDate: DateTime(2023, 6, 15),
+          organizer: 'Jane Smith',
+          description: 'Providing medical aid to underprivileged communities.',
+        ),
+        Initiative(
+          name: 'Food Drive',
+          createdDate: DateTime(2023, 5, 1),
+          organizer: 'John Doe',
+          description: 'A community food drive to help those in need.',
+        ),
+        Initiative(
+          name: 'Educational Support',
+          createdDate: DateTime(2023, 7, 20),
+          organizer: 'Michael Johnson',
+          description: 'Supporting education for children in rural areas.',
+        )
+      ],
     ),
   ];
+
+  final emptyList = const Center(
+    child: Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Icon(
+          Icons.warning_rounded,
+          size: 60,
+          color: Color(0xFF44CD7B),
+        ),
+        Text(
+          textAlign: TextAlign.center,
+          "UH-OH!",
+          style: TextStyle(
+            color: Color(0xFF44CD7B),
+            fontSize: 30,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        Text(
+          textAlign: TextAlign.center,
+          "Looks like there are no registered organizations yet.",
+          style: TextStyle(
+            color: Color(0xFF252525),
+          ),
+        ),
+      ],
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -91,34 +137,7 @@ class _AdminOrganizationState extends State<AdminOrganization> {
                                 MediaQuery.of(context).size.height * 0.005,
                           ),
                           child: organizationList.isEmpty
-                              ? const Center(
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Icon(
-                                        Icons.warning_rounded,
-                                        size: 60,
-                                        color: Color(0xFF44CD7B),
-                                      ),
-                                      Text(
-                                        textAlign: TextAlign.center,
-                                        "UH-OH!",
-                                        style: TextStyle(
-                                          color: Color(0xFF44CD7B),
-                                          fontSize: 30,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                                      Text(
-                                        textAlign: TextAlign.center,
-                                        "Looks like there are no registered organizations yet.",
-                                        style: TextStyle(
-                                          color: Color(0xFF252525),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                )
+                              ? emptyList
                               : ListView.builder(
                                   itemCount: organizationList.length,
                                   itemBuilder: (context, index) {
@@ -165,11 +184,12 @@ class _AdminOrganizationState extends State<AdminOrganization> {
                                           size: 20,
                                         ),
                                         onTap: () {
-                                          showDialog(
-                                            context: context,
-                                            builder: (context) =>
-                                                PendingOrganization(
-                                              pendingOrg: organization,
+                                          Navigator.of(context).push(
+                                            MaterialPageRoute(
+                                              builder: (context) =>
+                                                  OrganizationExpanded(
+                                                      organization:
+                                                          organization),
                                             ),
                                           );
                                         },
