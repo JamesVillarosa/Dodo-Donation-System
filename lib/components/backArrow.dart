@@ -3,9 +3,8 @@ import 'package:flutter/material.dart';
 class BackArrow extends StatefulWidget {
   final Widget pageToNavigate;
 
-
   //use it like this --> BackArrow(pageToNavigate: NavigationPage()),
-  
+
   const BackArrow({
     super.key,
     required this.pageToNavigate,
@@ -28,7 +27,7 @@ class _BackArrowState extends State<BackArrow> {
         );
       },
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(20, 0, 0, 0),
+        padding: const EdgeInsets.fromLTRB(0, 0, 0, 15),
         child: Ink(
           decoration: const ShapeDecoration(
             color: Color(0xFF151515),

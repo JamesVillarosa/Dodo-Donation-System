@@ -1,10 +1,10 @@
 name: cmsc_23_project
 description: "A new Flutter project."
-publish_to: 'none'
+publish_to: "none"
 version: 0.1.0
 
 environment:
-  sdk: '>=3.3.1 <4.0.0'
+  sdk: ">=3.3.1 <4.0.0"
 
 dependencies:
   flutter:
@@ -23,3 +23,4 @@ flutter:
 
   assets:
     - assets/image7.jpg
+    - assets/image_placeholder.jpg
