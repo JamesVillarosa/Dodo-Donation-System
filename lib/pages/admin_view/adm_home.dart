@@ -1,5 +1,7 @@
 import 'package:cmsc_23_project/components/admin/adm_navcard.dart';
 import 'package:cmsc_23_project/pages/DonorView/profile.dart';
+import 'package:cmsc_23_project/pages/admin_view/adm_donors.dart';
+import 'package:cmsc_23_project/pages/admin_view/adm_organizations.dart';
 import 'package:cmsc_23_project/pages/admin_view/adm_pending.dart';
 import 'package:flutter/material.dart';
 
@@ -73,7 +75,7 @@ class _AdminHomeState extends State<AdminHome> {
                                   Navigator.of(context).push(
                                     MaterialPageRoute(
                                       builder: (context) =>
-                                          const DonorProfile(),
+                                          const AdminOrganization(),
                                     ),
                                   );
                                 },
@@ -86,8 +88,7 @@ class _AdminHomeState extends State<AdminHome> {
                                 onTap: () async {
                                   Navigator.of(context).push(
                                     MaterialPageRoute(
-                                      builder: (context) =>
-                                          const DonorProfile(),
+                                      builder: (context) => const AdminDonors(),
                                     ),
                                   );
                                 },

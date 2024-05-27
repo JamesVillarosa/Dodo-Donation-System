@@ -46,6 +46,7 @@ class NavCard extends StatelessWidget {
                   Icon(
                     icon,
                     size: 51,
+                    color: const Color(0xFF44CD7B),
                   )
                 ],
               ),
