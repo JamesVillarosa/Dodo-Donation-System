@@ -84,7 +84,7 @@ class _DonorDonateState extends State<DonorDonate> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const SizedBox(height: 80),
-                    const BackArrow(pageToNavigate: NavigationPage()),
+                    BackArrow(pageToNavigate: NavigationPage()),
                     const SizedBox(height: 20),
                     Padding(
                       padding: const EdgeInsets.fromLTRB(25, 0, 0, 0),

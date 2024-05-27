@@ -54,7 +54,7 @@ class _DonationStatusState extends State<DonationStatus> {
                   children: [
                     Container(
                       color: Colors.white,
-                      padding: const EdgeInsets.all(20.0),
+                      padding: const EdgeInsets.only(top: 20.0, left: 20.0, right: 20.0),
                       child: Row(
                         children: [
                           SizedBox(width: 5),
@@ -78,38 +78,45 @@ class _DonationStatusState extends State<DonationStatus> {
                         ],
                       ),
                     ),
-                    ListView.builder(
-                      shrinkWrap: true,
-                      physics: NeverScrollableScrollPhysics(),
-                      itemCount: docs.length,
-                      itemBuilder: (context, index) {
-                        Donation donation = Donation.fromJson(
-                          snapshot.data?.docs[index].data() as Map<String, dynamic>); // Convert Firestore document data to a Detail object
-                        donation.id = snapshot.data?.docs[index].id;
-                          if(donation.status == "pending"){
-                            return GestureDetector(
-                              onLongPress: () {
-                                var donationUpdate = context.read<DonationProvider>();
-                                donationUpdate.updateDonation(donation.id, "cancelled");
-                              },
-                              child: Padding(
+                    Transform.translate(
+                      offset: Offset(0, -30), // Adjust the vertical offset to move it upwards
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 20.0), // Adjust padding as needed
+                        child: ListView.builder(
+                          shrinkWrap: true,
+                          physics: NeverScrollableScrollPhysics(),
+                          itemCount: docs.length,
+                          itemBuilder: (context, index) {
+                            Donation donation = Donation.fromJson(
+                              snapshot.data?.docs[index].data() as Map<String, dynamic>
+                            ); // Convert Firestore document data to a Detail object
+                            donation.id = snapshot.data?.docs[index].id;
+                            if (donation.status == "pending") {
+                              return GestureDetector(
+                                onLongPress: () {
+                                  var donationUpdate = context.read<DonationProvider>();
+                                  donationUpdate.updateDonation(donation.id, "cancelled");
+                                },
+                                child: Padding(
+                                  padding: const EdgeInsets.only(bottom: 15.0),
+                                  child: DonationList(
+                                    donationTitle: donation.date.toString(),
+                                    donationSubtitle: donation.orgName,
+                                  ),
+                                ),
+                              );
+                            } else {
+                              return Padding(
                                 padding: const EdgeInsets.only(bottom: 15.0),
                                 child: DonationList(
                                   donationTitle: donation.date.toString(),
                                   donationSubtitle: donation.orgName,
                                 ),
-                              ),
-                            );
-                          } else {
-                            return Padding( 
-                              padding: const EdgeInsets.only(bottom: 15.0),
-                              child: DonationList(
-                                donationTitle: donation.date.toString(),
-                                donationSubtitle: donation.orgName,
-                              ),
-                            );
-                          }
-                      },
+                              );
+                            }
+                          },
+                        ),
+                      ),
                     ),
                     const SizedBox(height: 200),
                   ],

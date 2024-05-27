@@ -53,7 +53,7 @@ class _DonationSuccessState extends State<DonationSuccess> {
                 onTap: () {
                   Navigator.pushReplacement(
                     context,
-                    MaterialPageRoute(builder: (context) => const NavigationPage()),
+                    MaterialPageRoute(builder: (context) => NavigationPage()),
                   );
                 },
                 text: "BACK TO HOME",

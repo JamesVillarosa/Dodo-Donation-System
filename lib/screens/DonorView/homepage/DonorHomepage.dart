@@ -1,3 +1,4 @@
+import 'package:cmsc_23_project/components/navbar.dart';
 import 'package:cmsc_23_project/screens/DonorView/homepage/affiliated_donations/affiliatedDonation.dart';
 import 'package:cmsc_23_project/screens/DonorView/homepage/donations.dart';
 import 'package:cmsc_23_project/screens/DonorView/homepage/donation_status/donationStatus.dart';
@@ -5,6 +6,9 @@ import 'package:cmsc_23_project/providers/user_auth_provider.dart';
 import 'package:cmsc_23_project/screens/DonorView/donor_profile.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:cmsc_23_project/providers/user_provider.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:cmsc_23_project/models/user_model.dart';
 
 
 class DonorHome extends StatefulWidget {
@@ -15,8 +19,12 @@ class DonorHome extends StatefulWidget {
 }
 
 class _DonorHomeState extends State<DonorHome> {
+
   @override
   Widget build(BuildContext context) {
+    final userInfo = Provider.of<UserProvider>(context);
+    final userStream = userInfo.users;
+
     return Scaffold(
       backgroundColor: const Color(0xFF23BE61),
       body: SingleChildScrollView(
@@ -25,19 +33,52 @@ class _DonorHomeState extends State<DonorHome> {
           children: [
             const SizedBox(height: 70),
             
-            const Padding(
-              padding: EdgeInsets.fromLTRB(25, 0, 0, 0),
-              //backend needed here
-              //display the name of the user
-              child: Text(
-                  'Hi, User!',
-                  style: TextStyle(
-                    color: Color(0xFFFFFFFF),
-                    fontWeight: FontWeight.bold,
-                    fontSize: 50,
-                  ),
-              ),
-            ),  
+            Consumer<UserAuthProvider>(
+              builder: (context, userProvider, _) {
+                final currentUser = userProvider.currentUser;
+
+                return StreamBuilder<QuerySnapshot>(
+                  stream: userStream,
+                  builder: (context, snapshot) {
+                    if (snapshot.hasError) {
+                      return Center(
+                        child: Text("Error encountered! ${snapshot.error}"),
+                      );
+                    } else if (snapshot.connectionState ==
+                        ConnectionState.waiting) {
+                      return Center(
+                        child: CircularProgressIndicator(),
+                      );
+                    } else if (!snapshot.hasData ||
+                        snapshot.data!.docs.isEmpty) {
+                      return Center(
+                        child: Text("No User Found"),
+                      );
+                    } else {
+                      final users = snapshot.data!.docs;
+                      final matchingUser = users.firstWhere(
+                        (doc) => doc['userEmail'] == currentUser?.email,
+                      );
+
+                      final user = AppUser.fromJson(
+                          matchingUser.data() as Map<String, dynamic>);
+                      return Padding(
+                        padding: const EdgeInsets.fromLTRB(25, 0, 0, 0),
+                        child: Text(
+                          'Hi, ${user.firstName}!',
+                          style: TextStyle(
+                            color: Color(0xFFFFFFFF),
+                            fontWeight: FontWeight.bold,
+                            fontSize: 50,
+                          ),
+                        ),
+                      );
+                    }
+                  },
+                );
+              },
+            ),
+
             const Padding(
               padding: EdgeInsets.fromLTRB(25, 0, 25, 0),
               child: Text(
@@ -97,7 +138,7 @@ class _DonorHomeState extends State<DonorHome> {
                         // navigate to other page when donor status is clicked
                         Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => const DonationStatusPage()),
+                          MaterialPageRoute(builder: (context) => const NavigationPage(pageIndex: 1)),
                         );
                       },
                       child: Card(
@@ -205,7 +246,7 @@ class _DonorHomeState extends State<DonorHome> {
                         // navigate to other page when donor status is clicked
                         Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => const DonorProfile()),
+                          MaterialPageRoute(builder: (context) => const NavigationPage(pageIndex: 2)),
                         );
                       },
                       child: Card(

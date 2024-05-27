@@ -56,7 +56,7 @@ class _DonationState extends State<Donation> {
                   children: [
                     Container(
                       color: Colors.white,
-                      padding: const EdgeInsets.all(20.0),
+                      padding: const EdgeInsets.only(top: 20.0, left: 20.0, right: 20.0),
                       child: Row(
                         children: [
                           SizedBox(width: 5),
@@ -80,46 +80,54 @@ class _DonationState extends State<Donation> {
                         ],
                       ),
                     ),
-                    ListView.builder(
-                      shrinkWrap: true,
-                      physics: NeverScrollableScrollPhysics(),
-                      itemCount: docs.length,
-                      itemBuilder: (context, index) {
-                        Organization organization = Organization.fromMap(
-                          docs[index].data() as Map<String, dynamic>);
-                        organization.id = docs[index].id;
-                        if(organization.isApproved == true){
-                          if(organization.isOpen == true){
-                            return GestureDetector(
-                              onTap: () {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) => DonorDonate(
-                                      id: organization.id,
+                    Transform.translate(
+                      offset: Offset(0, -30), // Adjust the vertical offset to move it upwards
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 20.0), // Adjust padding as needed
+                        child: ListView.builder(
+                          shrinkWrap: true,
+                          physics: NeverScrollableScrollPhysics(),
+                          itemCount: docs.length,
+                          itemBuilder: (context, index) {
+                            Organization organization = Organization.fromMap(
+                              docs[index].data() as Map<String, dynamic>
+                            );
+                            organization.id = docs[index].id;
+                            if (organization.isApproved == true) {
+                              if (organization.isOpen == true) {
+                                return GestureDetector(
+                                  onTap: () {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) => DonorDonate(
+                                          id: organization.id,
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                  child: Padding(
+                                    padding: const EdgeInsets.only(bottom: 15.0),
+                                    child: DonationList(
+                                      donationTitle: organization.name,
+                                      donationSubtitle: "This organization is open for donations",
                                     ),
                                   ),
                                 );
-                              },
-                              child: Padding(
-                                padding: const EdgeInsets.only(bottom: 15.0),
-                                child: DonationList(
-                                  donationTitle: organization.name,
-                                  donationSubtitle: "This organization is open for donations",
-                                ),
-                              ),
-                            );
-                          } else {
-                            return Padding(
-                              padding: const EdgeInsets.only(bottom: 15.0),
-                              child: DonationList(
-                                donationTitle: organization.name,
-                                donationSubtitle: "This organization is close for donations",
-                              ),
-                            );
-                          }
-                        }
-                      },
+                              } else {
+                                return Padding(
+                                  padding: const EdgeInsets.only(bottom: 15.0),
+                                  child: DonationList(
+                                    donationTitle: organization.name,
+                                    donationSubtitle: "This organization is closed for donations",
+                                  ),
+                                );
+                              }
+                            }
+                            return SizedBox.shrink(); // Return an empty widget if not approved
+                          },
+                        ),
+                      ),
                     ),
                     const SizedBox(height: 200),
                   ],

@@ -4,14 +4,16 @@ import 'package:cmsc_23_project/screens/DonorView/donor_profile.dart';
 import 'package:flutter/material.dart';
 
 class NavigationPage extends StatefulWidget {
-  const NavigationPage({Key? key});
+  final int? pageIndex;
 
+  const NavigationPage({Key? key, this.pageIndex});
+  
   @override
   State<NavigationPage> createState() => _NavBarState();
 }
 
 class _NavBarState extends State<NavigationPage> {
-  int pageIndex = 0;
+  late int pageIndex;
 
   //list of pages to navigate
   List<Widget> pageList = [
@@ -19,6 +21,12 @@ class _NavBarState extends State<NavigationPage> {
     const DonationStatusPage(),
     const DonorProfile(),
   ];
+  
+  @override
+  void initState() {
+    super.initState();
+    pageIndex = widget.pageIndex ?? 0; // Initializing pageIndex from widget parameter
+  }
 
   @override
   Widget build(BuildContext context) {
