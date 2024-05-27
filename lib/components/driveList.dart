@@ -27,9 +27,8 @@ class _DonationListState extends State<DonationList> {
             child: Padding(
               padding: EdgeInsets.all(10.0), // Adjust the padding as needed
               child: Icon(
-                Icons.move_to_inbox_outlined,
-                size: 40,
-                color: Colors.black, // Set icon color to black
+                Icons.volunteer_activism,
+                size: 35,
               ),
             ),
           ),
@@ -43,8 +42,8 @@ class _DonationListState extends State<DonationList> {
           subtitle: Text(
             widget.donationSubtitle,    // get the donation subtitle
             style: const TextStyle(
-              color: Color.fromARGB(255, 0, 0, 0),
-              fontSize: 14,
+              color: Color(0xFF61677A),
+              fontSize: 16,
               fontWeight: FontWeight.w500,
               fontStyle: FontStyle.normal,
             ),

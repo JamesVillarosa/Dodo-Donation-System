@@ -1,12 +1,11 @@
 import 'package:cmsc_23_project/components/buttons.dart';
 import 'package:cmsc_23_project/components/formField.dart';
-import 'package:cmsc_23_project/pages/DonorView/donorDonates/qrPage.dart';
 import 'package:flutter/material.dart';
 
 class DonationForm extends StatefulWidget {
   final void Function(String view) onNext;
 
-  const DonationForm({required this.onNext, Key? key}) : super(key: key);
+  const DonationForm({required this.onNext, super.key});
 
   @override
   State<DonationForm> createState() => _DonationFormState();
@@ -17,7 +16,6 @@ class _DonationFormState extends State<DonationForm> {
 
   final otherDonationController = TextEditingController();
   final weightController = TextEditingController();
-  String? _selectedTransportService;
 
   @override
   Widget build(BuildContext context) {
@@ -136,50 +134,6 @@ class _DonationFormState extends State<DonationForm> {
 
                     const SizedBox(height: 20),
 
-
-                    const Text(
-                      'Transport Service:*',
-                      style: TextStyle(
-                        fontSize: 20.0,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-
-
-                    const SizedBox(height: 5),
-
-
-                    DropdownButtonFormField(
-                      value: _selectedTransportService,
-                      items: <String>['Pick-up', 'Drop-off']
-                          .map<DropdownMenuItem<String>>((String value) {
-                        return DropdownMenuItem<String>(
-                          value: value,
-                          child: Text(value),
-                        );
-                      }).toList(),
-                      onChanged: (String? newValue) {
-                        setState(() {
-                          _selectedTransportService = newValue;
-                        });
-                      },
-                      decoration: InputDecoration(
-                        contentPadding:
-                            const EdgeInsets.symmetric(vertical: 5.0, horizontal: 10.0),
-                        enabledBorder: OutlineInputBorder(
-                          borderSide: const BorderSide(color: Color(0xFF23BE61)),
-                          borderRadius: BorderRadius.circular(10.0),
-                        ),
-                        focusedBorder: const OutlineInputBorder(
-                          borderSide: BorderSide(color: Color(0xFF23BE61)),
-                        ),
-                        fillColor: const Color(0xFFFFFFFF),
-                        filled: true,
-                      ),
-                    ),
-
-                    const SizedBox(height: 20),
-
                     Row(
                       children: [
                         const Text(
@@ -239,16 +193,11 @@ class _DonationFormState extends State<DonationForm> {
                     const SizedBox(height: 20),
 
 
+
+                    //donation form next --> go to date and time
                     CustomButton(
                       onTap: () {
-                        if (_selectedTransportService == 'Pick-up') {
-                          widget.onNext('pickUp');
-                        } else { // else if drop-off go to save qr
-                          Navigator.pushReplacement(
-                              context,
-                              MaterialPageRoute(builder: (context) => const SaveQRPage()),
-                          );
-                        }
+                        widget.onNext('dateTime');
                       },
                       text: 'NEXT',
                     ),

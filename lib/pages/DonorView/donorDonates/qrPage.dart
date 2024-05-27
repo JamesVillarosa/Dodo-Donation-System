@@ -1,6 +1,5 @@
 import 'package:cmsc_23_project/components/buttons.dart';
 import 'package:cmsc_23_project/pages/DonorView/donorDonates/donationSuccess.dart';
-import 'package:cmsc_23_project/pages/DonorView/homepage/DonorHomepage.dart';
 import 'package:flutter/material.dart';
 
 class SaveQRPage extends StatefulWidget {

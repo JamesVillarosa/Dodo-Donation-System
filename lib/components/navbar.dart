@@ -1,5 +1,5 @@
 import 'package:cmsc_23_project/pages/DonorView/homepage/DonorHomepage.dart';
-import 'package:cmsc_23_project/pages/DonorView/donorDonates/DonorDonate.dart';
+import 'package:cmsc_23_project/pages/DonorView/homepage/donation_status/donationStatus.dart';
 import 'package:cmsc_23_project/pages/DonorView/profile.dart';
 import 'package:flutter/material.dart';
 
@@ -16,7 +16,7 @@ class _NavBarState extends State<NavigationPage> {
   //list of pages to navigate
   List<Widget> pageList = [
     const DonorHome(),
-    const DonorDonate(),
+    const DonationStatusPage(),
     const DonorProfile(),
   ];
 
@@ -62,7 +62,7 @@ class _NavBarState extends State<NavigationPage> {
                 ),
                 BottomNavigationBarItem(
                   icon: Icon(IconData(0xf01d4, fontFamily: 'MaterialIcons')),
-                  label: "Donate",
+                  label: "Donation",
                 ),
                 BottomNavigationBarItem(
                   icon: Icon(IconData(0xf522, fontFamily: 'MaterialIcons')),

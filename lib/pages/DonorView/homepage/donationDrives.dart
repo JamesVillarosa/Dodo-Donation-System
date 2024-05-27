@@ -1,5 +1,4 @@
 import 'package:cmsc_23_project/components/driveList.dart';
-import 'package:cmsc_23_project/components/navbar.dart';
 import 'package:flutter/material.dart';
 
 class DonationDrive extends StatefulWidget {
@@ -21,7 +20,7 @@ class _DonationDriveState extends State<DonationDrive> {
         builder: (context, constraints) {
           return Container(
             color: Colors.white,
-            height: 100, // Fill available height
+            height: constraints.maxHeight, // Fill available height
             child: SingleChildScrollView(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -33,87 +32,110 @@ class _DonationDriveState extends State<DonationDrive> {
                       children: [
                         SizedBox(width: 5),
                         Text(
-                          'Donors',
+                          'Donation Drives',
                           style: TextStyle(
                             fontSize: 25.0,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
-                        SizedBox(width: 100),
+                        SizedBox(width: 90),
+                        Text(
+                          'Filter',
+                          style: TextStyle(
+                            color: Color(0xFF3D3B40),
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        SizedBox(width: 10),
+                        Icon(Icons.filter_list),
                       ],
                     ),
                   ),
                   const SizedBox(height: 15),
                   const DonationList(
-                    donationTitle: "Donation By Name",
-                    donationSubtitle: "Donation Status: ",
+                    donationTitle: "Donation Drive Name",
+                    donationSubtitle: "Organization Name that spearheaded the donation dive",
                   ),
 
                   const SizedBox(height: 15),
 
                   const DonationList(
-                    donationTitle: "Donation By Name",
-                    donationSubtitle: "Donation Status: ",
+                    donationTitle: "Donation Drive Name",
+                    donationSubtitle: "Organization Name that spearheaded the donation dive",
                   ),
-                  
-                  const SizedBox(height: 15),
 
-                  const DonationList(
-                    donationTitle: "Donation By Name",
-                    donationSubtitle: "Donation Status: ",
-                  ),
+                  // Add more DonationList widgets here
 
                   
                   const SizedBox(height: 15),
 
                   const DonationList(
-                    donationTitle: "Donation By Name",
-                    donationSubtitle: "Donation Status: ",
+                    donationTitle: "Donation Drive Name",
+                    donationSubtitle: "Organization Name that spearheaded the donation dive",
                   ),
 
                   
                   const SizedBox(height: 15),
 
                   const DonationList(
-                    donationTitle: "Donation By Name",
-                    donationSubtitle: "Donation Status: ",
+                    donationTitle: "Donation Drive Name",
+                    donationSubtitle: "Organization Name that spearheaded the donation dive",
                   ),
+
                   
                   const SizedBox(height: 15),
 
                   const DonationList(
-                    donationTitle: "Donation By Name",
-                    donationSubtitle: "Donation Status: ",
+                    donationTitle: "Donation Drive Name",
+                    donationSubtitle: "Organization Name that spearheaded the donation dive",
                   ),
+
+
                   
                   const SizedBox(height: 15),
 
                   const DonationList(
-                    donationTitle: "Donation By Name",
-                    donationSubtitle: "Donation Status: ",
+                    donationTitle: "Donation Drive Name",
+                    donationSubtitle: "Organization Name that spearheaded the donation dive",
                   ),
+
+
                   
                   const SizedBox(height: 15),
 
                   const DonationList(
-                    donationTitle: "Donation By Name",
-                    donationSubtitle: "Donation Status: ",
+                    donationTitle: "Donation Drive Name",
+                    donationSubtitle: "Organization Name that spearheaded the donation dive",
                   ),
+
+
                   
                   const SizedBox(height: 15),
 
                   const DonationList(
-                    donationTitle: "Donation By Name",
-                    donationSubtitle: "Donation Status: ",
+                    donationTitle: "Donation Drive Name",
+                    donationSubtitle: "Organization Name that spearheaded the donation dive",
                   ),
+
+
                   
                   const SizedBox(height: 15),
 
                   const DonationList(
-                    donationTitle: "Donation By Name",
-                    donationSubtitle: "Donation Status: ",
+                    donationTitle: "Donation Drive Name",
+                    donationSubtitle: "Organization Name that spearheaded the donation dive",
                   ),
-                  const SizedBox(height: 100),
+
+
+                  
+                  const SizedBox(height: 15),
+
+                  const DonationList(
+                    donationTitle: "Donation Drive Name",
+                    donationSubtitle: "Organization Name that spearheaded the donation dive",
+                  ),
+
+                  const SizedBox(height: 200),
                 ],
               ),
             ),
