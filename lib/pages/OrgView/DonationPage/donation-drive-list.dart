@@ -1,5 +1,6 @@
 import 'package:cmsc_23_project/components/driveList.dart';
 import 'package:flutter/material.dart';
+import 'donor_profile_dropoff.dart'; // Assuming you have a DonorProfile page
 
 class DonationStatus extends StatefulWidget {
   const DonationStatus({Key? key});
@@ -53,42 +54,94 @@ class _DonationStatusState extends State<DonationStatus> {
                   ),
                   const SizedBox(height: 15),
 
-                  // long press to cancel donation
-
-                  const DonationList(
-                    donationTitle: "Donation By Name",
-                    donationSubtitle: "Donation Status: ",
+                  // Wrap each DonationList with GestureDetector
+                  GestureDetector(
+                    onTap: () {
+                      // Navigate to DonorProfile page
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => donor_profile_dropoff(),
+                        ),
+                      );
+                    },
+                    child: const DonationList(
+                      donationTitle: "Donation By Name",
+                      donationSubtitle: "Donation Status: ",
+                    ),
                   ),
 
                   const SizedBox(height: 15),
 
-                  const DonationList(
-                    donationTitle: "Donation By Name",
-                    donationSubtitle: "Donation Status: ",
+                  GestureDetector(
+                    onTap: () {
+                      // Navigate to DonorProfile page
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => donor_profile_dropoff(),
+                        ),
+                      );
+                    },
+                    child: const DonationList(
+                      donationTitle: "Donation By Name",
+                      donationSubtitle: "Donation Status: ",
+                    ),
                   ),
 
                   const SizedBox(height: 15),
 
-                  const DonationList(
-                    donationTitle: "Donation By Name",
-                    donationSubtitle: "Donation Status: ",
+                  GestureDetector(
+                    onTap: () {
+                      // Navigate to DonorProfile page
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => donor_profile_dropoff(),
+                        ),
+                      );
+                    },
+                    child: const DonationList(
+                      donationTitle: "Donation By Name",
+                      donationSubtitle: "Donation Status: ",
+                    ),
                   ),
 
                   const SizedBox(height: 15),
 
-                  const DonationList(
-                    donationTitle: "Donation By Name",
-                    donationSubtitle: "Donation Status: ",
+                  GestureDetector(
+                    onTap: () {
+                      // Navigate to DonorProfile page
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => donor_profile_dropoff(),
+                        ),
+                      );
+                    },
+                    child: const DonationList(
+                      donationTitle: "Donation By Name",
+                      donationSubtitle: "Donation Status: ",
+                    ),
                   ),
 
                   const SizedBox(height: 15),
 
-                  const DonationList(
-                    donationTitle: "Donation By Name",
-                    donationSubtitle: "Donation Status: ",
+                  GestureDetector(
+                    onTap: () {
+                      // Navigate to DonorProfile page
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => donor_profile_dropoff(),
+                        ),
+                      );
+                    },
+                    child: const DonationList(
+                      donationTitle: "Donation By Name",
+                      donationSubtitle: "Donation Status: ",
+                    ),
                   ),
-                  
-
                   const SizedBox(height: 200),
                 ],
               ),
@@ -99,4 +152,3 @@ class _DonationStatusState extends State<DonationStatus> {
     );
   }
 }
-
