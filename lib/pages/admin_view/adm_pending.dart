@@ -1,8 +1,4 @@
-import 'dart:ffi';
-
-import 'package:cmsc_23_project/components/admin/adm_navcard.dart';
 import 'package:cmsc_23_project/models/organization.dart';
-import 'package:cmsc_23_project/pages/DonorView/profile.dart';
 import 'package:cmsc_23_project/pages/admin_view/adm_home.dart';
 import 'package:cmsc_23_project/pages/admin_view/adm_pending_expanded.dart';
 import 'package:flutter/material.dart';
@@ -162,12 +158,12 @@ class _AdminPendingState extends State<AdminPending> {
                                             fontWeight: FontWeight.w300,
                                           ),
                                         ),
-                                        onTap: () {
-                                          showDialog(
-                                            context: context,
-                                            builder: (context) =>
-                                                PendingOrganization(
-                                              pendingOrg: organization,
+                                        onTap: () async {
+                                          Navigator.of(context).push(
+                                            MaterialPageRoute(
+                                              builder: (context) =>
+                                                  PendingOrganization(
+                                                      pendingOrg: organization),
                                             ),
                                           );
                                         },

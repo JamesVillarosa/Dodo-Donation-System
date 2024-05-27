@@ -1,4 +1,6 @@
+import 'package:cmsc_23_project/components/backArrow.dart';
 import 'package:cmsc_23_project/models/organization.dart';
+import 'package:cmsc_23_project/pages/admin_view/adm_pending.dart';
 import 'package:flutter/material.dart';
 
 class PendingOrganization extends StatefulWidget {
@@ -15,233 +17,322 @@ class _PendingOrganizationState extends State<PendingOrganization> {
   Widget build(BuildContext context) {
     Organization organization = widget.pendingOrg;
 
-    return Dialog(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15.0)),
-      backgroundColor: const Color(0xFFFFFFFF),
+    // DUMMY DATA FOR IMAGES
+    List<String> proofImages = [
+      'assets/image7.jpg',
+      'assets/image7.jpg',
+      'assets/image7.jpg',
+    ];
+
+    final header = Expanded(
+      flex: 1,
+      child: Padding(
+        padding: EdgeInsets.symmetric(
+          horizontal: MediaQuery.of(context).size.width * 0.075,
+          vertical: MediaQuery.of(context).size.height * 0.05,
+        ),
+        child: const Column(
+          mainAxisAlignment: MainAxisAlignment.end,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            BackArrow(pageToNavigate: AdminPending()),
+            Flexible(
+              child: Text(
+                "PROFILE",
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 40,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+
+    final contactInformation = SizedBox(
+      width: double.infinity,
       child: Column(
-        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          ListTile(
-            shape: const RoundedRectangleBorder(
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(15.0),
-                topRight: Radius.circular(15.0),
-              ),
-            ),
-            tileColor: const Color(0xFF44CD7B),
-            title: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                const Expanded(
-                  flex: 10,
-                  child: Padding(
-                    padding: EdgeInsets.only(left: 20),
-                    child: Text(
-                      "PENDING ACCOUNT",
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: Color(0xFFFFFFFF),
-                        fontSize: 20,
-                        fontWeight: FontWeight.normal,
+          const Text(
+            "Contact Information",
+            style: TextStyle(
+                color: Color(0xFF252525),
+                fontWeight: FontWeight.w600,
+                fontSize: 18),
+          ),
+
+          Row(
+            children: [
+              Expanded(
+                child: Container(
+                  margin:
+                      const EdgeInsets.symmetric(horizontal: 0, vertical: 5),
+                  height: 0.8,
+                  color: const Color(0xFF44CD7B),
+                ),
+              )
+            ],
+          ),
+          // Email
+          Text(
+            organization.email,
+            style: const TextStyle(
+                color: Color(0xFF252525),
+                fontWeight: FontWeight.normal,
+                fontSize: 15),
+          ),
+          // Phone number
+          Text(
+            organization.contact,
+            style: const TextStyle(
+                color: Color(0xFF252525),
+                fontWeight: FontWeight.normal,
+                fontSize: 15),
+          ),
+          // Address
+          Text(
+            organization.address,
+            style: const TextStyle(
+                color: Color(0xFF252525),
+                fontWeight: FontWeight.normal,
+                fontSize: 15),
+          ),
+        ],
+      ),
+    );
+
+    final legitimacyProof = SizedBox(
+      width: double.infinity,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            "Proof of Legitimacy",
+            style: TextStyle(
+                color: Color(0xFF252525),
+                fontWeight: FontWeight.w600,
+                fontSize: 18),
+          ),
+          Row(
+            children: [
+              Expanded(
+                child: Container(
+                  margin:
+                      const EdgeInsets.symmetric(horizontal: 0, vertical: 5),
+                  height: 0.8,
+                  color: const Color(0xFF44CD7B),
+                ),
+              )
+            ],
+          ),
+          Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              GridView.builder(
+                padding: const EdgeInsets.symmetric(vertical: 5),
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 3,
+                  mainAxisSpacing: 3,
+                  crossAxisSpacing: 9.0,
+                ),
+                itemCount: proofImages.length,
+                itemBuilder: (context, index) {
+                  final image = proofImages[index];
+                  return GestureDetector(
+                    onTap: () {
+                      showDialog(
+                        context: context,
+                        builder: (BuildContext context) {
+                          return Dialog(
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(0),
+                            ),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Image.asset(image),
+                              ],
+                            ),
+                          );
+                        },
+                      );
+                    },
+                    child: Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(8.0),
+                        image: DecorationImage(
+                          image: AssetImage(image),
+                          fit: BoxFit.cover,
+                        ),
                       ),
+                    ),
+                  );
+                },
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+
+    final approvalButtons = Row(
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      children: [
+        Expanded(
+          child: SizedBox(
+            height: 60,
+            child: GestureDetector(
+              onTap: () {
+                // add reject logic here
+              },
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 15),
+                decoration: BoxDecoration(
+                  color: const Color.fromARGB(255, 208, 56, 56),
+                  borderRadius: BorderRadius.circular(15),
+                ),
+                child: const Center(
+                  child: Text(
+                    "Reject",
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 18,
                     ),
                   ),
                 ),
-                Expanded(
-                  flex: 1,
-                  child: IconButton(
-                    icon: const Icon(Icons.close, color: Colors.white),
-                    onPressed: () {
-                      Navigator.of(context).pop();
-                    },
-                  ),
-                )
-              ],
-            ),
-          ),
-
-          // Body
-          Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Text(
-                  textAlign: TextAlign.center,
-                  organization.name,
-                  style: const TextStyle(
-                    color: Color(0xFF252525),
-                    fontSize: 24,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: Column(
-                    children: [
-                      // Email
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          const Row(
-                            children: [
-                              Icon(
-                                Icons.email_rounded,
-                                size: 18,
-                                color: Color(0xFF252525),
-                              ),
-                              Text(
-                                ": ",
-                                style: TextStyle(
-                                    color: Color(0xFF252525), fontSize: 15),
-                              ),
-                            ],
-                          ),
-                          Text(
-                            organization.email,
-                            style: const TextStyle(
-                                color: Color(0xFF252525), fontSize: 15),
-                          )
-                        ],
-                      ),
-
-                      // Contact
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          const Row(
-                            children: [
-                              Icon(
-                                Icons.phone,
-                                size: 18,
-                                color: Color(0xFF252525),
-                              ),
-                              Text(
-                                ": ",
-                                style: TextStyle(
-                                    color: Color(0xFF252525), fontSize: 15),
-                              ),
-                            ],
-                          ),
-                          Text(
-                            organization.contact,
-                            style: const TextStyle(
-                                color: Color(0xFF252525), fontSize: 15),
-                          )
-                        ],
-                      ),
-
-                      // Address
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          const Row(
-                            children: [
-                              Icon(
-                                Icons.map_rounded,
-                                size: 18,
-                                color: Color(0xFF252525),
-                              ),
-                              Text(
-                                ": ",
-                                style: TextStyle(
-                                    color: Color(0xFF252525), fontSize: 15),
-                              ),
-                            ],
-                          ),
-                          Text(
-                            organization.address,
-                            style: const TextStyle(
-                                color: Color(0xFF252525), fontSize: 15),
-                          )
-                        ],
-                      ),
-                      const SizedBox(height: 30),
-                      Image.asset(organization.proofImage),
-                      const SizedBox(height: 10),
-                    ],
-                  ),
-                )
-              ],
-            ),
-          ),
-
-          // ACCEPT or REJECT buttons
-          ListTile(
-            minVerticalPadding: 0,
-            visualDensity: const VisualDensity(vertical: -3),
-            contentPadding:
-                const EdgeInsets.symmetric(horizontal: 0, vertical: 0),
-            shape: const RoundedRectangleBorder(
-              borderRadius: BorderRadius.only(
-                bottomLeft: Radius.circular(15.0),
-                bottomRight: Radius.circular(15.0),
               ),
             ),
-            tileColor: const Color(0xFF44CD7B),
-            title: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                // Reject
-                Expanded(
-                  flex: 1,
-                  child: GestureDetector(
-                    onTap: () {
-                      // Handle reject action
-                    },
-                    child: Container(
-                      width: double.infinity,
-                      decoration: const BoxDecoration(
-                        color: Color.fromARGB(255, 201, 47,
-                            47), // Set the background color to red for reject
-                        borderRadius: BorderRadius.only(
-                            bottomLeft:
-                                Radius.circular(15.0)), // Set the border radius
+          ),
+        ),
+        const SizedBox(width: 10), // Optional spacing between buttons
+        Expanded(
+          child: SizedBox(
+            height: 60,
+            child: GestureDetector(
+              onTap: () {
+                // add accept logic here
+              },
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 15),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF44CD7B),
+                  borderRadius: BorderRadius.circular(15),
+                ),
+                child: const Center(
+                  child: Text(
+                    "Accept",
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 18,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+
+    return Scaffold(
+      backgroundColor: const Color(0xFF44CD7B),
+      body: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Expanded(
+            flex: 1,
+            child: Flexible(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // header
+                  header,
+                  Expanded(
+                    flex: 3,
+                    child: ClipRRect(
+                      borderRadius: const BorderRadius.only(
+                        topLeft: Radius.circular(
+                            20.0), // Make top-left corner rounded
+                        topRight: Radius.circular(
+                            20.0), // Make top-right corner rounded
                       ),
-                      padding: const EdgeInsets.all(12.0),
-                      child: const Text(
-                        "Reject",
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
+                      child: Container(
+                        width: double.infinity,
+                        color: Colors.white,
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: MediaQuery.of(context).size.width * 0.1,
+                            vertical: MediaQuery.of(context).size.height * 0.05,
+                          ),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                child: Column(
+                                  children: [
+                                    const Icon(
+                                      Icons.circle,
+                                      size: 150,
+                                      color: Color(0xFF44CD7B),
+                                    ),
+
+                                    // Organization name
+                                    Text(
+                                      textAlign: TextAlign.center,
+                                      organization.name,
+                                      style: const TextStyle(
+                                        color: Color(0xFF252525),
+                                        fontSize: 30,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+
+                                    const SizedBox(
+                                      height: 20,
+                                    ),
+
+                                    Expanded(
+                                      child: SingleChildScrollView(
+                                        child: Column(
+                                          children: [
+                                            // Contact Information
+                                            contactInformation,
+
+                                            const SizedBox(
+                                              height: 20,
+                                            ),
+                                            // Proof of Legitimacy
+                                            legitimacyProof,
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+
+                                    const SizedBox(
+                                      height: 15,
+                                    ),
+                                    // Accept and Reject button
+                                    approvalButtons,
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),
                   ),
-                ),
-                // Accept
-                Expanded(
-                  flex: 1,
-                  child: GestureDetector(
-                    onTap: () {
-                      // Handle reject action
-                    },
-                    child: Container(
-                      width: double.infinity,
-                      decoration: const BoxDecoration(
-                        color: Color(
-                            0xFF44CD7B), // Set the background color to red for reject
-                        borderRadius: BorderRadius.only(
-                            bottomRight:
-                                Radius.circular(15.0)), // Set the border radius
-                      ),
-                      padding: const EdgeInsets.all(12.0),
-                      child: const Text(
-                        "Accept",
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ],
@@ -249,19 +340,3 @@ class _PendingOrganizationState extends State<PendingOrganization> {
     );
   }
 }
-
-
-// ElevatedButton(
-//                   onPressed: () {
-//                     // Handle accept function
-//                     Navigator.of(context).pop();
-//                   },
-//                   child: const Text('Accept'),
-//                 ),
-//                 ElevatedButton(
-//                   onPressed: () {
-//                     // Handle reject function
-//                     Navigator.of(context).pop();
-//                   },
-//                   child: const Text('Reject'),
-//                 ),
