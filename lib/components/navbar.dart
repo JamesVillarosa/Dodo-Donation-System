@@ -1,6 +1,6 @@
-import 'package:cmsc_23_project/pages/DonorView/homepage/DonorHomepage.dart';
-import 'package:cmsc_23_project/pages/DonorView/homepage/donation_status/donationStatus.dart';
-import 'package:cmsc_23_project/pages/DonorView/profile.dart';
+import 'package:cmsc_23_project/pages/OrgView/HomePage/OrgHomepage.dart';
+import 'package:cmsc_23_project/pages/OrgView/DonationPage/DonationDrive.dart';
+import 'package:cmsc_23_project/pages/OrgView/Account%20Page/AccountPage.dart';
 import 'package:flutter/material.dart';
 
 class NavigationPage extends StatefulWidget {
@@ -15,9 +15,9 @@ class _NavBarState extends State<NavigationPage> {
 
   //list of pages to navigate
   List<Widget> pageList = [
-    const DonorHome(),
-    const DonationStatusPage(),
-    const DonorProfile(),
+    const OrgHome(),
+    const DonationDrivePage(),
+    const OrgProfile(),
   ];
 
   @override

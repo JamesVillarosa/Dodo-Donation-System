@@ -32,13 +32,13 @@ class _DonationStatusState extends State<DonationStatus> {
                       children: [
                         SizedBox(width: 5),
                         Text(
-                          'Donation Status',
+                          'Donors',
                           style: TextStyle(
                             fontSize: 25.0,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
-                        SizedBox(width: 90),
+                        SizedBox(width: 180),
                         Text(
                           'Filter',
                           style: TextStyle(
@@ -56,16 +56,38 @@ class _DonationStatusState extends State<DonationStatus> {
                   // long press to cancel donation
 
                   const DonationList(
-                    donationTitle: "12-22-2022 | 11:30 AM",   // replace with appropriate data
-                    donationSubtitle: "Organization Name/ ACRYONYM", // replace with appropriate data
+                    donationTitle: "Donation By Name",
+                    donationSubtitle: "Donation Status: ",
                   ),
 
                   const SizedBox(height: 15),
 
                   const DonationList(
-                    donationTitle: "12-22-2022 | 11:30 AM",  // replace with appropriate data
-                    donationSubtitle: "Organization Name/ ACRYONYM", // replace with appropriate data
+                    donationTitle: "Donation By Name",
+                    donationSubtitle: "Donation Status: ",
                   ),
+
+                  const SizedBox(height: 15),
+
+                  const DonationList(
+                    donationTitle: "Donation By Name",
+                    donationSubtitle: "Donation Status: ",
+                  ),
+
+                  const SizedBox(height: 15),
+
+                  const DonationList(
+                    donationTitle: "Donation By Name",
+                    donationSubtitle: "Donation Status: ",
+                  ),
+
+                  const SizedBox(height: 15),
+
+                  const DonationList(
+                    donationTitle: "Donation By Name",
+                    donationSubtitle: "Donation Status: ",
+                  ),
+                  
 
                   const SizedBox(height: 200),
                 ],

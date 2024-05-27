@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:cmsc_23_project/pages/DonorView/homepage/donation_status/donationStatus.dart';
+import 'package:cmsc_23_project/pages/OrgView/DonationPage/DonationDrive.dart';
 
-class DonorHome extends StatefulWidget {
-  const DonorHome({Key? key}) : super(key: key);
+class OrgHome extends StatefulWidget {
+  const OrgHome({Key? key}) : super(key: key);
 
   @override
-  State<DonorHome> createState() => _DonorHomeState();
+  State<OrgHome> createState() => _OrgHomeState();
 }
 
-class _DonorHomeState extends State<DonorHome> {
+class _OrgHomeState extends State<OrgHome> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -64,7 +64,7 @@ class _DonorHomeState extends State<DonorHome> {
                         Icon(
                           Icons.add,
                           color: Colors.white,
-                          size:30,
+                          size: 30,
                         ),
                       ],
                     ),
@@ -78,25 +78,49 @@ class _DonorHomeState extends State<DonorHome> {
                 children: [
                   Row(
                     children: [
-                      DonationCard(),
+                      DonationCard(
+                        onLongPress: () {
+                          _showAddDonationDriveDialog(context);
+                        },
+                      ),
                       const SizedBox(width: 13),
-                      DonationCard(),
+                      DonationCard(
+                        onLongPress: () {
+                          _showAddDonationDriveDialog(context);
+                        },
+                      ),
                     ],
                   ),
                   const SizedBox(height: 13),
                   Row(
                     children: [
-                      DonationCard(),
+                      DonationCard(
+                        onLongPress: () {
+                          _showAddDonationDriveDialog(context);
+                        },
+                      ),
                       const SizedBox(width: 13),
-                      DonationCard(),
+                      DonationCard(
+                        onLongPress: () {
+                          _showAddDonationDriveDialog(context);
+                        },
+                      ),
                     ],
                   ),
                   const SizedBox(height: 13),
                   Row(
                     children: [
-                      DonationCard(),
+                      DonationCard(
+                        onLongPress: () {
+                          _showAddDonationDriveDialog(context);
+                        },
+                      ),
                       const SizedBox(width: 13),
-                      DonationCard(),
+                      DonationCard(
+                        onLongPress: () {
+                          _showAddDonationDriveDialog(context);
+                        },
+                      ),
                     ],
                   ),
                 ],
@@ -187,7 +211,9 @@ class _DonorHomeState extends State<DonorHome> {
 }
 
 class DonationCard extends StatefulWidget {
-  const DonationCard({Key? key}) : super(key: key);
+  final VoidCallback? onLongPress;
+
+  const DonationCard({Key? key, this.onLongPress}) : super(key: key);
 
   @override
   _DonationCardState createState() => _DonationCardState();
@@ -199,10 +225,11 @@ class _DonationCardState extends State<DonationCard> {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
+      onLongPress: widget.onLongPress,
       onTap: () {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => const DonationStatusPage()),
+          MaterialPageRoute(builder: (context) => const DonationDrivePage()),
         );
       },
       child: SizedBox(

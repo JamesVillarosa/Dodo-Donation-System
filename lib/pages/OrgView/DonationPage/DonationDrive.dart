@@ -1,18 +1,17 @@
 import 'package:cmsc_23_project/components/backArrow.dart';
 import 'package:cmsc_23_project/components/navbar.dart';
-import 'package:cmsc_23_project/pages/DonorView/homepage/affiliated_donations/affiliated-donation-list.dart';
-import 'package:cmsc_23_project/pages/DonorView/homepage/donation_status/donation-status-list.dart';
+import 'package:cmsc_23_project/pages/OrgView/DonationPage/donation-drive-list.dart';
 import 'package:flutter/material.dart';
 
 
-class DonationStatusPage extends StatefulWidget {
-  const DonationStatusPage({super.key});
+class DonationDrivePage extends StatefulWidget {
+  const DonationDrivePage({super.key});
 
   @override
-  State<DonationStatusPage> createState() => _DonationStatusPageState();
+  State<DonationDrivePage> createState() => _DonationDrivePageState();
 }
 
-class _DonationStatusPageState extends State<DonationStatusPage> {
+class _DonationDrivePageState extends State<DonationDrivePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -33,7 +32,7 @@ class _DonationStatusPageState extends State<DonationStatusPage> {
                 crossAxisAlignment: CrossAxisAlignment.start, // Align text to the start (left)
                 children: [
                   Text(
-                    'Donation',
+                    'Donation Drive',
                     style: TextStyle(
                       color: Color(0xFFFFFFFF),
                       fontWeight: FontWeight.bold,
@@ -41,7 +40,7 @@ class _DonationStatusPageState extends State<DonationStatusPage> {
                     ),
                   ),
                   Text(
-                    'Status',
+                    'Name',
                     style: TextStyle(
                       color: Color(0xFFFFFFFF),
                       fontWeight: FontWeight.bold,
