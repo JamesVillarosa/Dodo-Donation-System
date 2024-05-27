@@ -103,13 +103,6 @@ class _LoginPageState extends State<LoginPage> {
           // if (context.mounted)
           //   await context.read<UserAuthProvider>().linkGoogleWithEmailPassword(
           //       credential?.user, 'jatcv.27@gmail.com', 'password');
-          if (context.mounted) {
-            Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (context) => const HomePage(),
-              ),
-            );
-          }
         },
         style: ElevatedButton.styleFrom(
           // styling the button

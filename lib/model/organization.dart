@@ -1,12 +1,12 @@
 class Organization {
-  final String owner;
-  final String name;
-  final String proofOfLegitimacy;
-  final bool isApproved;
-  final List<String> donationDrives;
-  final String about;
-  final bool isOpen;
-  final String? id;
+  String owner;
+  String name;
+  String proofOfLegitimacy;
+  bool isApproved;
+  List<String> donationDrives;
+  String about;
+  bool isOpen;
+  String? id;
 
   Organization(
     this.owner,
@@ -38,7 +38,7 @@ class Organization {
       organization['name'],
       organization['proofOfLegitimacy'],
       organization['isApproved'],
-      organization['donationDrives'],
+      List.from(organization['donationDrives']),
       organization['about'],
       organization['isOpen'],
       organization['id']

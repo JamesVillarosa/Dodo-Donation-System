@@ -1,9 +1,9 @@
 class DonationDrive {
-  final String organization;
-  final String name;
-  final List<String> donationsId;
-  final List<String> photos;
-  final String? id;
+  String organization;
+  String name;
+  List<String> donationsId;
+  List<String> photos;
+  String? id;
 
   DonationDrive(
     this.organization,

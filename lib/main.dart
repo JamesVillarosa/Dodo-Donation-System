@@ -1,7 +1,8 @@
+import 'package:cmsc_23_project/components/navbar.dart';
 import 'package:cmsc_23_project/providers/donation_drive_provider.dart';
 import 'package:cmsc_23_project/providers/organization_provider.dart';
 import 'package:cmsc_23_project/providers/storage_provider.dart';
-import 'package:cmsc_23_project/components/navbar.dart';
+import 'package:cmsc_23_project/providers/user_auth_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:provider/provider.dart';
@@ -46,6 +47,7 @@ class MainApp extends StatelessWidget {
       routes: {
         '/': (context) => const HomePage(),
         '/login': (context) => const LoginPage(),
+        '/org': (context) => const NavigationPage(),
       },
     );
   }

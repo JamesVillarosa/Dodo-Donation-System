@@ -272,6 +272,8 @@ class _SignupOrganizationPageState extends State<SignupOrganizationPage> {
               .read<UserAuthProvider>()
               .signUp(_emailController.text, _passwordController.text);
 
+          //INSERT: add user to firestore
+
           String? proofOfLegitimacy;
 
           if (context.mounted) {

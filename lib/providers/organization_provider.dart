@@ -14,6 +14,10 @@ class OrganizationProvider with ChangeNotifier {
 
   Stream<QuerySnapshot> get organizations => _organizationStream;
 
+  Future<QuerySnapshot<Map<String, dynamic>>> fetchOrganizationByOwnerId(String id) {
+    return organizationApi.fetchOrganizationByOwnerId(id);
+  }
+
   void fetchOrganizations() {
     _organizationStream = organizationApi.fetchOrganizations();
     notifyListeners();

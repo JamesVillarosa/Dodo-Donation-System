@@ -1,3 +1,4 @@
+import 'package:cmsc_23_project/components/navbar.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/user_auth_provider.dart';
@@ -36,27 +37,9 @@ class _HomePageState extends State<HomePage> {
   }
 
   Scaffold displayScaffold(BuildContext context) {
-    return Scaffold(
+    return const Scaffold(
       backgroundColor: Colors.white,
-      body: Center(
-        child: ListView(
-          shrinkWrap: true,
-          padding: const EdgeInsets.only(left: 40.0, right: 40.0),
-          children: <Widget>[
-            const Text(
-              "Welcome",
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 25),
-            ),
-            ElevatedButton(
-        onPressed: () async {
-          context.read<UserAuthProvider>().signOut();
-        },
-        child: const Text('Logout', style: TextStyle(color: Colors.black)),
-        ),
-          ],
-        ),
-      ),
+      body: NavigationPage(),
     );
   }
 }

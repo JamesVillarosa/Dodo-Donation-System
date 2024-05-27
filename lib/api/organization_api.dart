@@ -8,6 +8,10 @@ class OrganizationApi {
     return db.collection('organizations').snapshots();
   }
 
+  Future<QuerySnapshot<Map<String, dynamic>>> fetchOrganizationByOwnerId(String id) {
+    return db.collection('organizations').where('owner', isEqualTo: id).get();
+  }
+
   Future<bool> addOrganization(Organization organization) async {
     try {
       await db.collection('organizations').add(organization.toMap());
