@@ -29,7 +29,7 @@ class _DonationDrivePageState extends State<DonationDrivePage> {
             const Padding(
               padding: EdgeInsets.fromLTRB(35, 0, 0, 0),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start, // Align text to the start (left)
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     'Donation Drive',

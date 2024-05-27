@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:cmsc_23_project/components/backArrow.dart';
 import 'package:cmsc_23_project/pages/OrgView/DonationPage/DonationDrive.dart';
 
-class donor_profile_dropoff extends StatefulWidget {
+class DonorProfileDropOff extends StatefulWidget {
   @override
-  _donor_profile_dropoff_state createState() => _donor_profile_dropoff_state();
+  _DonorProfileDropOffState createState() => _DonorProfileDropOffState();
 }
 
-class _donor_profile_dropoff_state extends State<donor_profile_dropoff> {
+class _DonorProfileDropOffState extends State<DonorProfileDropOff> {
   String _selectedStatus = 'Pending'; // Default status
 
   // Function to show the status change dialog
@@ -35,7 +35,7 @@ class _donor_profile_dropoff_state extends State<donor_profile_dropoff> {
                           _selectedStatus = value!;
                         });
                       },
-                      activeColor: Colors.green, // Set the radio button color to green
+                      activeColor: Colors.green,
                     ),
                     RadioListTile<String>(
                       title: Text('Confirmed'),
@@ -46,7 +46,7 @@ class _donor_profile_dropoff_state extends State<donor_profile_dropoff> {
                           _selectedStatus = value!;
                         });
                       },
-                      activeColor: Colors.green, // Set the radio button color to green
+                      activeColor: Colors.green,
                     ),
                     RadioListTile<String>(
                       title: Text('Schedule for Pick-Up'),
@@ -57,7 +57,7 @@ class _donor_profile_dropoff_state extends State<donor_profile_dropoff> {
                           _selectedStatus = value!;
                         });
                       },
-                      activeColor: Colors.green, // Set the radio button color to green
+                      activeColor: Colors.green,
                     ),
                     RadioListTile<String>(
                       title: Text('Complete'),
@@ -68,7 +68,7 @@ class _donor_profile_dropoff_state extends State<donor_profile_dropoff> {
                           _selectedStatus = value!;
                         });
                       },
-                      activeColor: Colors.green, // Set the radio button color to green
+                      activeColor: Colors.green,
                     ),
                     RadioListTile<String>(
                       title: Text('Canceled'),
@@ -79,7 +79,7 @@ class _donor_profile_dropoff_state extends State<donor_profile_dropoff> {
                           _selectedStatus = value!;
                         });
                       },
-                      activeColor: Colors.green, // Set the radio button color to green
+                      activeColor: Colors.green,
                     ),
                   ],
                 ),
@@ -101,7 +101,7 @@ class _donor_profile_dropoff_state extends State<donor_profile_dropoff> {
                 // Additional logic to reflect the updated status
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.green, // Set the button color to green
+                backgroundColor: Colors.green,
               ),
               child: Text(
                 'Save',
@@ -134,20 +134,20 @@ class _donor_profile_dropoff_state extends State<donor_profile_dropoff> {
                   child: BackArrow(pageToNavigate: DonationDrivePage()),
                 ),
                 Padding(
-                  padding: const EdgeInsets.only(top: 200.0, right: 15.0), // Add padding to the top and right
+                  padding: const EdgeInsets.only(top: 200.0, right: 15.0),
                   child: ElevatedButton(
                     onPressed: _showStatusChangeDialog,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.white, // Green button color
+                      backgroundColor: Colors.white,
                     ),
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0), // Add internal padding
+                      padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
                       child: Text(
                         'Change Status',
                         style: TextStyle(
-                          color: Color(0xFF23BE61), // Text color of the button (green)
+                          color: Color(0xFF23BE61),
                         ),
-                      ), // Text displayed on the button
+                      ),
                     ),
                   ),
                 ),

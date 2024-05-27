@@ -197,7 +197,7 @@ class _OrgHomeState extends State<OrgHome> {
                     Navigator.of(context).pop();
                   },
                   style: ElevatedButton.styleFrom(
-                    foregroundColor: Colors.white, backgroundColor: Colors.green, // Set text color to white
+                    foregroundColor: Colors.white, backgroundColor: Colors.green,
                   ),
                   child: Text('Save'),
                 ),

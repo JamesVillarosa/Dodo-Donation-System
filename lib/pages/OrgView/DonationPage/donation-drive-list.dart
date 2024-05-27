@@ -1,6 +1,7 @@
 import 'package:cmsc_23_project/components/driveList.dart';
 import 'package:flutter/material.dart';
-import 'donor_profile_dropoff.dart'; // Assuming you have a DonorProfile page
+import 'donor_profile_dropoff.dart';
+import 'donor_profile_pickup.dart';
 
 class DonationStatus extends StatefulWidget {
   const DonationStatus({Key? key});
@@ -57,11 +58,11 @@ class _DonationStatusState extends State<DonationStatus> {
                   // Wrap each DonationList with GestureDetector
                   GestureDetector(
                     onTap: () {
-                      // Navigate to DonorProfile page
+                      // Navigate to DonorProfileDropOff page
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => donor_profile_dropoff(),
+                          builder: (context) => DonorProfileDropOff(),
                         ),
                       );
                     },
@@ -75,11 +76,10 @@ class _DonationStatusState extends State<DonationStatus> {
 
                   GestureDetector(
                     onTap: () {
-                      // Navigate to DonorProfile page
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => donor_profile_dropoff(),
+                          builder: (context) => DonorProfilePickUp(),
                         ),
                       );
                     },
@@ -93,11 +93,10 @@ class _DonationStatusState extends State<DonationStatus> {
 
                   GestureDetector(
                     onTap: () {
-                      // Navigate to DonorProfile page
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => donor_profile_dropoff(),
+                          builder: (context) => DonorProfileDropOff(),
                         ),
                       );
                     },
@@ -111,11 +110,10 @@ class _DonationStatusState extends State<DonationStatus> {
 
                   GestureDetector(
                     onTap: () {
-                      // Navigate to DonorProfile page
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => donor_profile_dropoff(),
+                          builder: (context) => DonorProfilePickUp(),
                         ),
                       );
                     },
@@ -129,11 +127,10 @@ class _DonationStatusState extends State<DonationStatus> {
 
                   GestureDetector(
                     onTap: () {
-                      // Navigate to DonorProfile page
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => donor_profile_dropoff(),
+                          builder: (context) => DonorProfileDropOff(),
                         ),
                       );
                     },

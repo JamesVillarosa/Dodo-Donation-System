@@ -17,7 +17,7 @@ class _OrgProfileState extends State<OrgProfile> {
       body: ListView(
         children: [
           const SizedBox(height: 50),
-          // Profile picture replaced with an organization icon
+          // Profile picture
           Center(
             child: Container(
               height: 150,
@@ -27,7 +27,7 @@ class _OrgProfileState extends State<OrgProfile> {
                 shape: BoxShape.circle,
               ),
               child: Icon(
-                Icons.account_circle, // Use a suitable icon for the organization
+                Icons.account_circle,
                 size: 130,
                 color: Colors.grey,
               ),
@@ -38,7 +38,7 @@ class _OrgProfileState extends State<OrgProfile> {
 
           // Organization name
           const Text(
-            "Organization Name", // user email from firebase
+            "Organization Name",
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 30.0,
@@ -100,7 +100,7 @@ class _OrgProfileState extends State<OrgProfile> {
                       openForDonations = value;
                     });
                   },
-                  activeColor: Colors.green, // Set the toggle switch color to green
+                  activeColor: Colors.green,
                 ),
               ],
             ),
