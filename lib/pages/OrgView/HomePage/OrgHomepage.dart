@@ -167,44 +167,48 @@ class _OrgHomeState extends State<OrgHome> {
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              content: Container(
-                constraints:
-                    const BoxConstraints(maxWidth: 300, maxHeight: 400),
-                child: SingleChildScrollView(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      TextFormField(
-                        decoration: const InputDecoration(
-                            labelText: "Donation Drive Name"),
-                        controller: driveNameController,
-                      ),
-                      const SizedBox(height: 10),
-                      TextFormField(
-                        decoration: const InputDecoration(
-                            labelText: "Donation Drive Description"),
-                        controller: driveDescriptionController,
-                        maxLines: null,
-                      ),
-                      const SizedBox(height: 10),
-                      Row(
+              content: StatefulBuilder(
+                builder: (context, setState) {
+                  return Container(
+                    constraints:
+                        const BoxConstraints(maxWidth: 300, maxHeight: 400),
+                    child: SingleChildScrollView(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Text("Donation Drive Status"),
-                          const Spacer(),
-                          Switch(
-                            value: _isSwitched,
-                            onChanged: (value) {
-                              setState(() {
-                                _isSwitched = value;
-                              });
-                            },
-                            activeColor: Colors.green,
+                          TextFormField(
+                            decoration: const InputDecoration(
+                                labelText: "Donation Drive Name"),
+                            controller: driveNameController,
+                          ),
+                          const SizedBox(height: 10),
+                          TextFormField(
+                            decoration: const InputDecoration(
+                                labelText: "Donation Drive Description"),
+                            controller: driveDescriptionController,
+                            maxLines: null,
+                          ),
+                          const SizedBox(height: 10),
+                          Row(
+                            children: [
+                              const Text("Donation Drive Status"),
+                              const Spacer(),
+                              Switch(
+                                value: _isSwitched,
+                                onChanged: (value) {
+                                  setState(() {
+                                    _isSwitched = value;
+                                  });
+                                },
+                                activeColor: Colors.green,
+                              ),
+                            ],
                           ),
                         ],
                       ),
-                    ],
-                  ),
-                ),
+                    ),
+                  );
+                },
               ),
               actions: <Widget>[
                 TextButton(
