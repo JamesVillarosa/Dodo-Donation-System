@@ -1,6 +1,8 @@
 import 'package:cmsc_23_project/components/donationList.dart';
 import 'package:cmsc_23_project/providers/donation_provider.dart';
+import 'package:cmsc_23_project/providers/organization_provider.dart';
 import 'package:cmsc_23_project/models/donation_model.dart';
+import 'package:cmsc_23_project/models/organization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -22,7 +24,7 @@ class _DonationStatusState extends State<DonationStatus> {
   @override
   Widget build(BuildContext context) {
     final donationProvider = Provider.of<DonationProvider>(context);
-    final organizationStream = donationProvider.donations;
+    final donationStream = donationProvider.donations;
 
     return ClipRRect(
       borderRadius: const BorderRadius.only(
@@ -30,7 +32,7 @@ class _DonationStatusState extends State<DonationStatus> {
         topRight: Radius.circular(30.0),
       ),
       child: StreamBuilder<QuerySnapshot>(
-        stream: organizationStream,
+        stream: donationStream,
         builder: (context, snapshot) {
           if (snapshot.hasError) {
             return Center(
@@ -65,7 +67,7 @@ class _DonationStatusState extends State<DonationStatus> {
                               fontWeight: FontWeight.bold,
                             ),
                           ),
-                          SizedBox(width: 90),
+                          Spacer(),
                           Text(
                             'Filter',
                             style: TextStyle(
@@ -90,30 +92,62 @@ class _DonationStatusState extends State<DonationStatus> {
                             Donation donation = Donation.fromJson(
                               snapshot.data?.docs[index].data() as Map<String, dynamic>
                             ); // Convert Firestore document data to a Detail object
+
                             donation.id = snapshot.data?.docs[index].id;
-                            if (donation.status == "pending") {
-                              return GestureDetector(
-                                onLongPress: () {
-                                  var donationUpdate = context.read<DonationProvider>();
-                                  donationUpdate.updateDonation(donation.id, "cancelled");
-                                },
-                                child: Padding(
-                                  padding: const EdgeInsets.only(bottom: 15.0),
-                                  child: DonationList(
-                                    donationTitle: donation.date.toString(),
-                                    donationSubtitle: donation.orgName,
-                                  ),
-                                ),
-                              );
-                            } else {
-                              return Padding(
-                                padding: const EdgeInsets.only(bottom: 15.0),
-                                child: DonationList(
-                                  donationTitle: donation.date.toString(),
-                                  donationSubtitle: donation.orgName,
-                                ),
-                              );
-                            }
+
+                            return FutureBuilder<DocumentSnapshot<Map<String, dynamic>>>(
+                              future: context
+                                .watch<OrganizationProvider>()
+                                .fetchOrganizationByOrgId(donation.target),
+                              builder: (context, AsyncSnapshot<DocumentSnapshot<Map<String, dynamic>>> orgSnapshot) {
+                                if (orgSnapshot.connectionState == ConnectionState.waiting) {
+                                  return Center(child: CircularProgressIndicator());
+                                }
+                                if (orgSnapshot.hasError) {
+                                  return Text('Error: ${orgSnapshot.error}');
+                                }
+                                if (!orgSnapshot.hasData || !orgSnapshot.data!.exists) {
+                                  return Text('Organization not found');
+                                }
+
+                                // Access the organization data
+                                final organizationData = orgSnapshot.data!.data();
+                                // Ensure the organization data includes a 'name' field
+                                if (organizationData == null || !organizationData.containsKey('name')) {
+                                  return Text('Organization name not found');
+                                }
+
+                                // Create the Organization object
+                                final Organization organization = Organization.fromMap({
+                                  ...organizationData,
+                                  'id': orgSnapshot.data!.id,
+                                });
+
+                                if (donation.status == "pending") {
+                                  return GestureDetector(
+                                    onLongPress: () {
+                                      var donationUpdate = context.read<DonationProvider>();
+                                      donationUpdate.updateDonation(donation.id, "cancelled");
+                                    },
+                                    child: Padding(
+                                      padding: const EdgeInsets.only(bottom: 15.0),
+                                      child: DonationList(
+                                        donationTitle: donation.date.toString(),
+                                        donationSubtitle: organization.name,
+                                      ),
+                                    ),
+                                  );
+                                } else {
+                                  return Padding(
+                                    padding: const EdgeInsets.only(bottom: 15.0),
+                                    child: DonationList(
+                                      donationTitle: donation.date.toString(),
+                                      donationSubtitle: donation.target,
+                                    ),
+                                  );
+                                }
+                              },
+                            );
                           },
                         ),
                       ),

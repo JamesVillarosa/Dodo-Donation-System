@@ -2,8 +2,8 @@ import 'dart:convert';
 
 class Donation {
   String? id;
-  String userEmail;
-  String orgName;
+  String source;
+  String target;
   List<String> category;
   String mode;
   num weight;
@@ -14,8 +14,8 @@ class Donation {
 
   Donation({
     this.id,
-    required this.userEmail,
-    required this.orgName,
+    required this.source,
+    required this.target,
     required this.category,
     required this.mode,
     required this.weight,
@@ -28,8 +28,8 @@ class Donation {
   factory Donation.fromJson(Map<String, dynamic> json) {
     return Donation(
       id: json['id'],
-      userEmail: json['userEmail'],
-      orgName: json['orgName'],
+      source: json['source'],
+      target: json['target'],
       category: List<String>.from(json['category']),
       mode: json['mode'],
       weight: json['weight'],
@@ -47,8 +47,8 @@ class Donation {
 
   Map<String, dynamic> toJson() {
     return {
-      'userEmail': userEmail,
-      'orgName': orgName,
+      'source': source,
+      'target': target,
       'category': category,
       'mode': mode,
       'weight': weight,

@@ -193,9 +193,8 @@ class _DateAndTimeState extends State<DateAndTime> {
                             widget.onNext('pickUp', updatedDonationInfo);
                           } else {
                             Donation temp = Donation(
-                              id: updatedDonationInfo['id'],
-                              userEmail: updatedDonationInfo['userEmail'],
-                              orgName: updatedDonationInfo['orgName'],
+                              source: updatedDonationInfo['source'],
+                              target: updatedDonationInfo['target'],
                               category: List<String>.from(updatedDonationInfo['category']),
                               mode: updatedDonationInfo['mode'],
                               weight: updatedDonationInfo['weight'],

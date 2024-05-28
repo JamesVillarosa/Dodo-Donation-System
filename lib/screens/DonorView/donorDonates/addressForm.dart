@@ -163,9 +163,8 @@ class _FormAddressState extends State<FormAddress> {
                     CustomButton(
                       onTap: () {
                         Donation temp = Donation(
-                          id: widget.donationInfo['id'],
-                          userEmail: widget.donationInfo['userEmail'],
-                          orgName: widget.donationInfo['orgName'],
+                          source: widget.donationInfo['source'],
+                          target: widget.donationInfo['target'],
                           category: List<String>.from(widget.donationInfo['category']),
                           mode: widget.donationInfo['mode'],
                           weight: widget.donationInfo['weight'],

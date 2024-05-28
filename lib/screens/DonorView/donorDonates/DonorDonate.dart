@@ -35,7 +35,7 @@ class _DonorDonateState extends State<DonorDonate> {
     });
   }
 
-  Widget _getCurrentView(String organizationName, String? userEmail) {
+  Widget _getCurrentView(String orgID, String? userID) {
     switch (_currentView) {
       case 'dateTime':
         return DateAndTime(onNext: _navigateTo, donationInfo: donationInfo);
@@ -45,7 +45,7 @@ class _DonorDonateState extends State<DonorDonate> {
       //   return DateAndTime(onNext: _navigateTo); // otherwise this directed
       case 'form':    // form == donationForm (items to donate etc.)
       default:
-        return DonationForm(onNext: _navigateTo, orgName: organizationName, userEmail: userEmail);
+        return DonationForm(onNext: _navigateTo, orgID: orgID, userID: userID);
     }
   }
 
@@ -111,7 +111,7 @@ class _DonorDonateState extends State<DonorDonate> {
                     const SizedBox(height: 30),
                     SizedBox(
                       height: MediaQuery.of(context).size.height - 300,
-                      child: _getCurrentView(organization['name'].toString(), currentUser!.email),
+                      child: _getCurrentView(organization.id, currentUser!.uid),
                     ),
                   ],
                 );

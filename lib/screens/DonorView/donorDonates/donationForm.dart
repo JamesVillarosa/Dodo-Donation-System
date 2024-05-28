@@ -9,10 +9,10 @@ import 'dart:convert';
 
 class DonationForm extends StatefulWidget {
   final void Function(String, Map<String, dynamic>) onNext;
-  final String? orgName;
-  final String? userEmail;
+  final String? orgID;
+  final String? userID;
 
-  const DonationForm({required this.onNext, super.key, required this.orgName, required this.userEmail});
+  const DonationForm({required this.onNext, super.key, required this.orgID, required this.userID});
 
   @override
   State<DonationForm> createState() => _DonationFormState();
@@ -232,8 +232,8 @@ class _DonationFormState extends State<DonationForm> {
                           imageBase64 = _convertImageToBase64(_imageFile!);
                         }
                         Map<String, dynamic> donationInfo = {
-                          'orgName': widget.orgName,
-                          'userEmail': widget.userEmail,
+                          'target': widget.orgID,
+                          'source': widget.userID,
                           'weight': int.tryParse(weightController.text),
                           'photo': imageBase64,
                           'category': [
