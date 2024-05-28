@@ -47,7 +47,6 @@ class MainApp extends StatelessWidget {
       routes: {
         '/': (context) => const HomePage(),
         '/login': (context) => const LoginPage(),
-        '/org': (context) => const NavigationPage(),
       },
     );
   }

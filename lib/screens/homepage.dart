@@ -37,6 +37,7 @@ class _HomePageState extends State<HomePage> {
   Scaffold displayScaffold(BuildContext context) {
     return const Scaffold(
       backgroundColor: Colors.white,
+      //TODO: change body to correct page depending on user type
       body: NavigationPage(),
     );
   }
