@@ -34,4 +34,8 @@ class FirebaseUserAPI {
       }
     });
   }
+
+  Future<DocumentSnapshot<Map<String, dynamic>>> fetchUserById(String id) {
+    return db.collection('users').doc(id).get();
+  }
 }

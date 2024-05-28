@@ -20,7 +20,6 @@ class OrganizationProvider with ChangeNotifier {
 
   void fetchOrganizations() {
     _organizationStream = organizationApi.fetchOrganizations();
-    notifyListeners();
   }
 
   Future<bool> addOrganization(Organization organization) async {

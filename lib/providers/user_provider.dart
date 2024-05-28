@@ -39,4 +39,8 @@ class UserProvider with ChangeNotifier {
     DocumentSnapshot<Map<String, dynamic>> result = await firebaseService.fetchUserInfo(email!);
     return result;
   }
+
+  Future<DocumentSnapshot<Map<String, dynamic>>> fetchUserById(String id) {
+    return firebaseService.fetchUserById(id);
+  }
 }

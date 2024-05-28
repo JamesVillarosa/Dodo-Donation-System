@@ -1,7 +1,9 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cmsc_23_project/components/userDeets.dart';
 import 'package:cmsc_23_project/models/organization.dart';
+import 'package:cmsc_23_project/models/user_model.dart';
 import 'package:cmsc_23_project/providers/organization_provider.dart';
+import 'package:cmsc_23_project/providers/user_provider.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -14,6 +16,7 @@ class OrgProfile extends StatefulWidget {
 }
 
 class _OrgProfileState extends State<OrgProfile> {
+  late Organization organization;
   @override
   Widget build(BuildContext context) {
     return FutureBuilder(
@@ -27,7 +30,8 @@ class _OrgProfileState extends State<OrgProfile> {
           );
         } else {
           final orgData = snapshot.data?.docs[0].data() as Map<String, dynamic>;
-          final Organization organization = Organization.fromMap({...orgData, 'id':snapshot.data?.docs[0].id});
+          organization = Organization.fromMap(
+              {...orgData, 'id': snapshot.data?.docs[0].id});
           return Scaffold(
             body: ListView(
               children: [
@@ -78,17 +82,52 @@ class _OrgProfileState extends State<OrgProfile> {
                 const SizedBox(height: 10),
 
                 //TODO: replace with user details when backend is done
-                const UserDetails(
-                    text: "OrgUsername12345",
-                    sectionName: "Username"), // Static value for username
-                const UserDetails(
-                    text: "09458965236",
-                    sectionName:
-                        "Contact Number"), // Static value for contact number
-                const UserDetails(
-                    text:
-                        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor",
-                    sectionName: "Address"), // Static value for address
+                FutureBuilder(
+                  future: context
+                      .read<UserProvider>()
+                      .fetchUserById(organization.owner),
+                  builder: (BuildContext context,
+                      AsyncSnapshot<DocumentSnapshot> snapshot) {
+                    if (!snapshot.hasData) {
+                      return const Center(
+                        child: CircularProgressIndicator(),
+                      );
+                    } else {
+                      // Access the user data
+                      final userData = snapshot.data!.data();
+                      // Ensure the user data includes a 'firstName' field
+                      if (userData == null ||
+                          !(userData as Map<String, dynamic>)
+                              .containsKey('firstName')) {
+                        return Text('User not found');
+                      }
+
+                      // Create the user object
+                      final AppUser user = AppUser.fromJson(
+                          Map<String, dynamic>.from(
+                              userData as Map<String, dynamic>)
+                            ..addAll({'id': snapshot.data!.id}));
+
+                      //TODO: Fix Column Frontend
+                      return Column(
+                        children: [
+                          UserDetails(
+                              text: user.userEmail,
+                              sectionName:
+                                  "Username"), // Static value for username
+                          UserDetails(
+                              text: user.contactNumber,
+                              sectionName:
+                                  "Contact Number"), // Static value for contact number
+                          UserDetails(
+                              text: user.address[0],
+                              sectionName:
+                                  "Address"), // Static value for address
+                        ],
+                      );
+                    }
+                  },
+                ),
 
                 // Donation status toggle switch
 
@@ -121,7 +160,9 @@ class _OrgProfileState extends State<OrgProfile> {
                         onChanged: (value) async {
                           organization.isOpen = value;
 
-                          await context.read<OrganizationProvider>().editOrganization(organization);
+                          await context
+                              .read<OrganizationProvider>()
+                              .editOrganization(organization);
                         },
                         activeColor: Colors.green,
                       ),
