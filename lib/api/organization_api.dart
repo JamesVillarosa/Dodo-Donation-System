@@ -38,4 +38,8 @@ class OrganizationApi {
       return false;
     }
   }
+
+  Future<DocumentSnapshot<Map<String, dynamic>>> fetchOrganizationByOrgId(String id) {
+    return db.collection('organizations').doc(id).get();
+  }
 }

@@ -6,8 +6,10 @@ import 'package:cmsc_23_project/components/file_upload.dart';
 import 'package:cmsc_23_project/components/input_form_field.dart';
 import 'package:cmsc_23_project/components/section_title.dart';
 import 'package:cmsc_23_project/models/organization.dart';
+import 'package:cmsc_23_project/models/user_model.dart';
 import 'package:cmsc_23_project/providers/organization_provider.dart';
 import 'package:cmsc_23_project/providers/storage_provider.dart';
+import 'package:cmsc_23_project/providers/user_provider.dart';
 import 'package:cmsc_23_project/screens/signup.dart';
 import 'package:cmsc_23_project/screens/signup/signup_end.dart';
 import 'package:flutter/material.dart';
@@ -251,17 +253,46 @@ class _SignupOrganizationPageState extends State<SignupOrganizationPage> {
               .read<UserAuthProvider>()
               .signUp(_emailController.text, _passwordController.text);
 
-          //TODO: add user to firestore
-
           String? proofOfLegitimacy;
 
           if (context.mounted) {
-            proofOfLegitimacy = await context.read<StorageProvider>().addOrganizationProof(_file);
+            proofOfLegitimacy = await context
+                .read<StorageProvider>()
+                .addOrganizationProof(_file);
           }
 
-          if (credential != null && proofOfLegitimacy != null && context.mounted) {
-            Organization org = Organization(credential.user!.uid, _orgNameController.text, proofOfLegitimacy, false, [], '', false);
+          if (credential != null &&
+              proofOfLegitimacy != null &&
+              context.mounted) {
+            Organization org = Organization(
+                credential.user!.uid,
+                _orgNameController.text,
+                proofOfLegitimacy,
+                false,
+                [],
+                '',
+                false);
             await context.read<OrganizationProvider>().addOrganization(org);
+          }
+
+          AppUser temp = AppUser(
+            firstName: '',
+            lastName: '',
+            address: [
+              _firstAddressController.text,
+              _secondAddressController.text
+            ],
+            contactNumber: _contactController.text,
+            city: _cityController.text,
+            province: _provinceController.text,
+            zipCode: _zipCodeController.text,
+            userEmail: _emailController.text,
+            userType: 'organization',
+            id: credential!.user!.uid,
+          );
+
+          if (context.mounted) {
+            context.read<UserProvider>().addUser(temp);
           }
 
           // await _uploadFile();

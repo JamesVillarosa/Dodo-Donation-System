@@ -3,14 +3,14 @@ import 'package:cmsc_23_project/screens/OrgView/DonationPage/DonationDrive.dart'
 import 'package:cmsc_23_project/screens/OrgView/Account%20Page/AccountPage.dart';
 import 'package:flutter/material.dart';
 
-class NavigationPage extends StatefulWidget {
-  const NavigationPage({Key? key});
+class OrgNavigationpage extends StatefulWidget {
+  const OrgNavigationpage({Key? key});
 
   @override
-  State<NavigationPage> createState() => _NavBarState();
+  State<OrgNavigationpage> createState() => _NavBarState();
 }
 
-class _NavBarState extends State<NavigationPage> {
+class _NavBarState extends State<OrgNavigationpage> {
   int pageIndex = 0;
 
   //list of pages to navigate

@@ -40,4 +40,9 @@ class OrganizationProvider with ChangeNotifier {
     notifyListeners();
     return result;
   }
+
+  Future<DocumentSnapshot<Map<String, dynamic>>> fetchOrganizationByOrgId(String id) async {
+    DocumentSnapshot<Map<String, dynamic>> result = await organizationApi.fetchOrganizationByOrgId(id);
+    return result;
+  }
 }

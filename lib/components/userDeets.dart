@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 
 class UserDetails extends StatelessWidget {
-  const UserDetails({super.key, required this.text, required this.sectionName});
+  const UserDetails({super.key, this.text, this.array, required this.sectionName});
 
-  final String text;
+  final String? text;
   final String sectionName;
+  final List<String>? array;
 
   @override
   Widget build(BuildContext context) {
@@ -30,12 +31,24 @@ class UserDetails extends StatelessWidget {
 
           const SizedBox(height: 5),
 
-          Text(text,
-          style: const TextStyle(
-            fontSize: 18.0,
-            color: Color(0xFFFFFFFF)
-          ),
-          )
+          if (text != null)
+            Text(
+              text!,
+              style: const TextStyle(
+                fontSize: 18.0,
+                color: Color(0xFFFFFFFF),
+              ),
+            )
+          else if (array != null)
+            ...array!.map(
+              (item) => Text(
+                item,
+                style: const TextStyle(
+                  fontSize: 18.0,
+                  color: Color(0xFFFFFFFF),
+                ),
+              ),
+            ),
       ],),
 
     );

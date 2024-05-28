@@ -1,8 +1,10 @@
-import 'package:cmsc_23_project/components/navbar.dart';
 import 'package:cmsc_23_project/providers/donation_drive_provider.dart';
 import 'package:cmsc_23_project/providers/organization_provider.dart';
 import 'package:cmsc_23_project/providers/storage_provider.dart';
 import 'package:cmsc_23_project/providers/user_auth_provider.dart';
+import 'package:cmsc_23_project/providers/user_provider.dart';
+import 'package:cmsc_23_project/providers/donation_provider.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:provider/provider.dart';
@@ -23,6 +25,8 @@ void main() async {
         ChangeNotifierProvider(create: (context) => OrganizationProvider()),
         ChangeNotifierProvider(create: (context) => DonationDriveProvider()),
         ChangeNotifierProvider(create: (context) => StorageProvider()),
+        ChangeNotifierProvider(create: (context) => UserProvider()),
+        ChangeNotifierProvider(create: (context) => DonationProvider()),
       ],
       child: const MainApp(),
     ),

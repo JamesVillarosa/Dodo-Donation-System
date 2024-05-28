@@ -1,6 +1,12 @@
-import 'package:cmsc_23_project/components/navbar.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:cmsc_23_project/components/donor_navbar.dart';
+import 'package:cmsc_23_project/components/org_navbar.dart';
+import 'package:cmsc_23_project/models/user_model.dart';
+import 'package:cmsc_23_project/providers/user_auth_provider.dart';
+import 'package:cmsc_23_project/providers/user_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:provider/provider.dart';
 
 import '../screens/login.dart';
 
@@ -14,8 +20,10 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
-    return StreamBuilder( // If user is still not logged in, LoginPage will be shown
-      stream: FirebaseAuth.instance.authStateChanges(),
+    Stream<User?> userStream = context.watch<UserAuthProvider>().uStream;
+
+    return StreamBuilder(
+      stream: userStream,
       builder: (context, snapshot) {
         if (snapshot.hasError) {
           return Center(
@@ -25,20 +33,48 @@ class _HomePageState extends State<HomePage> {
           return const Center(
             child: CircularProgressIndicator(),
           );
-        } else if (!snapshot.hasData) {
+        } else if (snapshot.data == null) {
+          // User is not logged in, redirect to login page
           return const LoginPage();
+        } else {
+          // User is logged in, show navigation page
+          return displayScaffold(context);
         }
-        // if user is logged in, display the scaffold containing the streambuilder
-        return displayScaffold(context);
       },
     );
   }
 
   Scaffold displayScaffold(BuildContext context) {
-    return const Scaffold(
+    return Scaffold(
       backgroundColor: Colors.white,
-      //TODO: change body to correct page depending on user type
-      body: NavigationPage(),
+      //TODO: change body to correct page depending on user type in firestore
+      body: FutureBuilder(
+        future: context.read<UserProvider>().fetchUserInfo(FirebaseAuth.instance.currentUser!.email!),
+        builder: (BuildContext context, AsyncSnapshot<DocumentSnapshot> snapshot) {
+          if (!snapshot.hasData) {
+            return const Center(
+              child: CircularProgressIndicator(),
+            );
+          } else {
+            // Access the user data
+              final userData = snapshot.data!.data();
+              // Ensure the user data includes a 'firstName' field
+              if (userData == null || !(userData as Map<String, dynamic>).containsKey('firstName')) {
+                return const Text('User not found');
+              }
+
+              // Create the user object
+              final AppUser user = AppUser.fromJson(Map<String, dynamic>.from(userData as Map<String, dynamic>)
+              ..addAll({'id': snapshot.data!.id}));
+
+              if (user.userType == 'donor') {
+                return const DonorNavigationPage();
+              } else {
+                return const OrgNavigationpage();
+              }
+          }
+        },
+      ),
     );
   }
 }

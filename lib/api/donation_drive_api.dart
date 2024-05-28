@@ -38,4 +38,21 @@ class DonationDriveApi {
       return false;
     }
   }
+
+  Future<List<QueryDocumentSnapshot<Map<String, dynamic>>>> fetchUserDonationDrives(List<String> ids) async {
+    List<QueryDocumentSnapshot<Map<String, dynamic>>> allDocs = [];
+
+    for (String id in ids) {
+      QuerySnapshot<Map<String, dynamic>> result = await db.collection('donationDrives')
+          .where('donationsId', arrayContains: id)
+          .get();
+
+      allDocs.addAll(result.docs);
+    }
+
+    // Remove duplicate documents
+    final uniqueDocs = {for (var doc in allDocs) doc.id: doc}.values.toList();
+
+    return uniqueDocs;
+  }
 }

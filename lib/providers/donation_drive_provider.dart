@@ -48,4 +48,8 @@ class DonationDriveProvider with ChangeNotifier {
     notifyListeners();
     return result;
   }
+
+  Future<List<QueryDocumentSnapshot<Map<String, dynamic>>>> fetchUserDonationDrives(List<String> ids) async {
+    return await donationDriveApi.fetchUserDonationDrives(ids);
+  }
 }
