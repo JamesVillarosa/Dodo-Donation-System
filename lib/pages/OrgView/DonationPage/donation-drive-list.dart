@@ -1,17 +1,40 @@
-import 'package:cmsc_23_project/components/driveList.dart';
 import 'package:flutter/material.dart';
 import 'donor_profile_dropoff.dart';
 import 'donor_profile_pickup.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class DonationStatus extends StatefulWidget {
   final List<String> donationsId;
-  const DonationStatus(this.donationsId ,{Key? key});
+  const DonationStatus(this.donationsId, {Key? key});
 
   @override
   State<DonationStatus> createState() => _DonationStatusState();
 }
 
 class _DonationStatusState extends State<DonationStatus> {
+  late Future<List<Map<String, dynamic>>> _donationDataFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _donationDataFuture = _fetchDonationData();
+  }
+
+  Future<List<Map<String, dynamic>>> _fetchDonationData() async {
+    // Fetch donation data from Firestore based on donationsId
+    List<Map<String, dynamic>> donations = [];
+    for (String donationId in widget.donationsId) {
+      DocumentSnapshot doc = await FirebaseFirestore.instance
+          .collection('donations')
+          .doc(donationId)
+          .get();
+      if (doc.exists) {
+        donations.add(doc.data() as Map<String, dynamic>);
+      }
+    }
+    return donations;
+  }
+
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
@@ -24,128 +47,126 @@ class _DonationStatusState extends State<DonationStatus> {
           return Container(
             color: Colors.white,
             height: constraints.maxHeight, // Fill available height
-            child: SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Container(
-                    color: Colors.white,
-                    padding: const EdgeInsets.all(20.0),
-                    child: const Row(
-                      children: [
-                        SizedBox(width: 5),
-                        Text(
-                          'Donors',
-                          style: TextStyle(
-                            fontSize: 25.0,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        SizedBox(width: 180),
-                        Text(
-                          'Filter',
-                          style: TextStyle(
-                            color: Color(0xFF3D3B40),
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        SizedBox(width: 10),
-                        Icon(Icons.filter_list),
-                      ],
+            child: Column(
+              children: [
+                Padding(
+                  padding: EdgeInsets.symmetric(vertical: 10),
+                  child: Text(
+                    'Donors',
+                    style: TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
                     ),
                   ),
-                  const SizedBox(height: 15),
+                ),
+                Expanded(
+                  child: FutureBuilder<List<Map<String, dynamic>>>(
+                    future: _donationDataFuture,
+                    builder: (context, snapshot) {
+                      if (snapshot.connectionState == ConnectionState.waiting) {
+                        return const Center(child: CircularProgressIndicator());
+                      } else if (snapshot.hasError) {
+                        return const Center(child: Text('Error loading data'));
+                      } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
+                        return const Center(child: Text('No donations found'));
+                      } else {
+                        List<Map<String, dynamic>> donations = snapshot.data!;
+                        return ListView.builder(
+                          itemCount: donations.length,
+                          itemBuilder: (context, index) {
+                            final donation = donations[index];
+                            final donationTitle = donation['name'] ?? 'Donation By Name';
+                            final donationSubtitle = 'Donation Status: ${donation['status'] ?? 'Unknown'}';
 
-                  // Wrap each DonationList with GestureDetector
-                  GestureDetector(
-                    onTap: () {
-                      // Navigate to DonorProfileDropOff page
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => DonorProfileDropOff(),
-                        ),
-                      );
+                            return GestureDetector(
+                              onTap: () {
+                                // Navigate to different pages based on donation type or other logic
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => (index % 2 == 0)
+                                        ? DonorProfileDropOff()
+                                        : DonorProfilePickUp(),
+                                  ),
+                                );
+                              },
+                              child: DonationList(
+                                donationTitle: donationTitle,
+                                donationSubtitle: donationSubtitle,
+                              ),
+                            );
+                          },
+                        );
+                      }
                     },
-                    child: const DonationList(
-                      donationTitle: "Donation By Name",
-                      donationSubtitle: "Donation Status: ",
-                    ),
                   ),
-
-                  const SizedBox(height: 15),
-
-                  GestureDetector(
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => DonorProfilePickUp(),
-                        ),
-                      );
-                    },
-                    child: const DonationList(
-                      donationTitle: "Donation By Name",
-                      donationSubtitle: "Donation Status: ",
-                    ),
-                  ),
-
-                  const SizedBox(height: 15),
-
-                  GestureDetector(
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => DonorProfileDropOff(),
-                        ),
-                      );
-                    },
-                    child: const DonationList(
-                      donationTitle: "Donation By Name",
-                      donationSubtitle: "Donation Status: ",
-                    ),
-                  ),
-
-                  const SizedBox(height: 15),
-
-                  GestureDetector(
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => DonorProfilePickUp(),
-                        ),
-                      );
-                    },
-                    child: const DonationList(
-                      donationTitle: "Donation By Name",
-                      donationSubtitle: "Donation Status: ",
-                    ),
-                  ),
-
-                  const SizedBox(height: 15),
-
-                  GestureDetector(
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => DonorProfileDropOff(),
-                        ),
-                      );
-                    },
-                    child: const DonationList(
-                      donationTitle: "Donation By Name",
-                      donationSubtitle: "Donation Status: ",
-                    ),
-                  ),
-                  const SizedBox(height: 200),
-                ],
-              ),
+                ),
+              ],
             ),
           );
         },
+      ),
+    );
+  }
+}
+
+class DonationList extends StatelessWidget {
+  final String donationTitle;
+  final String donationSubtitle;
+
+  const DonationList({
+    required this.donationTitle,
+    required this.donationSubtitle,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.symmetric(vertical: 7.5, horizontal: 20.0),
+      padding: const EdgeInsets.all(15.0),
+      decoration: BoxDecoration(
+        color: Color(0xFF23BE61),
+        borderRadius: BorderRadius.circular(10.0),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  donationTitle,
+                  style: const TextStyle(
+                    fontSize: 20.0,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 5),
+                Text(
+                  donationSubtitle,
+                  style: const TextStyle(
+                    fontSize: 15.0,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Container(
+            width: 50,
+            child: Material(
+              shape: CircleBorder(),
+              color: Color(0xFFFFFFFF),
+              child: Padding(
+                padding: const EdgeInsets.all(10.0),
+                child: Icon(
+                  Icons.volunteer_activism,
+                  size: 35,
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
