@@ -230,6 +230,10 @@ class _SignupPersonalPageState extends State<SignupPersonalPage> {
           if (_formKey.currentState!.validate()) {
             _formKey.currentState?.save();
 
+            final credential = await context
+                .read<UserAuthProvider>()
+                .signUp(_emailController.text, _passwordController.text);
+
             AppUser temp = AppUser(
               firstName: _firstNameController.text,
               lastName: _lastNameController.text,
@@ -239,15 +243,12 @@ class _SignupPersonalPageState extends State<SignupPersonalPage> {
               province: _provinceController.text,
               zipCode: _zipCodeController.text,
               userEmail: _emailController.text,
-              userType: 'donor'
+              userType: 'donor',
+              id: credential!.user!.uid
             );
 
             var userProvider = context.read<UserProvider>(); // Reads all the functions in the provider
             userProvider.addUser(temp);
-
-            await context
-                .read<UserAuthProvider>()
-                .signUp(_emailController.text, _passwordController.text);
 
             if (context.mounted) {
               Navigator.of(context).push(
