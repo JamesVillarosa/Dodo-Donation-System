@@ -112,8 +112,9 @@ class _OrgHomeState extends State<OrgHome> {
                                   const SliverGridDelegateWithFixedCrossAxisCount(
                                 crossAxisCount: 2,
                                 mainAxisSpacing: 20,
-                                crossAxisSpacing: 20,             // Nilakihan ko yung size ng donation card
-                                 childAspectRatio: 0.8,
+                                crossAxisSpacing:
+                                    20, // Nilakihan ko yung size ng donation card
+                                childAspectRatio: 0.8,
                               ),
                               itemCount: snapshot.data?.docs.length,
                               physics: const NeverScrollableScrollPhysics(),
@@ -193,6 +194,7 @@ class _OrgHomeState extends State<OrgHome> {
                           Switch(
                             value: _isSwitched,
                             onChanged: (value) {
+                              debugPrint(value.toString());
                               setState(() {
                                 _isSwitched = value;
                               });
@@ -216,7 +218,11 @@ class _OrgHomeState extends State<OrgHome> {
                   onPressed: () async {
                     // Save functionality
                     DonationDrive donationDrive = DonationDrive(
-                        organization.id!, driveNameController.text, [], []);
+                        organization.id!,
+                        driveNameController.text,
+                        [],
+                        [],
+                        _isSwitched);
                     bool addStatus = await context
                         .read<DonationDriveProvider>()
                         .addDonationDrive(donationDrive);
@@ -250,14 +256,14 @@ class DonationCard extends StatefulWidget {
 }
 
 class _DonationCardState extends State<DonationCard> {
-  bool _isSwitched = false;
-
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onLongPress: widget.onLongPress,
       onTap: () {
-        context.read<DonationDriveProvider>().setViewedDonationDrive(widget.drive);
+        context
+            .read<DonationDriveProvider>()
+            .setViewedDonationDrive(widget.drive);
         Navigator.push(
           context,
           MaterialPageRoute(builder: (context) => DonationDrivePage()),
@@ -293,11 +299,12 @@ class _DonationCardState extends State<DonationCard> {
                 Row(
                   children: [
                     Switch(
-                      value: _isSwitched,
-                      onChanged: (value) {
-                        setState(() {
-                          _isSwitched = value;
-                        });
+                      value: widget.drive.isOpen,
+                      onChanged: (value) async {
+                        widget.drive.isOpen = value;
+                        bool editStatus = await context
+                            .read<DonationDriveProvider>()
+                            .editDonationDrive(widget.drive);
                       },
                       activeColor: Colors.green,
                     ),

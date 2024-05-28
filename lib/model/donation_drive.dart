@@ -3,6 +3,7 @@ class DonationDrive {
   String name;
   List<String> donationsId;
   List<String> photos;
+  bool isOpen;
   String? id;
 
   DonationDrive(
@@ -10,6 +11,7 @@ class DonationDrive {
     this.name,
     this.donationsId,
     this.photos,
+    this.isOpen,
     [this.id]
   );
 
@@ -20,6 +22,7 @@ class DonationDrive {
       'name': name,
       'donationsId': donationsId,
       'photos': photos,
+      'isOpen': isOpen
     };
   }
 
@@ -29,6 +32,7 @@ class DonationDrive {
       donationDrive['name'],
       List.from(donationDrive['donationsId']),
       List.from(donationDrive['photos']),
+      donationDrive['isOpen'],
       donationDrive['id']
     );
   }
