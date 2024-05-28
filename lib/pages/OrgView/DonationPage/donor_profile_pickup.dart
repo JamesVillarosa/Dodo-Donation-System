@@ -1,22 +1,26 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:cmsc_23_project/components/backArrow.dart';
 import 'package:cmsc_23_project/pages/OrgView/DonationPage/DonationDrive.dart';
 
 class DonorProfilePickUp extends StatefulWidget {
+  //TODO: replace with donation class
+  final Map<String, dynamic> donation;
+  const DonorProfilePickUp(this.donation, {super.key});
+
   @override
   _DonorProfilePickUpState createState() => _DonorProfilePickUpState();
 }
 
 class _DonorProfilePickUpState extends State<DonorProfilePickUp> {
-  String _selectedStatus = 'Pending'; // Default status
-
   // Function to show the status change dialog
   void _showStatusChangeDialog() {
     showDialog(
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Text(
+          title: const Text(
             'Update Donation\'s Status:',
             style: TextStyle(fontWeight: FontWeight.bold),
           ),
@@ -27,56 +31,56 @@ class _DonorProfilePickUpState extends State<DonorProfilePickUp> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     RadioListTile<String>(
-                      title: Text('Pending'),
-                      value: 'Pending',
-                      groupValue: _selectedStatus,
+                      title: const Text('Pending'),
+                      value: 'pending',
+                      groupValue: widget.donation['status'],
                       onChanged: (String? value) {
                         setState(() {
-                          _selectedStatus = value!;
+                          widget.donation['status'] = value!;
                         });
                       },
                       activeColor: Colors.green,
                     ),
                     RadioListTile<String>(
-                      title: Text('Confirmed'),
-                      value: 'Confirmed',
-                      groupValue: _selectedStatus,
+                      title: const Text('Confirmed'),
+                      value: 'confirmed',
+                      groupValue: widget.donation['status'],
                       onChanged: (String? value) {
                         setState(() {
-                          _selectedStatus = value!;
+                          widget.donation['status'] = value!;
                         });
                       },
                       activeColor: Colors.green,
                     ),
                     RadioListTile<String>(
-                      title: Text('Schedule for Pick-Up'),
-                      value: 'Schedule for Pick-Up',
-                      groupValue: _selectedStatus,
+                      title: const Text('Schedule for Pick-Up'),
+                      value: 'scheduled-for-pick-up',
+                      groupValue: widget.donation['status'],
                       onChanged: (String? value) {
                         setState(() {
-                          _selectedStatus = value!;
+                          widget.donation['status'] = value!;
                         });
                       },
                       activeColor: Colors.green,
                     ),
                     RadioListTile<String>(
-                      title: Text('Complete'),
-                      value: 'Complete',
-                      groupValue: _selectedStatus,
+                      title: const Text('Complete'),
+                      value: 'complete',
+                      groupValue: widget.donation['status'],
                       onChanged: (String? value) {
                         setState(() {
-                          _selectedStatus = value!;
+                          widget.donation['status'] = value!;
                         });
                       },
                       activeColor: Colors.green,
                     ),
                     RadioListTile<String>(
-                      title: Text('Canceled'),
-                      value: 'Canceled',
-                      groupValue: _selectedStatus,
+                      title: const Text('Canceled'),
+                      value: 'canceled',
+                      groupValue: widget.donation['status'],
                       onChanged: (String? value) {
                         setState(() {
-                          _selectedStatus = value!;
+                          widget.donation['status'] = value!;
                         });
                       },
                       activeColor: Colors.green,
@@ -91,7 +95,7 @@ class _DonorProfilePickUpState extends State<DonorProfilePickUp> {
               onPressed: () {
                 Navigator.pop(context); // Close the dialog
               },
-              child: Text('Cancel'),
+              child: const Text('Cancel'),
             ),
             ElevatedButton(
               onPressed: () {
@@ -103,7 +107,7 @@ class _DonorProfilePickUpState extends State<DonorProfilePickUp> {
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.green,
               ),
-              child: Text(
+              child: const Text(
                 'Save',
                 style: TextStyle(
                   color: Colors.white,

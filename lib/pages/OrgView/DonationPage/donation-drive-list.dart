@@ -77,6 +77,7 @@ class _DonationStatusState extends State<DonationStatus> {
                             final donation = donations[index];
                             final donationTitle = donation['name'] ?? 'Donation By Name';
                             final donationSubtitle = 'Donation Status: ${donation['status'] ?? 'Unknown'}';
+                            final donationMode = donation['mode'];
 
                             return GestureDetector(
                               onTap: () {
@@ -84,9 +85,9 @@ class _DonationStatusState extends State<DonationStatus> {
                                 Navigator.push(
                                   context,
                                   MaterialPageRoute(
-                                    builder: (context) => (index % 2 == 0)
-                                        ? DonorProfileDropOff()
-                                        : DonorProfilePickUp(),
+                                    builder: (context) => (donationMode == 'Drop-off')
+                                        ? DonorProfileDropOff(donations[index])
+                                        : DonorProfilePickUp(donations[index]),
                                   ),
                                 );
                               },
