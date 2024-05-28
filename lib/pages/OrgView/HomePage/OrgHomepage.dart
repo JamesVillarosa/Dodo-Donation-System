@@ -257,9 +257,10 @@ class _DonationCardState extends State<DonationCard> {
     return GestureDetector(
       onLongPress: widget.onLongPress,
       onTap: () {
+        context.read<DonationDriveProvider>().setViewedDonationDrive(widget.drive);
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => DonationDrivePage(drive: widget.drive)),
+          MaterialPageRoute(builder: (context) => DonationDrivePage()),
         );
       },
       child: SizedBox(

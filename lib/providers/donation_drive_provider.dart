@@ -7,12 +7,20 @@ class DonationDriveProvider with ChangeNotifier {
   late DonationDriveApi donationDriveApi;
   late Stream<QuerySnapshot> _donationDrivesStream;
 
+  DonationDrive? _donationDriveViewedByOrg;
+
   DonationDriveProvider() {
     donationDriveApi = DonationDriveApi();
     fetchDonationDrives();
   }
 
   Stream<QuerySnapshot> get donationDrives => _donationDrivesStream;
+  DonationDrive? get donationDriveViewedByOrg => _donationDriveViewedByOrg;
+
+  void setViewedDonationDrive(DonationDrive donationDrive) {
+    _donationDriveViewedByOrg = donationDrive;
+    notifyListeners();
+  }
 
   void fetchDonationDrives() {
     _donationDrivesStream = donationDriveApi.fetchDonationDrives();

@@ -1,11 +1,13 @@
+import 'package:cmsc_23_project/model/donation_drive.dart';
+import 'package:cmsc_23_project/providers/donation_drive_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'donor_profile_dropoff.dart';
 import 'donor_profile_pickup.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 class DonationStatus extends StatefulWidget {
-  final List<String> donationsId;
-  const DonationStatus(this.donationsId, {Key? key});
+  const DonationStatus({Key? key});
 
   @override
   State<DonationStatus> createState() => _DonationStatusState();
@@ -14,16 +16,12 @@ class DonationStatus extends StatefulWidget {
 class _DonationStatusState extends State<DonationStatus> {
   late Future<List<Map<String, dynamic>>> _donationDataFuture;
 
-  @override
-  void initState() {
-    super.initState();
-    _donationDataFuture = _fetchDonationData();
-  }
-
-  Future<List<Map<String, dynamic>>> _fetchDonationData() async {
+  //TODO: replace this with api call one merged with missing user and donation api
+  Future<List<Map<String, dynamic>>> _fetchDonationData(DonationDrive? drive) async {
     // Fetch donation data from Firestore based on donationsId
     List<Map<String, dynamic>> donations = [];
-    for (String donationId in widget.donationsId) {
+    if (drive == null) return [];
+    for (String donationId in drive.donationsId) {
       DocumentSnapshot doc = await FirebaseFirestore.instance
           .collection('donations')
           .doc(donationId)
@@ -37,6 +35,8 @@ class _DonationStatusState extends State<DonationStatus> {
 
   @override
   Widget build(BuildContext context) {
+    DonationDrive? drive = context.read<DonationDriveProvider>().donationDriveViewedByOrg;
+    _donationDataFuture = _fetchDonationData(drive);
     return ClipRRect(
       borderRadius: const BorderRadius.only(
         topLeft: Radius.circular(30.0),
@@ -49,7 +49,7 @@ class _DonationStatusState extends State<DonationStatus> {
             height: constraints.maxHeight, // Fill available height
             child: Column(
               children: [
-                Padding(
+                const Padding(
                   padding: EdgeInsets.symmetric(vertical: 10),
                   child: Text(
                     'Donors',
