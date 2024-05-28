@@ -34,4 +34,9 @@ class UserProvider with ChangeNotifier {
     print(message);
     fetchUsers(); // Refresh the user list after deleting
   }
+
+  Future<DocumentSnapshot<Map<String, dynamic>>> fetchUserInfo(String? email) async {
+    DocumentSnapshot<Map<String, dynamic>> result = await firebaseService.fetchUserInfo(email!);
+    return result;
+  }
 }

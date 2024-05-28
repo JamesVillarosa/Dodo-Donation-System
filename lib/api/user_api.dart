@@ -25,4 +25,14 @@ class FirebaseUserAPI {
       return "Failed with error '${e.code}: ${e.message}'";
     }
   }
+
+  Future<DocumentSnapshot<Map<String, dynamic>>> fetchUserInfo(String email) {
+  return db.collection('users').where('userEmail', isEqualTo: email).limit(1).get().then((querySnapshot) {
+    if (querySnapshot.docs.isNotEmpty) {
+      return querySnapshot.docs.first;
+    } else {
+      throw Exception('User not found');
+    }
+  });
+}
 }

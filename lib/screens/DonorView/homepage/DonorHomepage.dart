@@ -37,43 +37,43 @@ class _DonorHomeState extends State<DonorHome> {
               builder: (context, userProvider, _) {
                 final currentUser = userProvider.currentUser;
 
-                return StreamBuilder<QuerySnapshot>(
-                  stream: userStream,
-                  builder: (context, snapshot) {
-                    if (snapshot.hasError) {
-                      return Center(
-                        child: Text("Error encountered! ${snapshot.error}"),
-                      );
-                    } else if (snapshot.connectionState ==
-                        ConnectionState.waiting) {
-                      return Center(
-                        child: CircularProgressIndicator(),
-                      );
-                    } else if (!snapshot.hasData ||
-                        snapshot.data!.docs.isEmpty) {
-                      return Center(
-                        child: Text("No User Found"),
-                      );
-                    } else {
-                      final users = snapshot.data!.docs;
-                      final matchingUser = users.firstWhere(
-                        (doc) => doc['userEmail'] == currentUser?.email,
-                      );
-
-                      final user = AppUser.fromJson(
-                          matchingUser.data() as Map<String, dynamic>);
-                      return Padding(
-                        padding: const EdgeInsets.fromLTRB(25, 0, 0, 0),
-                        child: Text(
-                          'Hi, ${user.firstName}!',
-                          style: TextStyle(
-                            color: Color(0xFFFFFFFF),
-                            fontWeight: FontWeight.bold,
-                            fontSize: 50,
-                          ),
-                        ),
-                      );
+                return FutureBuilder<DocumentSnapshot>(
+                  future: context
+                    .watch<UserProvider>()
+                    .fetchUserInfo(currentUser!.email),
+                  builder: (context, AsyncSnapshot<DocumentSnapshot> snapshot) {
+                    if (snapshot.connectionState == ConnectionState.waiting) {
+                      return Center(child: CircularProgressIndicator());
                     }
+                    if (snapshot.hasError) {
+                      return Text('Error: ${snapshot.error}');
+                    }
+                    if (!snapshot.hasData || !snapshot.data!.exists) {
+                      return Text('User not found');
+                    }
+
+                    // Access the user data
+                    final userData = snapshot.data!.data();
+                    // Ensure the user data includes a 'firstName' field
+                    if (userData == null || !(userData as Map<String, dynamic>).containsKey('firstName')) {
+                      return Text('User not found');
+                    }
+
+                    // Create the user object
+                    final AppUser user = AppUser.fromJson(Map<String, dynamic>.from(userData as Map<String, dynamic>)
+                    ..addAll({'id': snapshot.data!.id}));
+
+                    return Padding(
+                      padding: const EdgeInsets.fromLTRB(25, 0, 0, 0),
+                      child: Text(
+                        'Hi, ${user.firstName}!',
+                        style: TextStyle(
+                          color: Color(0xFFFFFFFF),
+                          fontWeight: FontWeight.bold,
+                          fontSize: 50,
+                        ),
+                      ),
+                    );
                   },
                 );
               },

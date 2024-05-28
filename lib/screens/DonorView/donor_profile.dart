@@ -11,98 +11,91 @@ class DonorProfile extends StatelessWidget {
   
   @override
   Widget build(BuildContext context) {
-    final userInfo = Provider.of<UserProvider>(context);
-    final userStream = userInfo.users;
+    final userProvider = Provider.of<UserProvider>(context);
 
     return Scaffold(
       body: Consumer<UserAuthProvider>(
         builder: (context, userProvider, _) {
           final currentUser = userProvider.currentUser;
 
-          return StreamBuilder<QuerySnapshot>(
-            stream: userStream,
-            builder: (context, snapshot) {
-              if (snapshot.hasError) {
-                return Center(
-                  child: Text("Error encountered! ${snapshot.error}"),
-                );
-              } else if (snapshot.connectionState == ConnectionState.waiting) {
-                return Center(
-                  child: CircularProgressIndicator(),
-                );
-              } else if (!snapshot.hasData || snapshot.data!.docs.isEmpty) {
-                return Center(
-                  child: Text("No User Found"),
-                );
-              } else {
-                final users = snapshot.data!.docs;
-
-                final matchingUser = users.firstWhere(
-                  (doc) => doc['userEmail'] == currentUser?.email,
-                );
-
-                if (matchingUser != null) {
-                  final user = AppUser.fromJson(matchingUser.data() as Map<String, dynamic>);
-
-                  return ListView(
-                    children: [
-                      const SizedBox(height: 50),
-                      // profile pic
-                      Container(
-                        height: 150,
-                        width: 150,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          image: DecorationImage(
-                            image: AssetImage('assets/image7.jpg'), // profile picture of the user
-                            fit: BoxFit.cover, // image fit
-                          ),
-                        ),
-                        clipBehavior: Clip.antiAlias, // smooth edge
-                      ),
-                      const SizedBox(height: 20),
-                      // user_email
-                      Text(
-                        currentUser?.email ?? "", // Display user email from Firebase if available
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          fontSize: 16.0,
-                          fontWeight: FontWeight.w400,
-                        ),
-                      ),
-                      const SizedBox(height: 50),
-                      //user details
-                      Padding(
-                        padding: const EdgeInsets.only(left: 25.0),
-                        child: Text(
-                          "My Details",
-                          style: const TextStyle(
-                            fontSize: 20.0,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      UserDetails(text: user.firstName, sectionName: "FirstName"), // Display user's first name
-
-                      UserDetails(text: user.lastName, sectionName: "LastName"), // Display user's last name
-
-                      UserDetails(array: user.address, sectionName: "Address"), // Display user's address
-
-                      UserDetails(text: user.contactNumber, sectionName: "Contact Number"), // Display user's contact number
-                      //bio
-                      // buttons
-                      // user donation status
-                      // user affiliated donations
-                    ],
-                  );
-                } else {
-                  // Handle case where matching user is not found
-                  return Center(
-                    child: Text('User not found'),
-                  );
-                }
+          return FutureBuilder<DocumentSnapshot>(
+            future: context
+              .watch<UserProvider>()
+              .fetchUserInfo(currentUser!.email),
+            builder: (context, AsyncSnapshot<DocumentSnapshot> snapshot) {
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                return Center(child: CircularProgressIndicator());
               }
+              if (snapshot.hasError) {
+                return Text('Error: ${snapshot.error}');
+              }
+              if (!snapshot.hasData || !snapshot.data!.exists) {
+                return Text('User not found');
+              }
+
+              // Access the user data
+              final userData = snapshot.data!.data();
+              // Ensure the user data includes a 'firstName' field
+              if (userData == null || !(userData as Map<String, dynamic>).containsKey('firstName')) {
+                return Text('User not found');
+              }
+
+              // Create the user object
+              final AppUser user = AppUser.fromJson(Map<String, dynamic>.from(userData as Map<String, dynamic>)
+              ..addAll({'id': snapshot.data!.id}));
+
+              return ListView(
+                children: [
+                  const SizedBox(height: 50),
+                  // Profile pic
+                  Container(
+                    height: 150,
+                    width: 150,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      image: DecorationImage(
+                        image: AssetImage('assets/image7.jpg'), // Profile picture of the user
+                        fit: BoxFit.cover, // Image fit
+                      ),
+                    ),
+                    clipBehavior: Clip.antiAlias, // Smooth edge
+                  ),
+                  const SizedBox(height: 20),
+                  // User email
+                  Text(
+                    currentUser?.email ?? "", // Display user email from Firebase if available
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 16.0,
+                      fontWeight: FontWeight.w400,
+                    ),
+                  ),
+                  const SizedBox(height: 50),
+                  // User details
+                  Padding(
+                    padding: const EdgeInsets.only(left: 25.0),
+                    child: Text(
+                      "My Details",
+                      style: const TextStyle(
+                        fontSize: 20.0,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  UserDetails(text: user.firstName, sectionName: "FirstName"), // Display user's first name
+
+                  UserDetails(text: user.lastName, sectionName: "LastName"), // Display user's last name
+
+                  UserDetails(array: user.address, sectionName: "Address"), // Display user's address
+
+                  UserDetails(text: user.contactNumber, sectionName: "Contact Number"), // Display user's contact number
+                  // Bio
+                  // Buttons
+                  // User donation status
+                  // User affiliated donations
+                ],
+              );
             },
           );
         },
