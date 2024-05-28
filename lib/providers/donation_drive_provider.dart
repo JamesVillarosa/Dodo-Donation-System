@@ -19,6 +19,10 @@ class DonationDriveProvider with ChangeNotifier {
     notifyListeners();
   }
 
+  Future<QuerySnapshot<Map<String, dynamic>>> fetchDonationDrivesByOrganizationId(String id) {
+    return donationDriveApi.fetchDonationDrivesByOrganizationId(id);
+  }
+
   Future<bool> addDonationDrive(DonationDrive donationDrive) async {
     bool result = await donationDriveApi.addDonationDrive(donationDrive);
     notifyListeners();

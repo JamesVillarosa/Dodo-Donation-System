@@ -4,7 +4,8 @@ import 'donor_profile_dropoff.dart';
 import 'donor_profile_pickup.dart';
 
 class DonationStatus extends StatefulWidget {
-  const DonationStatus({Key? key});
+  final List<String> donationsId;
+  const DonationStatus(this.donationsId ,{Key? key});
 
   @override
   State<DonationStatus> createState() => _DonationStatusState();

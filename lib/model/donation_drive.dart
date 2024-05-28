@@ -27,8 +27,8 @@ class DonationDrive {
     return DonationDrive(
       donationDrive['organization'],
       donationDrive['name'],
-      donationDrive['donationsId'],
-      donationDrive['photos'],
+      List.from(donationDrive['donationsId']),
+      List.from(donationDrive['photos']),
       donationDrive['id']
     );
   }

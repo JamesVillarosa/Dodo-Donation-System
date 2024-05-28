@@ -8,6 +8,10 @@ class DonationDriveApi {
     return db.collection('donationDrives').snapshots();
   }
 
+  Future<QuerySnapshot<Map<String, dynamic>>> fetchDonationDrivesByOrganizationId(String id) {
+    return db.collection('donationDrives').where('organization', isEqualTo: id).get();
+  }
+
   Future<bool> addDonationDrive(DonationDrive donationDrive) async {
     try {
       await db.collection('donationDrives').add(donationDrive.toMap());

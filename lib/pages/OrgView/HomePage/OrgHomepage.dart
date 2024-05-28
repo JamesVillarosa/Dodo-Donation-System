@@ -94,59 +94,49 @@ class _OrgHomeState extends State<OrgHome> {
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(10, 0, 0, 0),
-                    child: Column(
-                      children: [
-                        Row(
-                          children: [
-                            DonationCard(
-                              onLongPress: () {
-                                _showAddDonationDriveDialog(context);
+                      padding: const EdgeInsets.fromLTRB(10, 0, 10, 0),
+                      child: FutureBuilder(
+                        future: context
+                            .watch<DonationDriveProvider>()
+                            .fetchDonationDrivesByOrganizationId(
+                                organization.id!),
+                        builder: (BuildContext context,
+                            AsyncSnapshot<QuerySnapshot> snapshot) {
+                          if (!snapshot.hasData) {
+                            return const Center(
+                              child: CircularProgressIndicator(),
+                            );
+                          } else {
+                            return GridView.builder(
+                              gridDelegate:
+                                  const SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 2,
+                                mainAxisSpacing: 13,
+                                crossAxisSpacing: 13,
+                              ),
+                              itemCount: snapshot.data?.docs.length,
+                              physics: const NeverScrollableScrollPhysics(),
+                              shrinkWrap: true,
+                              itemBuilder: (context, index) {
+                                final donationDriveData =
+                                    snapshot.data?.docs[index].data()
+                                        as Map<String, dynamic>;
+                                final DonationDrive donationDrive =
+                                    DonationDrive.fromMap({
+                                  ...donationDriveData,
+                                  'id': snapshot.data?.docs[index].id
+                                });
+                                return DonationCard(
+                                  donationDrive,
+                                  onLongPress: () {
+                                    _showAddDonationDriveDialog(context);
+                                  },
+                                );
                               },
-                            ),
-                            const SizedBox(width: 13),
-                            DonationCard(
-                              onLongPress: () {
-                                _showAddDonationDriveDialog(context);
-                              },
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 13),
-                        Row(
-                          children: [
-                            DonationCard(
-                              onLongPress: () {
-                                _showAddDonationDriveDialog(context);
-                              },
-                            ),
-                            const SizedBox(width: 13),
-                            DonationCard(
-                              onLongPress: () {
-                                _showAddDonationDriveDialog(context);
-                              },
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 13),
-                        Row(
-                          children: [
-                            DonationCard(
-                              onLongPress: () {
-                                _showAddDonationDriveDialog(context);
-                              },
-                            ),
-                            const SizedBox(width: 13),
-                            DonationCard(
-                              onLongPress: () {
-                                _showAddDonationDriveDialog(context);
-                              },
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
+                            );
+                          }
+                        },
+                      )),
                   const SizedBox(height: 95),
                 ],
               ),
@@ -224,8 +214,11 @@ class _OrgHomeState extends State<OrgHome> {
                 ElevatedButton(
                   onPressed: () async {
                     // Save functionality
-                    DonationDrive donationDrive = DonationDrive(organization.id!, driveNameController.text, [], []);
-                    bool addStatus = await context.read<DonationDriveProvider>().addDonationDrive(donationDrive);
+                    DonationDrive donationDrive = DonationDrive(
+                        organization.id!, driveNameController.text, [], []);
+                    bool addStatus = await context
+                        .read<DonationDriveProvider>()
+                        .addDonationDrive(donationDrive);
 
                     Navigator.of(context).pop();
                   },
@@ -246,8 +239,10 @@ class _OrgHomeState extends State<OrgHome> {
 
 class DonationCard extends StatefulWidget {
   final VoidCallback? onLongPress;
+  final DonationDrive drive;
 
-  const DonationCard({Key? key, this.onLongPress}) : super(key: key);
+  const DonationCard(this.drive, {Key? key, this.onLongPress})
+      : super(key: key);
 
   @override
   _DonationCardState createState() => _DonationCardState();
@@ -263,7 +258,7 @@ class _DonationCardState extends State<DonationCard> {
       onTap: () {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => const DonationDrivePage()),
+          MaterialPageRoute(builder: (context) => DonationDrivePage(drive: widget.drive)),
         );
       },
       child: SizedBox(
@@ -274,9 +269,10 @@ class _DonationCardState extends State<DonationCard> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Donation Name',
-                  style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
+                Text(
+                  widget.drive.name,
+                  style: const TextStyle(
+                      fontSize: 17, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 5),
                 const Text(
@@ -284,9 +280,9 @@ class _DonationCardState extends State<DonationCard> {
                   style: TextStyle(fontSize: 12),
                 ),
                 const SizedBox(height: 10),
-                const Text(
-                  '4 Donors',
-                  style: TextStyle(
+                Text(
+                  widget.drive.donationsId.length.toString(),
+                  style: const TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.bold,
                       color: Color(0xFF23BE61)),
