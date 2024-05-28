@@ -6,6 +6,8 @@ import 'package:cmsc_23_project/models/organization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:intl/intl.dart';
+
 
 class DonationStatus extends StatefulWidget {
   const DonationStatus({Key? key});
@@ -67,7 +69,7 @@ class _DonationStatusState extends State<DonationStatus> {
                               fontWeight: FontWeight.bold,
                             ),
                           ),
-                          Spacer(),
+                          SizedBox(width: 90),
                           Text(
                             'Filter',
                             style: TextStyle(
@@ -132,7 +134,7 @@ class _DonationStatusState extends State<DonationStatus> {
                                     child: Padding(
                                       padding: const EdgeInsets.only(bottom: 15.0),
                                       child: DonationList(
-                                        donationTitle: donation.date.toString(),
+                                        donationTitle: DateFormat('yyyy-MM-dd | HH:mm:ss').format(donation.date),
                                         donationSubtitle: organization.name,
                                       ),
                                     ),
@@ -141,7 +143,7 @@ class _DonationStatusState extends State<DonationStatus> {
                                   return Padding(
                                     padding: const EdgeInsets.only(bottom: 15.0),
                                     child: DonationList(
-                                      donationTitle: donation.date.toString(),
+                                      donationTitle: DateFormat('yyyy-MM-dd | HH:mm:ss').format(donation.date),
                                       donationSubtitle: donation.target,
                                     ),
                                   );

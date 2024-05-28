@@ -12,10 +12,6 @@ class DonationProvider with ChangeNotifier {
   DonationProvider() {
     firebaseService = FirebaseDonationAPI();
     fetchDonations();
-    _auth.authStateChanges().listen((user) {
-      // Fetch user-related donations whenever the auth state changes
-      fetchDonationInfo(user);
-    });
   }
 
   // Getter for the donation stream
@@ -53,13 +49,8 @@ class DonationProvider with ChangeNotifier {
     fetchDonations();
   }
 
-  // Fetch donation info using Firebase Authentication
-  Future<void> fetchDonationInfo(User? user) async {
-    if (user != null) {
-      // Get the email of the logged-in user
-      String email = user.email!;
-      print('Logged-in user email: $email');
-      // You can perform additional actions here, such as fetching user-related donations from Firestore
-    }
+  Future<QuerySnapshot<Map<String, dynamic>>> fetchUserDonations(String id) async {
+    QuerySnapshot<Map<String, dynamic>> result = await firebaseService.fetchUserDonations(id);
+    return result;
   }
 }

@@ -35,4 +35,8 @@ class FirebaseDonationAPI {
       return "Failed with error '${e.code}: ${e.message}'";
     }
   }
+
+  Future<QuerySnapshot<Map<String, dynamic>>> fetchUserDonations(String id) {
+    return db.collection('donations').where('source', isEqualTo: id).get();
+  }
 }
