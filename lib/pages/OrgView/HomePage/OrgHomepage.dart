@@ -194,7 +194,6 @@ class _OrgHomeState extends State<OrgHome> {
                           Switch(
                             value: _isSwitched,
                             onChanged: (value) {
-                              debugPrint(value.toString());
                               setState(() {
                                 _isSwitched = value;
                               });
@@ -220,6 +219,7 @@ class _OrgHomeState extends State<OrgHome> {
                     DonationDrive donationDrive = DonationDrive(
                         organization.id!,
                         driveNameController.text,
+                        driveDescriptionController.text,
                         [],
                         [],
                         _isSwitched);
@@ -283,13 +283,13 @@ class _DonationCardState extends State<DonationCard> {
                       fontSize: 17, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 5),
-                const Text(
-                  'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-                  style: TextStyle(fontSize: 12),
+                Text(
+                  widget.drive.description,
+                  style: const TextStyle(fontSize: 12),
                 ),
                 const SizedBox(height: 10),
                 Text(
-                  widget.drive.donationsId.length.toString(),
+                  "${widget.drive.donationsId.length} donors",
                   style: const TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.bold,
@@ -310,8 +310,10 @@ class _DonationCardState extends State<DonationCard> {
                     ),
                     const SizedBox(width: 20),
                     IconButton(
-                      onPressed: () {
-                        // Implement delete functionality here
+                      onPressed: () async {
+                        bool deleteStatus = await context
+                            .read<DonationDriveProvider>()
+                            .deleteDonationDrive(widget.drive);
                       },
                       icon: Icon(
                         Icons.delete,
