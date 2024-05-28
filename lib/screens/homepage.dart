@@ -23,7 +23,7 @@ class _HomePageState extends State<HomePage> {
     Stream<User?> userStream = context.watch<UserAuthProvider>().uStream;
 
     return StreamBuilder(
-      stream: userStream,
+      stream: FirebaseAuth.instance.authStateChanges(),
       builder: (context, snapshot) {
         if (snapshot.hasError) {
           return Center(

@@ -24,9 +24,7 @@ class _SignUpEndPageState extends State<SignUpEndPage> {
       onTap: () async {
         Navigator.of(context).push(
           MaterialPageRoute(
-            builder: widget.accountType == "Personal"
-                ? (context) => const HomePage()
-                : (context) => const LoginPage(),
+            builder: (context) => const LoginPage(),
           ),
         );
       },
