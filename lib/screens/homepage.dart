@@ -1,7 +1,5 @@
 import 'package:cmsc_23_project/components/navbar.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import '../providers/user_auth_provider.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 import '../screens/login.dart';

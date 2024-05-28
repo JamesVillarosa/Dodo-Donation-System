@@ -1,6 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cmsc_23_project/api/organization_api.dart';
-import 'package:cmsc_23_project/model/organization.dart';
+import 'package:cmsc_23_project/models/organization.dart';
 import 'package:flutter/material.dart';
 
 class OrganizationProvider with ChangeNotifier {

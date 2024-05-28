@@ -1,11 +1,11 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:cmsc_23_project/model/donation_drive.dart';
-import 'package:cmsc_23_project/model/organization.dart';
+import 'package:cmsc_23_project/models/donation_drive.dart';
+import 'package:cmsc_23_project/models/organization.dart';
 import 'package:cmsc_23_project/providers/donation_drive_provider.dart';
 import 'package:cmsc_23_project/providers/organization_provider.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:cmsc_23_project/pages/OrgView/DonationPage/DonationDrive.dart';
+import 'package:cmsc_23_project/screens/OrgView/DonationPage/DonationDrive.dart';
 import 'package:provider/provider.dart';
 
 class OrgHome extends StatefulWidget {
@@ -227,7 +227,7 @@ class _OrgHomeState extends State<OrgHome> {
                         [],
                         [],
                         _isSwitched);
-                    bool addStatus = await context
+                    await context
                         .read<DonationDriveProvider>()
                         .addDonationDrive(donationDrive);
 
@@ -306,7 +306,7 @@ class _DonationCardState extends State<DonationCard> {
                       value: widget.drive.isOpen,
                       onChanged: (value) async {
                         widget.drive.isOpen = value;
-                        bool editStatus = await context
+                        await context
                             .read<DonationDriveProvider>()
                             .editDonationDrive(widget.drive);
                       },
@@ -315,11 +315,11 @@ class _DonationCardState extends State<DonationCard> {
                     const SizedBox(width: 20),
                     IconButton(
                       onPressed: () async {
-                        bool deleteStatus = await context
+                        await context
                             .read<DonationDriveProvider>()
                             .deleteDonationDrive(widget.drive);
                       },
-                      icon: Icon(
+                      icon: const Icon(
                         Icons.delete,
                         color: Colors.red,
                       ),

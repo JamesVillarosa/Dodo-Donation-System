@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:cmsc_23_project/components/backArrow.dart';
-import 'package:cmsc_23_project/pages/OrgView/DonationPage/DonationDrive.dart';
+import 'package:cmsc_23_project/screens/OrgView/DonationPage/DonationDrive.dart';
 
 class DonorProfileDropOff extends StatefulWidget {
   final Map<String, dynamic> donation;

@@ -1,5 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:cmsc_23_project/model/donation_drive.dart';
+import 'package:cmsc_23_project/models/donation_drive.dart';
 
 class DonationDriveApi {
   final db = FirebaseFirestore.instance;

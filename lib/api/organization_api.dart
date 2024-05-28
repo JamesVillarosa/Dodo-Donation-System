@@ -1,5 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:cmsc_23_project/model/organization.dart';
+import 'package:cmsc_23_project/models/organization.dart';
 
 class OrganizationApi {
   final db = FirebaseFirestore.instance;

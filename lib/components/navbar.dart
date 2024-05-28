@@ -1,6 +1,6 @@
-import 'package:cmsc_23_project/pages/OrgView/HomePage/OrgHomepage.dart';
-import 'package:cmsc_23_project/pages/OrgView/DonationPage/DonationDrive.dart';
-import 'package:cmsc_23_project/pages/OrgView/Account%20Page/AccountPage.dart';
+import 'package:cmsc_23_project/screens/OrgView/HomePage/OrgHomepage.dart';
+import 'package:cmsc_23_project/screens/OrgView/DonationPage/DonationDrive.dart';
+import 'package:cmsc_23_project/screens/OrgView/Account%20Page/AccountPage.dart';
 import 'package:flutter/material.dart';
 
 class NavigationPage extends StatefulWidget {

@@ -1,6 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cmsc_23_project/api/donation_drive_api.dart';
-import 'package:cmsc_23_project/model/donation_drive.dart';
+import 'package:cmsc_23_project/models/donation_drive.dart';
 import 'package:flutter/material.dart';
 
 class DonationDriveProvider with ChangeNotifier {

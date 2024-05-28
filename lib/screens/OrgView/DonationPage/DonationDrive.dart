@@ -1,7 +1,7 @@
 import 'package:cmsc_23_project/components/backArrow.dart';
 import 'package:cmsc_23_project/components/navbar.dart';
-import 'package:cmsc_23_project/model/donation_drive.dart';
-import 'package:cmsc_23_project/pages/OrgView/DonationPage/donation-drive-list.dart';
+import 'package:cmsc_23_project/models/donation_drive.dart';
+import 'package:cmsc_23_project/screens/OrgView/DonationPage/donation-drive-list.dart';
 import 'package:cmsc_23_project/providers/donation_drive_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';

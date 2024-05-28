@@ -1,8 +1,6 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:cmsc_23_project/components/backArrow.dart';
-import 'package:cmsc_23_project/pages/OrgView/DonationPage/DonationDrive.dart';
+import 'package:cmsc_23_project/screens/OrgView/DonationPage/DonationDrive.dart';
 
 class DonorProfilePickUp extends StatefulWidget {
   //TODO: replace with donation class
