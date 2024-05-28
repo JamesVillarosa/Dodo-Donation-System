@@ -111,8 +111,9 @@ class _OrgHomeState extends State<OrgHome> {
                               gridDelegate:
                                   const SliverGridDelegateWithFixedCrossAxisCount(
                                 crossAxisCount: 2,
-                                mainAxisSpacing: 13,
-                                crossAxisSpacing: 13,
+                                mainAxisSpacing: 20,
+                                crossAxisSpacing: 20,             // Nilakihan ko yung size ng donation card
+                                 childAspectRatio: 0.8,
                               ),
                               itemCount: snapshot.data?.docs.length,
                               physics: const NeverScrollableScrollPhysics(),
