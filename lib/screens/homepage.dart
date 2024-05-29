@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:cmsc_23_project/components/admin/adm_navbar.dart';
 import 'package:cmsc_23_project/components/donor_navbar.dart';
 import 'package:cmsc_23_project/components/org_navbar.dart';
 import 'package:cmsc_23_project/models/user_model.dart';
@@ -70,8 +71,10 @@ class _HomePageState extends State<HomePage> {
 
               if (user.userType == 'donor') {
                 return const DonorNavigationPage();
-              } else {
+              } else if (user.userType == 'organization') {
                 return const OrgNavigationpage();
+              } else {
+                return const AdminNavigationBar();
               }
           }
         },
