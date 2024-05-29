@@ -45,9 +45,9 @@ class MainApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
           // brightness: MediaQuery.platformBrightnessOf(context),
-          seedColor: const Color(0xFF44CD7B),
+          seedColor: const Color(0xFF23BE61),
         ),
-        primaryColor: const Color(0xFF44CD7B),
+        primaryColor: const Color(0xFF23BE61),
       ),
       routes: {
         '/': (context) => const HomePage(),

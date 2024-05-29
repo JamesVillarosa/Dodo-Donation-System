@@ -134,14 +134,14 @@ class _LoginPageState extends State<LoginPage> {
           child: const Text(
             'Sign Up',
             style: TextStyle(
-                color: Color(0xFF44CD7B), fontWeight: FontWeight.bold),
+                color: Color(0xFF23BE61), fontWeight: FontWeight.bold),
           ),
         )
       ],
     );
 
     return Scaffold(
-      backgroundColor: const Color(0xFF44CD7B),
+      backgroundColor: const Color(0xFF23BE61),
       body: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.stretch,

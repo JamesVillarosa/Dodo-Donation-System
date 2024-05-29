@@ -2,7 +2,7 @@ import 'package:cmsc_23_project/components/admin/adm_navbar.dart';
 import 'package:cmsc_23_project/screens/admin_view/adm_donor_expanded.dart';
 import 'package:cmsc_23_project/screens/admin_view/adm_home.dart';
 import 'package:cmsc_23_project/screens/admin_view/adm_pending_expanded.dart';
-import 'package:cmsc_23_project/components/backArrow.dart';
+import 'package:cmsc_23_project/components/back_arrow.dart';
 import 'package:cmsc_23_project/providers/user_provider.dart';
 import 'package:cmsc_23_project/models/user_model.dart';
 
@@ -31,7 +31,7 @@ class _AdminDonorsState extends State<AdminDonors> {
     Map<String, dynamic> donor = {};
 
     return Scaffold(
-      backgroundColor: const Color(0xFF44CD7B),
+      backgroundColor: const Color(0xFF23BE61),
       body: StreamBuilder<QuerySnapshot>(
         stream: userStream,
         builder: (context, snapshot) {
@@ -49,14 +49,15 @@ class _AdminDonorsState extends State<AdminDonors> {
               Padding(
                 padding: EdgeInsets.symmetric(
                   horizontal: MediaQuery.of(context).size.width * 0.075,
-                  vertical: MediaQuery.of(context).size.height * 0.1,
+                  vertical: MediaQuery.of(context).size.height * 0.05,
                 ),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.end,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    SizedBox(height: 50),
                     BackArrow(pageToNavigate: AdminNavigationBar()),
-                    SizedBox(height: 20),
+                    SizedBox(height: 50),
                     Text(
                       "DONORS",
                       style: TextStyle(
@@ -95,7 +96,7 @@ class _AdminDonorsState extends State<AdminDonors> {
                                 donor['id'] = snapshot.data?.docs[index].id;
                                 final isEvenIndex = index % 2 == 0;
                                 final color = isEvenIndex
-                                    ? const Color(0xFF44CD7B)
+                                    ? const Color(0xFF23BE61)
                                     : const Color.fromARGB(255, 50, 191, 106);
                                 return Card(
                                   color: color,

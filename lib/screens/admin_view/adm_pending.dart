@@ -4,7 +4,7 @@ import 'package:cmsc_23_project/screens/admin_view/adm_home.dart';
 import 'package:cmsc_23_project/screens/admin_view/adm_pending_expanded.dart';
 import 'package:flutter/material.dart';
 
-import 'package:cmsc_23_project/components/backArrow.dart';
+import 'package:cmsc_23_project/components/back_arrow.dart';
 
 class AdminPending extends StatefulWidget {
   const AdminPending({Key? key});
@@ -35,7 +35,7 @@ class _AdminPendingState extends State<AdminPending> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF44CD7B),
+      backgroundColor: const Color(0xFF23BE61),
       body: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -57,7 +57,9 @@ class _AdminPendingState extends State<AdminPending> {
                         mainAxisAlignment: MainAxisAlignment.end,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          SizedBox(height: 50),
                           BackArrow(pageToNavigate: AdminNavigationBar()),
+                          SizedBox(height: 50),
                           Flexible(
                             child: Text(
                               "PENDING FOR APPROVAL",
@@ -99,13 +101,13 @@ class _AdminPendingState extends State<AdminPending> {
                                       Icon(
                                         Icons.celebration_rounded,
                                         size: 60,
-                                        color: Color(0xFF44CD7B),
+                                        color: Color(0xFF23BE61),
                                       ),
                                       Text(
                                         textAlign: TextAlign.center,
                                         "HOORAY!",
                                         style: TextStyle(
-                                          color: Color(0xFF44CD7B),
+                                          color: Color(0xFF23BE61),
                                           fontSize: 30,
                                           fontWeight: FontWeight.bold,
                                         ),
@@ -127,7 +129,7 @@ class _AdminPendingState extends State<AdminPending> {
                                     final isEvenIndex = index % 2 ==
                                         0; // Check if index is even
                                     final color = isEvenIndex
-                                        ? const Color(0xFF44CD7B)
+                                        ? const Color(0xFF23BE61)
                                         : const Color.fromARGB(
                                             255, 50, 191, 106);
                                     return Card(

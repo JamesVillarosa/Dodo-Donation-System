@@ -1,4 +1,4 @@
-import 'package:cmsc_23_project/components/backArrow.dart';
+import 'package:cmsc_23_project/components/back_arrow.dart';
 import 'package:cmsc_23_project/models/dummyModels.dart';
 import 'package:cmsc_23_project/screens/admin_view/adm_organizations.dart';
 import 'package:flutter/material.dart';
@@ -69,7 +69,7 @@ class _OrganizationExpandedState extends State<OrganizationExpanded> {
                   margin:
                       const EdgeInsets.symmetric(horizontal: 0, vertical: 5),
                   height: 0.8,
-                  color: const Color(0xFF44CD7B),
+                  color: const Color(0xFF23BE61),
                 ),
               )
             ],
@@ -81,7 +81,7 @@ class _OrganizationExpandedState extends State<OrganizationExpanded> {
               const Icon(
                 Icons.email_outlined,
                 size: 15,
-                color: Color(0xFF44CD7B),
+                color: Color(0xFF23BE61),
               ),
               const SizedBox(
                 width: 10,
@@ -102,7 +102,7 @@ class _OrganizationExpandedState extends State<OrganizationExpanded> {
               const Icon(
                 Icons.phone_outlined,
                 size: 15,
-                color: Color(0xFF44CD7B),
+                color: Color(0xFF23BE61),
               ),
               const SizedBox(
                 width: 10,
@@ -124,7 +124,7 @@ class _OrganizationExpandedState extends State<OrganizationExpanded> {
               const Icon(
                 Icons.map_outlined,
                 size: 15,
-                color: Color(0xFF44CD7B),
+                color: Color(0xFF23BE61),
               ),
               const SizedBox(
                 width: 10,
@@ -161,7 +161,7 @@ class _OrganizationExpandedState extends State<OrganizationExpanded> {
                   margin:
                       const EdgeInsets.symmetric(horizontal: 0, vertical: 5),
                   height: 0.8,
-                  color: const Color(0xFF44CD7B),
+                  color: const Color(0xFF23BE61),
                 ),
               )
             ],
@@ -235,7 +235,7 @@ class _OrganizationExpandedState extends State<OrganizationExpanded> {
     );
 
     return Scaffold(
-      backgroundColor: const Color(0xFF44CD7B),
+      backgroundColor: const Color(0xFF23BE61),
       body: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -274,7 +274,7 @@ class _OrganizationExpandedState extends State<OrganizationExpanded> {
                                     const Icon(
                                       Icons.circle,
                                       size: 150,
-                                      color: Color(0xFF44CD7B),
+                                      color: Color(0xFF23BE61),
                                     ),
 
                                     // Organization name
@@ -338,8 +338,7 @@ class _OrganizationExpandedState extends State<OrganizationExpanded> {
                                                                     vertical:
                                                                         5),
                                                             height: 0.8,
-                                                            color: const Color(
-                                                                0xFF44CD7B),
+                                                            color: const Color(0xFF23BE61),
                                                           ),
                                                         ),
                                                       ],
@@ -363,8 +362,7 @@ class _OrganizationExpandedState extends State<OrganizationExpanded> {
                                                                   for (var initiative
                                                                       in initiatives)
                                                                     Card(
-                                                                      color: const Color(
-                                                                          0xFF44CD7B),
+                                                                      color: const Color(0xFF23BE61),
                                                                       elevation:
                                                                           1,
                                                                       margin: const EdgeInsets
