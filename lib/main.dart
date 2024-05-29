@@ -38,6 +38,7 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    //context.read<UserAuthProvider>().signOut();
     return MaterialApp(
       title: 'Project',
       initialRoute: '/',
