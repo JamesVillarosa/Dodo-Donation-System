@@ -131,7 +131,7 @@ class _DonationStatusState extends State<DonationStatus> {
                                       padding: const EdgeInsets.only(bottom: 15.0),
                                       child: DonationList(
                                         donationTitle: DateFormat('yyyy-MM-dd | HH:mm:ss').format(donation.date),
-                                        donationSubtitle: organization.name,
+                                        donationSubtitle: organization.name + " | " + donation.status,
                                       ),
                                     ),
                                   );
@@ -140,7 +140,7 @@ class _DonationStatusState extends State<DonationStatus> {
                                     padding: const EdgeInsets.only(bottom: 15.0),
                                     child: DonationList(
                                       donationTitle: DateFormat('yyyy-MM-dd | HH:mm:ss').format(donation.date),
-                                      donationSubtitle: donation.target,
+                                      donationSubtitle: organization.name + " | " + donation.status,
                                     ),
                                   );
                                 }

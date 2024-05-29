@@ -2,8 +2,10 @@ import 'package:cmsc_23_project/components/buttons.dart';
 import 'package:cmsc_23_project/components/formField.dart';
 import 'package:cmsc_23_project/screens/DonorView/donorDonates/donationSuccess.dart';
 import 'package:cmsc_23_project/screens/DonorView/donorDonates/qrPage.dart';
+import 'package:cmsc_23_project/providers/storage_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:provider/provider.dart';
 import 'dart:io';
 import 'dart:convert';
 
@@ -39,11 +41,6 @@ class _DonationFormState extends State<DonationForm> {
     } else {
       print('No image selected.');
     }
-  }
-
-  String? _convertImageToBase64(File imageFile) {
-    List<int> imageBytes = imageFile.readAsBytesSync();
-    return base64Encode(imageBytes);
   }
 
   @override
@@ -226,16 +223,18 @@ class _DonationFormState extends State<DonationForm> {
                     const SizedBox(height: 20),
 
                     CustomButton(
-                      onTap: () {
-                        String? imageBase64;
+                      onTap: () async {
+                        String? donationPhoto;
                         if (_imageFile != null) {
-                          imageBase64 = _convertImageToBase64(_imageFile!);
+                          donationPhoto = await context
+                          .read<StorageProvider>()
+                          .addDonationImage(_imageFile!);
                         }
                         Map<String, dynamic> donationInfo = {
                           'target': widget.orgID,
                           'source': widget.userID,
                           'weight': int.tryParse(weightController.text),
-                          'photo': imageBase64,
+                          'photo': donationPhoto,
                           'category': [
                             selectedItems.join(','),
                             otherDonationController.text
@@ -248,7 +247,6 @@ class _DonationFormState extends State<DonationForm> {
 
 
                     const SizedBox(height: 200),
-                    if (_imageFile != null) Image.file(_imageFile!),
                   ],
                 ),
               ),
