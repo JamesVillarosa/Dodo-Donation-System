@@ -1,7 +1,7 @@
 import 'package:cmsc_23_project/components/admin/adm_navcard.dart';
-import 'package:cmsc_23_project/pages/admin_view/adm_donors.dart';
-import 'package:cmsc_23_project/pages/admin_view/adm_organizations.dart';
-import 'package:cmsc_23_project/pages/admin_view/adm_pending.dart';
+import 'package:cmsc_23_project/screens/admin_view/adm_donors.dart';
+import 'package:cmsc_23_project/screens/admin_view/adm_organizations.dart';
+import 'package:cmsc_23_project/screens/admin_view/adm_pending.dart';
 import 'package:flutter/material.dart';
 
 class AdminHome extends StatefulWidget {
@@ -54,7 +54,6 @@ class _AdminHomeState extends State<AdminHome> {
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              const SizedBox(height: 30),
                               NavCard(
                                 onTap: () async {
                                   Navigator.of(context).push(

@@ -1,26 +1,26 @@
 import 'package:cmsc_23_project/components/backArrow.dart';
 import 'package:cmsc_23_project/models/dummyModels.dart';
-import 'package:cmsc_23_project/pages/admin_view/adm_donors.dart';
-import 'package:cmsc_23_project/pages/admin_view/adm_organizations.dart';
+import 'package:cmsc_23_project/screens/admin_view/adm_organizations.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-class DonorExpanded extends StatefulWidget {
-  final Donor donor;
+class OrganizationExpanded extends StatefulWidget {
+  final Organization organization;
 
-  const DonorExpanded({super.key, required this.donor});
+  const OrganizationExpanded({super.key, required this.organization});
 
   @override
-  State<DonorExpanded> createState() => _DonorExpandedState();
+  State<OrganizationExpanded> createState() => _OrganizationExpandedState();
 }
 
-class _DonorExpandedState extends State<DonorExpanded> {
+class _OrganizationExpandedState extends State<OrganizationExpanded> {
   @override
   Widget build(BuildContext context) {
-    Donor donor = widget.donor;
+    Organization organization = widget.organization;
 
     // DUMMY DATA FOR IMAGES
-    List<Donation> donations = donor.donations;
+    List<String> proofImages = organization.proofImages;
+    List<Initiative> initiatives = organization.initiatives;
 
     final header = Expanded(
       flex: 1,
@@ -33,7 +33,7 @@ class _DonorExpandedState extends State<DonorExpanded> {
           mainAxisAlignment: MainAxisAlignment.end,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            BackArrow(pageToNavigate: AdminDonors()),
+            BackArrow(pageToNavigate: AdminOrganization()),
             Flexible(
               child: Text(
                 "PROFILE",
@@ -87,7 +87,7 @@ class _DonorExpandedState extends State<DonorExpanded> {
                 width: 10,
               ),
               Text(
-                donor.email,
+                organization.email,
                 style: const TextStyle(
                     color: Color(0xFF252525),
                     fontWeight: FontWeight.normal,
@@ -108,7 +108,7 @@ class _DonorExpandedState extends State<DonorExpanded> {
                 width: 10,
               ),
               Text(
-                donor.contactNumber,
+                organization.contact,
                 style: const TextStyle(
                     color: Color(0xFF252525),
                     fontWeight: FontWeight.normal,
@@ -130,11 +130,88 @@ class _DonorExpandedState extends State<DonorExpanded> {
                 width: 10,
               ),
               Text(
-                donor.address,
+                organization.address,
                 style: const TextStyle(
                     color: Color(0xFF252525),
                     fontWeight: FontWeight.normal,
                     fontSize: 15),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+
+    final legitimacyProof = SizedBox(
+      width: double.infinity,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            "Proof of Legitimacy",
+            style: TextStyle(
+                color: Color(0xFF252525),
+                fontWeight: FontWeight.w600,
+                fontSize: 18),
+          ),
+          Row(
+            children: [
+              Expanded(
+                child: Container(
+                  margin:
+                      const EdgeInsets.symmetric(horizontal: 0, vertical: 5),
+                  height: 0.8,
+                  color: const Color(0xFF44CD7B),
+                ),
+              )
+            ],
+          ),
+          Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              GridView.builder(
+                padding: const EdgeInsets.symmetric(vertical: 5),
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 3,
+                  mainAxisSpacing: 3,
+                  crossAxisSpacing: 9.0,
+                ),
+                itemCount: proofImages.length,
+                itemBuilder: (context, index) {
+                  final image = proofImages[index];
+                  return GestureDetector(
+                    onTap: () {
+                      showDialog(
+                        context: context,
+                        builder: (BuildContext context) {
+                          return Dialog(
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(0),
+                            ),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Image.asset(image),
+                              ],
+                            ),
+                          );
+                        },
+                      );
+                    },
+                    child: Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(8.0),
+                        image: DecorationImage(
+                          image: AssetImage(image),
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                    ),
+                  );
+                },
               ),
             ],
           ),
@@ -148,7 +225,7 @@ class _DonorExpandedState extends State<DonorExpanded> {
         children: [
           Text(
             textAlign: TextAlign.center,
-            "Looks like this user has not made any donations yet.",
+            "Looks like this organization does not have any initiatives yet.",
             style: TextStyle(
               color: Color(0xFF252525),
             ),
@@ -203,7 +280,7 @@ class _DonorExpandedState extends State<DonorExpanded> {
                                     // Organization name
                                     Text(
                                       textAlign: TextAlign.center,
-                                      donor.name,
+                                      organization.name,
                                       style: const TextStyle(
                                         color: Color(0xFF252525),
                                         fontSize: 30,
@@ -225,6 +302,13 @@ class _DonorExpandedState extends State<DonorExpanded> {
                                               height: 20,
                                             ),
 
+                                            // Proof of Legitimacy
+                                            legitimacyProof,
+
+                                            const SizedBox(
+                                              height: 20,
+                                            ),
+
                                             SingleChildScrollView(
                                               child: SizedBox(
                                                 width: double.infinity,
@@ -233,7 +317,7 @@ class _DonorExpandedState extends State<DonorExpanded> {
                                                       CrossAxisAlignment.start,
                                                   children: [
                                                     const Text(
-                                                      "Donations",
+                                                      "Initiatives",
                                                       style: TextStyle(
                                                         color:
                                                             Color(0xFF252525),
@@ -268,15 +352,16 @@ class _DonorExpandedState extends State<DonorExpanded> {
                                                                 .symmetric(
                                                                 horizontal:
                                                                     16.0),
-                                                        child: donations.isEmpty
+                                                        child: initiatives
+                                                                .isEmpty
                                                             ? emptyList // Provide appropriate fallback UI for empty list
                                                             : Column(
                                                                 crossAxisAlignment:
                                                                     CrossAxisAlignment
                                                                         .start,
                                                                 children: [
-                                                                  for (var donation
-                                                                      in donations)
+                                                                  for (var initiative
+                                                                      in initiatives)
                                                                     Card(
                                                                       color: const Color(
                                                                           0xFF44CD7B),
@@ -291,18 +376,16 @@ class _DonorExpandedState extends State<DonorExpanded> {
                                                                         leading:
                                                                             const Icon(
                                                                           Icons
-                                                                              .favorite,
+                                                                              .handshake,
                                                                           color:
                                                                               Colors.white,
                                                                           size:
-                                                                              45,
+                                                                              50,
                                                                         ),
                                                                         title:
                                                                             Text(
-                                                                          donation
-                                                                              .type
-                                                                              .name
-                                                                              .toUpperCase(),
+                                                                          initiative
+                                                                              .name,
                                                                           maxLines:
                                                                               1,
                                                                           overflow:
@@ -320,7 +403,7 @@ class _DonorExpandedState extends State<DonorExpanded> {
                                                                         subtitle:
                                                                             Text(
                                                                           DateFormat('yyyy-MM-dd HH:mm:ss')
-                                                                              .format(donation.date),
+                                                                              .format(initiative.createdDate),
                                                                           style:
                                                                               const TextStyle(
                                                                             color:
