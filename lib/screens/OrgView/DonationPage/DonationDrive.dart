@@ -1,5 +1,5 @@
 import 'package:cmsc_23_project/components/backArrow.dart';
-import 'package:cmsc_23_project/components/donor_navbar.dart';
+import 'package:cmsc_23_project/components/org_navbar.dart';
 import 'package:cmsc_23_project/models/donation_drive.dart';
 import 'package:cmsc_23_project/screens/OrgView/DonationPage/donation-drive-list.dart';
 import 'package:cmsc_23_project/providers/donation_drive_provider.dart';
@@ -26,7 +26,7 @@ class _DonationDrivePageState extends State<DonationDrivePage> {
           children: [
             const SizedBox(height: 100),
 
-            const BackArrow(pageToNavigate: DonorNavigationPage()),
+            const BackArrow(pageToNavigate: OrgNavigationpage()),
 
              const SizedBox(height: 30),
       

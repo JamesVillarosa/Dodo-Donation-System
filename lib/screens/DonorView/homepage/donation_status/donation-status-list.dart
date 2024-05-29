@@ -44,10 +44,6 @@ class _DonationStatusState extends State<DonationStatus> {
             return Center(
               child: CircularProgressIndicator(),
             );
-          } else if (!snapshot.hasData || snapshot.data!.docs.isEmpty) {
-            return Center(
-              child: Text("No Organizations Found"),
-            );
           } else {
             var docs = snapshot.data!.docs;
             return Container(

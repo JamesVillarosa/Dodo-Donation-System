@@ -214,7 +214,7 @@ class _DonationFormState extends State<DonationForm> {
                               children: [
                                 Icon(Icons.camera_alt),
                                 SizedBox(height: 2),
-                                Text('Upload/Take Photo'),
+                                Text('Take Photo'),
                               ],
                             ),
                           ),

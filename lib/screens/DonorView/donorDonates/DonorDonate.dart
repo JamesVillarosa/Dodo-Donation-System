@@ -85,7 +85,7 @@ class _DonorDonateState extends State<DonorDonate> {
                   children: [
                     const SizedBox(height: 80),
                     BackArrow(pageToNavigate: DonorNavigationPage()),
-                    const SizedBox(height: 20),
+                    const SizedBox(height: 40),
                     Padding(
                       padding: const EdgeInsets.fromLTRB(25, 0, 0, 0),
                       child: Text(
@@ -108,9 +108,9 @@ class _DonorDonateState extends State<DonorDonate> {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 30),
+                    const SizedBox(height: 50),
                     SizedBox(
-                      height: MediaQuery.of(context).size.height - 300,
+                      height: MediaQuery.of(context).size.height - 200,
                       child: _getCurrentView(organization.id, currentUser!.uid),
                     ),
                   ],

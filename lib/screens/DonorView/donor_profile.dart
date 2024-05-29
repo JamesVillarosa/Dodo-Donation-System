@@ -48,17 +48,33 @@ class DonorProfile extends StatelessWidget {
                 children: [
                   const SizedBox(height: 50),
                   // Profile pic
-                  Container(
-                    height: 150,
-                    width: 150,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      image: DecorationImage(
-                        image: AssetImage('assets/image7.jpg'), // Profile picture of the user
-                        fit: BoxFit.cover, // Image fit
+                  // Container(
+                  //   height: 150,
+                  //   width: 150,
+                  //   decoration: BoxDecoration(
+                  //     shape: BoxShape.circle,
+                  //     image: DecorationImage(
+                  //       image: AssetImage('assets/image7.jpg'), // Profile picture of the user
+                  //       fit: BoxFit.cover, // Image fit
+                  //     ),
+                  //   ),
+                  //   clipBehavior: Clip.antiAlias, // Smooth edge
+                  // ),
+                  // Profile picture
+                  Center(
+                    child: Container(
+                      height: 150,
+                      width: 150,
+                      decoration: BoxDecoration(
+                        color: Colors.grey[100],
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(
+                        Icons.account_circle,
+                        size: 130,
+                        color: Colors.grey,
                       ),
                     ),
-                    clipBehavior: Clip.antiAlias, // Smooth edge
                   ),
                   const SizedBox(height: 20),
                   // User email
