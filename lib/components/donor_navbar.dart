@@ -2,6 +2,7 @@ import 'package:cmsc_23_project/screens/DonorView/homepage/DonorHomepage.dart';
 import 'package:cmsc_23_project/screens/DonorView/homepage/donation_status/donationStatus.dart';
 import 'package:cmsc_23_project/screens/DonorView/donor_profile.dart';
 import 'package:cmsc_23_project/providers/user_auth_provider.dart';
+import 'package:cmsc_23_project/screens/homepage.dart';
 import 'package:cmsc_23_project/screens/login.dart';
 
 import 'package:flutter/material.dart';
@@ -11,7 +12,7 @@ class DonorNavigationPage extends StatefulWidget {
   final int? pageIndex;
 
   const DonorNavigationPage({Key? key, this.pageIndex});
-  
+
   @override
   State<DonorNavigationPage> createState() => _NavBarState();
 }
@@ -28,23 +29,26 @@ class _NavBarState extends State<DonorNavigationPage> {
 
   Future<void> signOut() async {
     await context.read<UserAuthProvider>().signOut();
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(builder: (context) => const LoginPage()),
-    );
+    if (mounted) {
+      Navigator.of(context).push(
+        MaterialPageRoute(builder: (context) => const HomePage()),
+      );
+    }
   }
 
   @override
   void initState() {
     super.initState();
-    pageIndex = widget.pageIndex ?? 0; // Initializing pageIndex from widget parameter
+    pageIndex =
+        widget.pageIndex ?? 0; // Initializing pageIndex from widget parameter
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Center(
-        child: pageList[pageIndex], // change what's in the ui depending on the pageIndex
+        child: pageList[
+            pageIndex], // change what's in the ui depending on the pageIndex
       ),
       extendBody: true, // extends the body behind the bottom navigation bar
       bottomNavigationBar: Padding(
@@ -66,7 +70,8 @@ class _NavBarState extends State<DonorNavigationPage> {
               Radius.circular(30),
             ),
             child: BottomNavigationBar(
-              backgroundColor: Colors.white, // set background color to transparent
+              backgroundColor:
+                  Colors.white, // set background color to transparent
               selectedItemColor: const Color(0xFF44CD7B),
               type: BottomNavigationBarType.fixed,
               onTap: (index) async {

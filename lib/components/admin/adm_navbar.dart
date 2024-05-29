@@ -1,4 +1,5 @@
 import 'package:cmsc_23_project/screens/admin_view/adm_home.dart';
+import 'package:cmsc_23_project/screens/homepage.dart';
 import 'package:cmsc_23_project/screens/login.dart';
 import 'package:cmsc_23_project/providers/user_auth_provider.dart';
 
@@ -22,10 +23,11 @@ class _AdminNavigationBarState extends State<AdminNavigationBar> {
 
   Future<void> signOut() async {
     await context.read<UserAuthProvider>().signOut();
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(builder: (context) => const LoginPage()),
-    );
+    if (mounted) {
+      Navigator.of(context).push(
+        MaterialPageRoute(builder: (context) => const HomePage()),
+      );
+    }
   }
 
   @override

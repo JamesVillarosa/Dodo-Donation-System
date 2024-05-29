@@ -26,17 +26,19 @@ class _NavBarState extends State<OrgNavigationpage> {
 
   Future<void> signOut() async {
     await context.read<UserAuthProvider>().signOut();
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(builder: (context) => const LoginPage()),
-    );
+    if (mounted) {
+      Navigator.of(context).push(
+        MaterialPageRoute(builder: (context) => const LoginPage()),
+      );
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Center(
-        child: pageList[pageIndex], // change what's in the ui depending on the pageIndex
+        child: pageList[
+            pageIndex], // change what's in the ui depending on the pageIndex
       ),
       extendBody: true, // extends the body behind the bottom navigation bar
       bottomNavigationBar: Padding(
@@ -58,7 +60,8 @@ class _NavBarState extends State<OrgNavigationpage> {
               Radius.circular(30),
             ),
             child: BottomNavigationBar(
-              backgroundColor: Colors.white, // set background color to transparent
+              backgroundColor:
+                  Colors.white, // set background color to transparent
               selectedItemColor: const Color(0xFF44CD7B),
               type: BottomNavigationBarType.fixed,
               onTap: (index) async {
