@@ -1,7 +1,11 @@
 import 'package:cmsc_23_project/screens/OrgView/HomePage/OrgHomepage.dart';
 import 'package:cmsc_23_project/screens/OrgView/DonationPage/DonationDrive.dart';
 import 'package:cmsc_23_project/screens/OrgView/Account%20Page/AccountPage.dart';
+import 'package:cmsc_23_project/providers/user_auth_provider.dart';
+import 'package:cmsc_23_project/screens/login.dart';
+
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class OrgNavigationpage extends StatefulWidget {
   const OrgNavigationpage({Key? key});
@@ -19,6 +23,14 @@ class _NavBarState extends State<OrgNavigationpage> {
     const DonationDrivePage(),
     const OrgProfile(),
   ];
+
+  Future<void> signOut() async {
+    await context.read<UserAuthProvider>().signOut();
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (context) => const LoginPage()),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -49,10 +61,15 @@ class _NavBarState extends State<OrgNavigationpage> {
               backgroundColor: Colors.white, // set background color to transparent
               selectedItemColor: const Color(0xFF44CD7B),
               type: BottomNavigationBarType.fixed,
-              onTap: (index) {
-                setState(() {
-                  pageIndex = index;
-                });
+              onTap: (index) async {
+                if (index == 3) {
+                  // Sign Out
+                  await signOut();
+                } else {
+                  setState(() {
+                    pageIndex = index;
+                  });
+                }
               },
               currentIndex: pageIndex, // update the button being selected
               items: const [
@@ -67,6 +84,10 @@ class _NavBarState extends State<OrgNavigationpage> {
                 BottomNavigationBarItem(
                   icon: Icon(IconData(0xf522, fontFamily: 'MaterialIcons')),
                   label: "Account",
+                ),
+                BottomNavigationBarItem(
+                  icon: Icon(Icons.exit_to_app_rounded),
+                  label: "Sign Out",
                 ),
               ],
             ),
