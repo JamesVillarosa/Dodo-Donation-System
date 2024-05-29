@@ -10,6 +10,7 @@ class UserDetails extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      width: double.infinity,
       decoration: BoxDecoration(
         color: const Color(0xFF23BE61),
         borderRadius: BorderRadius.circular(8),
