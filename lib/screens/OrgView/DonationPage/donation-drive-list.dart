@@ -16,7 +16,7 @@ class DonationStatus extends StatefulWidget {
 class _DonationStatusState extends State<DonationStatus> {
   late Future<List<Map<String, dynamic>>> _donationDataFuture;
 
-  //TODO: replace this with api call one merged with missing user and donation api
+  //TODO: replace this with api call once merged with missing user and donation api
   Future<List<Map<String, dynamic>>> _fetchDonationData(DonationDrive? drive) async {
     // Fetch donation data from Firestore based on donationsId
     List<Map<String, dynamic>> donations = [];
@@ -46,17 +46,42 @@ class _DonationStatusState extends State<DonationStatus> {
         builder: (context, constraints) {
           return Container(
             color: Colors.white,
-            height: constraints.maxHeight, // Fill available height
+            height: constraints.maxHeight,
             child: Column(
               children: [
-                const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 10),
-                  child: Text(
-                    'Donors',
-                    style: TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
-                    ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20.0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Padding(
+                        padding: EdgeInsets.only(right: 20.0),
+                        child: Text(
+                          'Donors',
+                          style: TextStyle(
+                            fontSize: 24,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                      ElevatedButton(
+                        onPressed: () {
+                          // Show Add Donation dialog
+                          showDialog(
+                            context: context,
+                            builder: (BuildContext context) {
+                              return AddDonationDialog(drive: drive);
+                            },
+                          );
+                        },
+                        child: const Text('Add Donation'),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Color(0xFF23BE61),
+                          foregroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
                 Expanded(
@@ -114,19 +139,23 @@ class _DonationStatusState extends State<DonationStatus> {
 class DonationList extends StatelessWidget {
   final String donationTitle;
   final String donationSubtitle;
+  final VoidCallback? onAddPressed;
+  final bool showAddButton;
 
   const DonationList({
     required this.donationTitle,
     required this.donationSubtitle,
+    this.onAddPressed,
+    this.showAddButton = false,
   });
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.symmetric(vertical: 7.5, horizontal: 20.0),
+      margin: const EdgeInsets.symmetric(vertical: 10),
       padding: const EdgeInsets.all(15.0),
       decoration: BoxDecoration(
-        color: Color(0xFF23BE61),
+        color: const Color(0xFF23BE61),
         borderRadius: BorderRadius.circular(10.0),
       ),
       child: Row(
@@ -156,19 +185,77 @@ class DonationList extends StatelessWidget {
           Container(
             width: 50,
             child: Material(
-              shape: CircleBorder(),
-              color: Color(0xFFFFFFFF),
+              shape: const CircleBorder(),
+              color: const Color(0xFFFFFFFF),
               child: Padding(
                 padding: const EdgeInsets.all(10.0),
-                child: Icon(
+                child: const Icon(
                   Icons.volunteer_activism,
                   size: 35,
                 ),
               ),
             ),
           ),
+          if (showAddButton)
+            IconButton(
+              icon: const Icon(Icons.add, color: Colors.white),
+              onPressed: onAddPressed,
+            ),
         ],
       ),
+    );
+  }
+}
+
+
+class AddDonationDialog extends StatelessWidget {
+  final DonationDrive? drive;
+
+  const AddDonationDialog({Key? key, required this.drive}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    // Dummy data for now
+    List<Map<String, dynamic>> dummyDonations = [
+      {'name': 'Donation 1', 'status': 'Pending', 'mode': 'Drop-off'},
+      {'name': 'Donation 2', 'status': 'Completed', 'mode': 'Pick-up'},
+    ];
+
+    return AlertDialog(
+      title: const Text('Add Donation'),
+      content: SizedBox(
+        width: double.maxFinite,
+        child: ListView.builder(
+          shrinkWrap: true,
+          itemCount: dummyDonations.length,
+          itemBuilder: (context, index) {
+            final donation = dummyDonations[index];
+            final donationTitle = donation['name'] ?? 'Donation By Name';
+            final donationSubtitle = 'Donation Status: ${donation['status'] ?? 'Unknown'}';
+
+            return DonationList(
+              donationTitle: donationTitle,
+              donationSubtitle: donationSubtitle,
+              onAddPressed: () {
+                // Logic to add donation to the drive
+                // For now, show a snackbar as a placeholder
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text('$donationTitle added to the drive')),
+                );
+              },
+              showAddButton: true,
+            );
+          },
+        ),
+      ),
+      actions: <Widget>[
+        TextButton(
+          child: const Text('Close'),
+          onPressed: () {
+            Navigator.of(context).pop();
+          },
+        ),
+      ],
     );
   }
 }
