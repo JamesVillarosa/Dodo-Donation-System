@@ -52,9 +52,6 @@ class _AffiliatedDriveState extends State<AffiliatedDrive> {
                       return Text('Error: ${snapshot.error}');
                     }
 
-                    if (!snapshot.hasData || snapshot.data!.isEmpty) {
-                      return const Center(child: Text('No donation drives found'));
-                    }
 
                     final userDonationDrivesData = snapshot.data!.map((doc) => doc.data()).toList();
 
