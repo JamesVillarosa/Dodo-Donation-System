@@ -22,6 +22,10 @@ class OrganizationProvider with ChangeNotifier {
     _organizationStream = organizationApi.fetchOrganizations();
   }
 
+  Future<QuerySnapshot<Map<String, dynamic>>> fetchPendingOrganizations() {
+    return organizationApi.fetchPendingOrganizations();
+  }
+
   Future<bool> addOrganization(Organization organization) async {
     bool result = await organizationApi.addOrganization(organization);
     notifyListeners();
