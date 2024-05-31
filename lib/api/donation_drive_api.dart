@@ -39,6 +39,22 @@ class DonationDriveApi {
     }
   }
 
+  Future<bool> addDonationToDrive(String driveID, String donationID) async {
+    try {
+      await db.collection('donationDrives').doc(driveID).update({
+        'donationsId': FieldValue.arrayUnion([donationID])
+      });
+      return true;
+    } on FirebaseException catch (e) {
+      print('Error adding donation to drive: $e');
+      return false;
+    }
+  }
+
+  Future<QuerySnapshot<Map<String, dynamic>>> fetchDonationDriveByOrgId(String id) {
+    return db.collection('donationDrives').where('organization', isEqualTo: id).get();
+  }
+
   Future<List<QueryDocumentSnapshot<Map<String, dynamic>>>> fetchUserDonationDrives(List<String> ids) async {
     List<QueryDocumentSnapshot<Map<String, dynamic>>> allDocs = [];
 

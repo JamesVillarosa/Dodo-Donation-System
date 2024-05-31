@@ -1,5 +1,12 @@
 import 'package:cmsc_23_project/models/donation_drive.dart';
 import 'package:cmsc_23_project/providers/donation_drive_provider.dart';
+import 'package:cmsc_23_project/providers/user_auth_provider.dart';
+import 'package:cmsc_23_project/providers/donation_provider.dart';
+import 'package:cmsc_23_project/providers/organization_provider.dart';
+import 'package:cmsc_23_project/providers/user_provider.dart';
+import 'package:cmsc_23_project/models/donation_model.dart';
+import 'package:cmsc_23_project/models/user_model.dart';
+import 'package:cmsc_23_project/models/donation_drive.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'donor_profile_dropoff.dart';
@@ -7,7 +14,8 @@ import 'donor_profile_pickup.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 class DonationStatus extends StatefulWidget {
-  const DonationStatus({Key? key});
+  final String? driveID;
+  const DonationStatus({Key? key, this.driveID});
 
   @override
   State<DonationStatus> createState() => _DonationStatusState();
@@ -215,35 +223,56 @@ class AddDonationDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Dummy data for now
-    List<Map<String, dynamic>> dummyDonations = [
-      {'name': 'Donation 1', 'status': 'Pending', 'mode': 'Drop-off'},
-      {'name': 'Donation 2', 'status': 'Completed', 'mode': 'Pick-up'},
-    ];
-
     return AlertDialog(
       title: const Text('Add Donation'),
       content: SizedBox(
         width: double.maxFinite,
-        child: ListView.builder(
-          shrinkWrap: true,
-          itemCount: dummyDonations.length,
-          itemBuilder: (context, index) {
-            final donation = dummyDonations[index];
-            final donationTitle = donation['name'] ?? 'Donation By Name';
-            final donationSubtitle = 'Donation Status: ${donation['status'] ?? 'Unknown'}';
+        child: Consumer<UserAuthProvider>(
+          builder: (context, userProvider, _) {
+            final currentUser = userProvider.currentUser;
+            if (currentUser == null) {
+              return const Center(child: Text('No user logged in.'));
+            }
+            return FutureBuilder<QuerySnapshot<Map<String, dynamic>>>(
+              future: context
+                  .watch<OrganizationProvider>()
+                  .fetchOrganizationByOwnerId(currentUser.uid),
+              builder: (context, orgSnapshot) {
+                if (orgSnapshot.connectionState == ConnectionState.waiting) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+                if (orgSnapshot.hasError) {
+                  return Text('Error: ${orgSnapshot.error}');
+                }
+                if (!orgSnapshot.hasData || orgSnapshot.data!.docs.isEmpty) {
+                  return const Center(child: Text('No organization found.'));
+                }
 
-            return DonationList(
-              donationTitle: donationTitle,
-              donationSubtitle: donationSubtitle,
-              onAddPressed: () {
-                // Logic to add donation to the drive
-                // For now, show a snackbar as a placeholder
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text('$donationTitle added to the drive')),
+                final orgID = orgSnapshot.data!.docs.first.id;
+
+                return FutureBuilder<QuerySnapshot<Map<String, dynamic>>>(
+                  future: context
+                      .watch<DonationDriveProvider>()
+                      .fetchDonationDriveByOrgId(orgID),
+                  builder: (context, donationToOrgSnapshot) {
+                    if (donationToOrgSnapshot.connectionState == ConnectionState.waiting) {
+                      return const Center(child: CircularProgressIndicator());
+                    }
+                    if (donationToOrgSnapshot.hasError) {
+                      return Text('Error: ${donationToOrgSnapshot.error}');
+                    }
+
+                    final donationDriveData = donationToOrgSnapshot.data!.docs.first.data();
+                    if (donationDriveData == null || donationDriveData['donationsId'] == null) {
+                      // If donationsId is null, create an empty list
+                      return _buildListView(context, orgID, []);
+                    }
+
+                    List<dynamic> donationsId = donationDriveData['donationsId'];
+                    return _buildListView(context, orgID, donationsId);
+                  },
                 );
               },
-              showAddButton: true,
             );
           },
         ),
@@ -256,6 +285,79 @@ class AddDonationDialog extends StatelessWidget {
           },
         ),
       ],
+    );
+  }
+
+  Widget _buildListView(BuildContext context, String orgID, List<dynamic> donationsId) {
+    return FutureBuilder<QuerySnapshot<Map<String, dynamic>>>(
+      future: context
+          .watch<DonationProvider>()
+          .fetchDonationsforOrganization(orgID),
+      builder: (context, donationSnapshot) {
+        if (donationSnapshot.connectionState == ConnectionState.waiting) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        if (donationSnapshot.hasError) {
+          return Text('Error: ${donationSnapshot.error}');
+        }
+
+        final docs = donationSnapshot.data?.docs ?? [];
+
+        return ListView.builder(
+          shrinkWrap: true,
+          itemCount: docs.length,
+          itemBuilder: (context, index) {
+            Donation donation = Donation.fromJson(
+              docs[index].data() as Map<String, dynamic>
+            );
+
+            donation.id = docs[index].id;
+
+            // Check if the donation ID is already in the donationsId array
+            if (donationsId.contains(donation.id)) {
+              // If the donation ID is already in the donationsId array, skip this donation
+              return SizedBox.shrink();
+            }
+
+            return FutureBuilder<DocumentSnapshot<Map<String, dynamic>>>(
+              future: context
+                  .read<UserProvider>()
+                  .fetchUserById(donation.source),
+              builder: (context, userSnapshot) {
+                if (userSnapshot.connectionState == ConnectionState.waiting) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+                if (userSnapshot.hasError) {
+                  return Text('Error: ${userSnapshot.error}');
+                }
+                if (!userSnapshot.hasData || !userSnapshot.data!.exists) {
+                  return const Text('Donor not found');
+                }
+
+                AppUser donor = AppUser.fromJson(
+                  userSnapshot.data!.data() as Map<String, dynamic>
+                );
+
+                final donationTitle = "Donation by ${donor.firstName}";
+                final donationSubtitle = '${donor.userEmail} Status: ${donation.status}';
+
+                return DonationList(
+                  donationTitle: donationTitle,
+                  donationSubtitle: donationSubtitle,
+                  onAddPressed: () {
+                    context.read<DonationDriveProvider>().addDonationToDrive(drive!.id, donation.id);
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text('$donationTitle added to the drive')),
+                    );
+                    Navigator.of(context).pop();
+                  },
+                  showAddButton: true,
+                );
+              },
+            );
+          },
+        );
+      },
     );
   }
 }

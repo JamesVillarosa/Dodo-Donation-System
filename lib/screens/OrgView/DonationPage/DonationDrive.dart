@@ -8,7 +8,9 @@ import 'package:provider/provider.dart';
 
 
 class DonationDrivePage extends StatefulWidget {
-  const DonationDrivePage({super.key});
+  final DonationDrive? drive;
+
+  const DonationDrivePage({super.key, this.drive});
 
   @override
   State<DonationDrivePage> createState() => _DonationDrivePageState();
@@ -17,7 +19,7 @@ class DonationDrivePage extends StatefulWidget {
 class _DonationDrivePageState extends State<DonationDrivePage> {
   @override
   Widget build(BuildContext context) {
-    final DonationDrive? drive = context.watch<DonationDriveProvider>().donationDriveViewedByOrg;
+    // final DonationDrive? drive = context.watch<DonationDriveProvider>().donationDriveViewedByOrg;
     return Scaffold(
       backgroundColor: const Color(0xFF23BE61),
       body: SingleChildScrollView(
@@ -44,7 +46,7 @@ class _DonationDrivePageState extends State<DonationDrivePage> {
                     ),
                   ),
                   Text(
-                    drive?.name ?? "Name",
+                    widget.drive!.name ?? "Name",
                     style: const TextStyle(
                       color: Color(0xFFFFFFFF),
                       fontWeight: FontWeight.bold,
@@ -61,7 +63,7 @@ class _DonationDrivePageState extends State<DonationDrivePage> {
             // Call for donation drive list
             SizedBox(
               height: MediaQuery.of(context).size.height - 300, // Adjust the height as needed
-              child: const DonationStatus(),
+              child: DonationStatus(driveID: widget.drive!.id),
             ),
           ],
         ),

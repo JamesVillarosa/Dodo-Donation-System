@@ -270,9 +270,10 @@ class _DonationCardState extends State<DonationCard> {
             .setViewedDonationDrive(widget.drive);
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => DonationDrivePage()),
+          MaterialPageRoute(builder: (context) => DonationDrivePage(drive: widget.drive)),
         );
       },
+      
       child: SizedBox(
         width: 180,
         child: Card(

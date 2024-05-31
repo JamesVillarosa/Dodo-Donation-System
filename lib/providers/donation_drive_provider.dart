@@ -37,6 +37,12 @@ class DonationDriveProvider with ChangeNotifier {
     return result;
   }
 
+  Future<bool> addDonationToDrive(String? driveID, String? donationID) async {
+    bool result = await donationDriveApi.addDonationToDrive(driveID!, donationID!);
+    notifyListeners();
+    return result;
+  }
+
   Future<bool> editDonationDrive(DonationDrive donationDrive) async {
     bool result = await donationDriveApi.editDonationDrive(donationDrive);
     notifyListeners();
@@ -52,4 +58,10 @@ class DonationDriveProvider with ChangeNotifier {
   Future<List<QueryDocumentSnapshot<Map<String, dynamic>>>> fetchUserDonationDrives(List<String> ids) async {
     return await donationDriveApi.fetchUserDonationDrives(ids);
   }
+  
+  Future<QuerySnapshot<Map<String, dynamic>>> fetchDonationDriveByOrgId(String id) async {
+    QuerySnapshot<Map<String, dynamic>> result = await donationDriveApi.fetchDonationDriveByOrgId(id);
+    return result;
+  }
+
 }
