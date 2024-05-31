@@ -39,4 +39,8 @@ class FirebaseDonationAPI {
   Future<QuerySnapshot<Map<String, dynamic>>> fetchUserDonations(String id) {
     return db.collection('donations').where('source', isEqualTo: id).get();
   }
+
+  Future<QuerySnapshot<Map<String, dynamic>>> fetchDonationsforOrganization(String id) {
+    return db.collection('donations').where('target', isEqualTo: id).get();
+  }
 }

@@ -18,7 +18,7 @@ class StorageApi {
   }
 
   Future<String?> addDonationImage(File file) async {
-    final proofRef = storageRef.child('organizations/${file.uri.pathSegments.last}');
+    final proofRef = storageRef.child('donations/${file.uri.pathSegments.last}');
 
     try {
       await proofRef.putFile(file);

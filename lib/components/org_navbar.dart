@@ -2,6 +2,7 @@ import 'package:cmsc_23_project/screens/OrgView/HomePage/OrgHomepage.dart';
 import 'package:cmsc_23_project/screens/OrgView/DonationPage/DonationDrive.dart';
 import 'package:cmsc_23_project/screens/OrgView/Account%20Page/AccountPage.dart';
 import 'package:cmsc_23_project/providers/user_auth_provider.dart';
+import 'package:cmsc_23_project/screens/homepage.dart';
 import 'package:cmsc_23_project/screens/login.dart';
 
 import 'package:flutter/material.dart';
@@ -28,7 +29,7 @@ class _NavBarState extends State<OrgNavigationpage> {
     await context.read<UserAuthProvider>().signOut();
     if (mounted) {
       Navigator.of(context).push(
-        MaterialPageRoute(builder: (context) => const LoginPage()),
+        MaterialPageRoute(builder: (context) => const HomePage()),
       );
     }
   }

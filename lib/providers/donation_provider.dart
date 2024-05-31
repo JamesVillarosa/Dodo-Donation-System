@@ -53,4 +53,9 @@ class DonationProvider with ChangeNotifier {
     QuerySnapshot<Map<String, dynamic>> result = await firebaseService.fetchUserDonations(id);
     return result;
   }
+
+  Future<QuerySnapshot<Map<String, dynamic>>> fetchDonationsforOrganization(String id) async {
+    QuerySnapshot<Map<String, dynamic>> result = await firebaseService.fetchUserDonations(id);
+    return result;
+  }
 }
