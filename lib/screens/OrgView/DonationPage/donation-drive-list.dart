@@ -25,7 +25,8 @@ class _DonationStatusState extends State<DonationStatus> {
   late Future<List<Map<String, dynamic>>> _donationDataFuture;
 
   //TODO: replace this with api call once merged with missing user and donation api
-  Future<List<Map<String, dynamic>>> _fetchDonationData(DonationDrive? drive) async {
+  Future<List<Map<String, dynamic>>> _fetchDonationData(
+      DonationDrive? drive) async {
     // Fetch donation data from Firestore based on donationsId
     List<Map<String, dynamic>> donations = [];
     if (drive == null) return [];
@@ -43,7 +44,8 @@ class _DonationStatusState extends State<DonationStatus> {
 
   @override
   Widget build(BuildContext context) {
-    DonationDrive? drive = context.read<DonationDriveProvider>().donationDriveViewedByOrg;
+    DonationDrive? drive =
+        context.read<DonationDriveProvider>().donationDriveViewedByOrg;
     _donationDataFuture = _fetchDonationData(drive);
     return ClipRRect(
       borderRadius: const BorderRadius.only(
@@ -58,7 +60,8 @@ class _DonationStatusState extends State<DonationStatus> {
             child: Column(
               children: [
                 Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20.0),
+                  padding: const EdgeInsets.symmetric(
+                      vertical: 10, horizontal: 20.0),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -86,53 +89,67 @@ class _DonationStatusState extends State<DonationStatus> {
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Color(0xFF23BE61),
                           foregroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 16.0, vertical: 8.0),
                         ),
                       ),
                     ],
                   ),
                 ),
                 Expanded(
-                  child: FutureBuilder<List<Map<String, dynamic>>>(
-                    future: _donationDataFuture,
-                    builder: (context, snapshot) {
-                      if (snapshot.connectionState == ConnectionState.waiting) {
-                        return const Center(child: CircularProgressIndicator());
-                      } else if (snapshot.hasError) {
-                        return const Center(child: Text('Error loading data'));
-                      } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
-                        return const Center(child: Text('No donations found'));
-                      } else {
-                        List<Map<String, dynamic>> donations = snapshot.data!;
-                        return ListView.builder(
-                          itemCount: donations.length,
-                          itemBuilder: (context, index) {
-                            final donation = donations[index];
-                            final donationTitle = donation['name'] ?? 'Donation By Name';
-                            final donationSubtitle = 'Donation Status: ${donation['status'] ?? 'Unknown'}';
-                            final donationMode = donation['mode'];
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 18),
+                    child: FutureBuilder<List<Map<String, dynamic>>>(
+                      future: _donationDataFuture,
+                      builder: (context, snapshot) {
+                        if (snapshot.connectionState ==
+                            ConnectionState.waiting) {
+                          return const Center(
+                              child: CircularProgressIndicator());
+                        } else if (snapshot.hasError) {
+                          return const Center(
+                              child: Text('Error loading data'));
+                        } else if (!snapshot.hasData ||
+                            snapshot.data!.isEmpty) {
+                          return const Center(
+                              child: Text('No donations found'));
+                        } else {
+                          List<Map<String, dynamic>> donations = snapshot.data!;
+                          return ListView.builder(
+                            itemCount: donations.length,
+                            itemBuilder: (context, index) {
+                              final donation = donations[index];
+                              final donationTitle =
+                                  donation['name'] ?? 'Donation By Name';
+                              final donationSubtitle =
+                                  'Donation Status: ${donation['status'] ?? 'Unknown'}';
+                              final donationMode = donation['mode'];
 
-                            return GestureDetector(
-                              onTap: () {
-                                // Navigate to different pages based on donation type or other logic
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) => (donationMode == 'Drop-off')
-                                        ? DonorProfileDropOff(donations[index])
-                                        : DonorProfilePickUp(donations[index]),
-                                  ),
-                                );
-                              },
-                              child: DonationList(
-                                donationTitle: donationTitle,
-                                donationSubtitle: donationSubtitle,
-                              ),
-                            );
-                          },
-                        );
-                      }
-                    },
+                              return GestureDetector(
+                                onTap: () {
+                                  // Navigate to different pages based on donation type or other logic
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) =>
+                                          (donationMode == 'Drop-off')
+                                              ? DonorProfileDropOff(
+                                                  donations[index])
+                                              : DonorProfilePickUp(
+                                                  donations[index]),
+                                    ),
+                                  );
+                                },
+                                child: DonationList(
+                                  donationTitle: donationTitle,
+                                  donationSubtitle: donationSubtitle,
+                                ),
+                              );
+                            },
+                          );
+                        }
+                      },
+                    ),
                   ),
                 ),
               ],
@@ -215,7 +232,6 @@ class DonationList extends StatelessWidget {
   }
 }
 
-
 class AddDonationDialog extends StatelessWidget {
   final DonationDrive? drive;
 
@@ -255,20 +271,24 @@ class AddDonationDialog extends StatelessWidget {
                       .watch<DonationDriveProvider>()
                       .fetchDonationDriveByOrgId(orgID),
                   builder: (context, donationToOrgSnapshot) {
-                    if (donationToOrgSnapshot.connectionState == ConnectionState.waiting) {
+                    if (donationToOrgSnapshot.connectionState ==
+                        ConnectionState.waiting) {
                       return const Center(child: CircularProgressIndicator());
                     }
                     if (donationToOrgSnapshot.hasError) {
                       return Text('Error: ${donationToOrgSnapshot.error}');
                     }
 
-                    final donationDriveData = donationToOrgSnapshot.data!.docs.first.data();
-                    if (donationDriveData == null || donationDriveData['donationsId'] == null) {
+                    final donationDriveData =
+                        donationToOrgSnapshot.data!.docs.first.data();
+                    if (donationDriveData == null ||
+                        donationDriveData['donationsId'] == null) {
                       // If donationsId is null, create an empty list
                       return _buildListView(context, orgID, []);
                     }
 
-                    List<dynamic> donationsId = donationDriveData['donationsId'];
+                    List<dynamic> donationsId =
+                        donationDriveData['donationsId'];
                     return _buildListView(context, orgID, donationsId);
                   },
                 );
@@ -288,7 +308,8 @@ class AddDonationDialog extends StatelessWidget {
     );
   }
 
-  Widget _buildListView(BuildContext context, String orgID, List<dynamic> donationsId) {
+  Widget _buildListView(
+      BuildContext context, String orgID, List<dynamic> donationsId) {
     return FutureBuilder<QuerySnapshot<Map<String, dynamic>>>(
       future: context
           .watch<DonationProvider>()
@@ -307,9 +328,8 @@ class AddDonationDialog extends StatelessWidget {
           shrinkWrap: true,
           itemCount: docs.length,
           itemBuilder: (context, index) {
-            Donation donation = Donation.fromJson(
-              docs[index].data() as Map<String, dynamic>
-            );
+            Donation donation =
+                Donation.fromJson(docs[index].data() as Map<String, dynamic>);
 
             donation.id = docs[index].id;
 
@@ -320,9 +340,8 @@ class AddDonationDialog extends StatelessWidget {
             }
 
             return FutureBuilder<DocumentSnapshot<Map<String, dynamic>>>(
-              future: context
-                  .read<UserProvider>()
-                  .fetchUserById(donation.source),
+              future:
+                  context.read<UserProvider>().fetchUserById(donation.source),
               builder: (context, userSnapshot) {
                 if (userSnapshot.connectionState == ConnectionState.waiting) {
                   return const Center(child: CircularProgressIndicator());
@@ -335,19 +354,22 @@ class AddDonationDialog extends StatelessWidget {
                 }
 
                 AppUser donor = AppUser.fromJson(
-                  userSnapshot.data!.data() as Map<String, dynamic>
-                );
+                    userSnapshot.data!.data() as Map<String, dynamic>);
 
                 final donationTitle = "Donation by ${donor.firstName}";
-                final donationSubtitle = '${donor.userEmail} Status: ${donation.status}';
+                final donationSubtitle =
+                    '${donor.userEmail} Status: ${donation.status}';
 
                 return DonationList(
                   donationTitle: donationTitle,
                   donationSubtitle: donationSubtitle,
                   onAddPressed: () {
-                    context.read<DonationDriveProvider>().addDonationToDrive(drive!.id, donation.id);
+                    context
+                        .read<DonationDriveProvider>()
+                        .addDonationToDrive(drive!.id, donation.id);
                     ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text('$donationTitle added to the drive')),
+                      SnackBar(
+                          content: Text('$donationTitle added to the drive')),
                     );
                     Navigator.of(context).pop();
                   },
