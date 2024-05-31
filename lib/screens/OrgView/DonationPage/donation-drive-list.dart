@@ -74,7 +74,9 @@ class _DonationStatusState extends State<DonationStatus> {
                   ),
                 ),
                 Expanded(
-                  child: Padding(
+                  child: Transform.translate(
+                    offset: const Offset(0, -40), // Adjust the vertical offset to move it upwards
+                    child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 18),
                       child: drive!.donationsId.isEmpty
                           ? const Center(
@@ -116,7 +118,9 @@ class _DonationStatusState extends State<DonationStatus> {
                                   );
                                 }
                               },
-                            )),
+                            ),
+                    ),
+                  ),
                 ),
               ],
             ),
