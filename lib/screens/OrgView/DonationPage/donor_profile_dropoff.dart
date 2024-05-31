@@ -1,9 +1,10 @@
+import 'package:cmsc_23_project/models/donation_model.dart';
 import 'package:flutter/material.dart';
 import 'package:cmsc_23_project/components/backArrow.dart';
 import 'package:cmsc_23_project/screens/OrgView/DonationPage/DonationDrive.dart';
 
 class DonorProfileDropOff extends StatefulWidget {
-  final Map<String, dynamic> donation;
+  final Donation donation;
   const DonorProfileDropOff(this.donation, {super.key});
 
   @override
@@ -30,10 +31,10 @@ class _DonorProfileDropOffState extends State<DonorProfileDropOff> {
                     RadioListTile<String>(
                       title: Text('Pending'),
                       value: 'pending',
-                      groupValue: widget.donation['status'],
+                      groupValue: widget.donation.status,
                       onChanged: (String? value) {
                         setState(() {
-                          widget.donation['status'] = value!;
+                          widget.donation.status = value!;
                         });
                       },
                       activeColor: Colors.green,
@@ -41,10 +42,10 @@ class _DonorProfileDropOffState extends State<DonorProfileDropOff> {
                     RadioListTile<String>(
                       title: Text('Confirmed'),
                       value: 'confirmed',
-                      groupValue: widget.donation['status'],
+                      groupValue: widget.donation.status,
                       onChanged: (String? value) {
                         setState(() {
-                          widget.donation['status'] = value!;
+                          widget.donation.status = value!;
                         });
                       },
                       activeColor: Colors.green,
@@ -52,10 +53,10 @@ class _DonorProfileDropOffState extends State<DonorProfileDropOff> {
                     RadioListTile<String>(
                       title: Text('Schedule for Pick-Up'),
                       value: 'scheduled-for-pick-up',
-                      groupValue: widget.donation['status'],
+                      groupValue: widget.donation.status,
                       onChanged: (String? value) {
                         setState(() {
-                          widget.donation['status'] = value!;
+                          widget.donation.status = value!;
                         });
                       },
                       activeColor: Colors.green,
@@ -63,10 +64,10 @@ class _DonorProfileDropOffState extends State<DonorProfileDropOff> {
                     RadioListTile<String>(
                       title: Text('Complete'),
                       value: 'complete',
-                      groupValue: widget.donation['status'],
+                      groupValue: widget.donation.status,
                       onChanged: (String? value) {
                         setState(() {
-                          widget.donation['status'] = value!;
+                          widget.donation.status = value!;
                         });
                       },
                       activeColor: Colors.green,
@@ -74,10 +75,10 @@ class _DonorProfileDropOffState extends State<DonorProfileDropOff> {
                     RadioListTile<String>(
                       title: Text('Canceled'),
                       value: 'canceled',
-                      groupValue: widget.donation['status'],
+                      groupValue: widget.donation.status,
                       onChanged: (String? value) {
                         setState(() {
-                          widget.donation['status'] = value!;
+                          widget.donation.status = value!;
                         });
                       },
                       activeColor: Colors.green,
