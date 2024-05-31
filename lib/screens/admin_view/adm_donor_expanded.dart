@@ -294,14 +294,14 @@ class _DonorExpandedState extends State<DonorExpanded> {
                                                   fontWeight: FontWeight.w300,
                                                 ),
                                               ),
-                                              trailing: const Icon(
-                                                Icons.arrow_forward_ios_rounded,
-                                                color: Colors.white,
-                                                size: 20,
-                                              ),
-                                              onTap: () {
-                                                // Navigate to donation details page
-                                              },
+                                              // trailing: const Icon(
+                                              //   Icons.arrow_forward_ios_rounded,
+                                              //   color: Colors.white,
+                                              //   size: 20,
+                                              // ),
+                                              // onTap: () {
+                                              //   // Navigate to donation details page
+                                              // },
                                             ),
                                           );
                                         },

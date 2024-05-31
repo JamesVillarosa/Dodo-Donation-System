@@ -110,16 +110,24 @@ class _DonationState extends State<Donation> {
                                     padding: const EdgeInsets.only(bottom: 15.0),
                                     child: DonationList(
                                       donationTitle: organization.name,
-                                      donationSubtitle: "This organization is open for donations",
+                                      donationSubtitle: organization.about,
                                     ),
                                   ),
                                 );
                               } else {
-                                return Padding(
-                                  padding: const EdgeInsets.only(bottom: 15.0),
-                                  child: DonationList(
-                                    donationTitle: organization.name,
-                                    donationSubtitle: "This organization is closed for donations",
+                                return GestureDetector(
+                                  onTap: () {
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      SnackBar(
+                                          content: Text('This organization is currently closed for donations')),
+                                    );
+                                  },
+                                  child: Padding(
+                                    padding: const EdgeInsets.only(bottom: 15.0),
+                                    child: DonationList(
+                                      donationTitle: organization.name,
+                                      donationSubtitle: organization.about,
+                                    ),
                                   ),
                                 );
                               }

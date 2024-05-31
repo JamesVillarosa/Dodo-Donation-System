@@ -126,7 +126,13 @@ class _DonationStatusState extends State<DonationStatus> {
                                                 var donationUpdate = context.read<DonationProvider>();
                                                 donationUpdate.updateDonation(donation.id, "cancelled");
                                               }
-                                            : null,
+                                            : () {
+                                                ScaffoldMessenger.of(context).showSnackBar(
+                                                  SnackBar(
+                                                    content: Text('Sorry, you can only cancel orders that are still pending')
+                                                  )
+                                                );
+                                              },
                                         child: DonationList(
                                           donationTitle: DateFormat('yyyy-MM-dd | HH:mm:ss').format(donation.date),
                                           donationSubtitle: "${organization.name} | ${donation.status}",

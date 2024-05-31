@@ -104,7 +104,7 @@ class _AffiliatedDriveState extends State<AffiliatedDrive> {
                                         children: [
                                           DonationList(
                                             donationTitle: donationDrive["name"],
-                                            donationSubtitle: "Organization Name that spearheaded the donation drive",
+                                            donationSubtitle: donationDrive["description"],
                                           ),
                                         ],
                                       ),
