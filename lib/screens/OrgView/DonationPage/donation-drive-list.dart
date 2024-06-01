@@ -6,11 +6,9 @@ import 'package:cmsc_23_project/providers/organization_provider.dart';
 import 'package:cmsc_23_project/providers/user_provider.dart';
 import 'package:cmsc_23_project/models/donation_model.dart';
 import 'package:cmsc_23_project/models/user_model.dart';
-import 'package:cmsc_23_project/screens/OrgView/DonationPage/qr_scan_page.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:qr_code_dart_scan/qr_code_dart_scan.dart';
 import 'donor_profile_dropoff.dart';
 import 'donor_profile_pickup.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -72,27 +70,6 @@ class _DonationStatusState extends State<DonationStatus> {
                           padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
                         ),
                       ),
-                      ElevatedButton(
-                        onPressed: () async {
-                          final Result scanResult = await Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) {
-                                return const QrScanPage();
-                              },
-                            ),
-                          );
-
-                          //TODO: handle scan results
-                          print(scanResult.text);
-                        },
-                        child: const Text('Scan QR'),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Color(0xFF23BE61),
-                          foregroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-                        ),
-                      ),
                     ],
                   ),
                 ),
@@ -120,6 +97,9 @@ class _DonationStatusState extends State<DonationStatus> {
                                     itemBuilder: (context, index) {
                                       final donationData = docs[index].data() as Map<String, dynamic>;
                                       final Donation donation = Donation.fromJson(donationData);
+                                      donation.id = docs[index].id;
+
+                                      print(donation);
 
                                       return GestureDetector(
                                         onTap: () {
@@ -128,7 +108,7 @@ class _DonationStatusState extends State<DonationStatus> {
                                             context,
                                             MaterialPageRoute(
                                               builder: (context) =>
-                                                  (donation.mode == 'Drop-off') ? DonorProfileDropOff(donation) : DonorProfilePickUp(donation),
+                                                  (donation.mode == 'Drop-off') ? DonorProfileDropOff(donation, "donationDrive") : DonorProfilePickUp(donation, "donationDrive"),
                                             ),
                                           );
                                         },

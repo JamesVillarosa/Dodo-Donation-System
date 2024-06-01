@@ -142,7 +142,7 @@ class _DonationFormState extends State<DonationForm> {
                     const Padding(
                       padding: EdgeInsets.fromLTRB(15, 0, 0, 0),
                       child: Text(
-                        'others (please specify):',
+                        'others (if cash please specify amount):',
                         style: TextStyle(
                           color: Color(0xFF3D3B40),
                           fontSize: 12,

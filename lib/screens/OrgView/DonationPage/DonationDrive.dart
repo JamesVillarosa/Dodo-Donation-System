@@ -3,8 +3,11 @@ import 'package:cmsc_23_project/components/org_navbar.dart';
 import 'package:cmsc_23_project/models/donation_drive.dart';
 import 'package:cmsc_23_project/screens/OrgView/DonationPage/donation-drive-list.dart';
 import 'package:cmsc_23_project/providers/donation_drive_provider.dart';
+import 'package:cmsc_23_project/screens/OrgView/DonationPage/qr_scan_page.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:qr_code_dart_scan/qr_code_dart_scan.dart';
+
 
 
 class DonationDrivePage extends StatefulWidget {
@@ -26,9 +29,38 @@ class _DonationDrivePageState extends State<DonationDrivePage> {
           children: [
             const SizedBox(height: 100),
 
-            const BackArrow(pageToNavigate: OrgNavigationpage()),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10.0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const BackArrow(pageToNavigate: OrgNavigationpage()),
+                  ElevatedButton(
+                    onPressed: () async {
+                      final Result scanResult = await Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) {
+                            return const QrScanPage();
+                          },
+                        ),
+                      );
 
-             const SizedBox(height: 30),
+                      // TODO: handle scan results
+                      print(scanResult.text);
+                    },
+                    child: const Text('Scan QR'),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Color(0xFF23BE61),
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 30),
       
             Padding(
               padding: const EdgeInsets.fromLTRB(35, 0, 0, 0),

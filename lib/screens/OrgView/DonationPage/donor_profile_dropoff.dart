@@ -1,11 +1,18 @@
+import 'package:cmsc_23_project/components/org_navbar.dart';
 import 'package:cmsc_23_project/models/donation_model.dart';
 import 'package:flutter/material.dart';
 import 'package:cmsc_23_project/components/backArrow.dart';
 import 'package:cmsc_23_project/screens/OrgView/DonationPage/DonationDrive.dart';
+import 'package:provider/provider.dart';
+import 'package:cmsc_23_project/providers/donation_provider.dart';
+import 'package:cmsc_23_project/models/user_model.dart';
+import 'package:cmsc_23_project/providers/user_provider.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class DonorProfileDropOff extends StatefulWidget {
   final Donation donation;
-  const DonorProfileDropOff(this.donation, {super.key});
+  final String? currentPage;
+  const DonorProfileDropOff(this.donation, this.currentPage, {super.key});
 
   @override
   _DonorProfileDropOffState createState() => _DonorProfileDropOffState();
@@ -99,8 +106,13 @@ class _DonorProfileDropOffState extends State<DonorProfileDropOff> {
               onPressed: () {
                 // Save logic here
                 // Update status
+                context.read<DonationProvider>().updateDonation(widget.donation.id, widget.donation.status);
                 Navigator.pop(context); // Close the dialog
-                // Additional logic to reflect the updated status
+                // Additional logic to reflect the updated status if needed
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text('Status updated to ${widget.donation.status}')),
+                );
+                print(widget.currentPage);
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.green,
@@ -131,10 +143,17 @@ class _DonorProfileDropOffState extends State<DonorProfileDropOff> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Align(
-                  alignment: Alignment.topLeft,
-                  child: BackArrow(pageToNavigate: DonationDrivePage()),
-                ),
+                if(widget.currentPage == "donationDrive")
+                  Align(
+                    alignment: Alignment.topLeft,
+                    child: BackArrow(pageToNavigate: DonationDrivePage()),
+                  ),
+                if(widget.currentPage != "donationDrive")
+                  Align(
+                    alignment: Alignment.topLeft,
+                    child: BackArrow(pageToNavigate: OrgNavigationpage(pageIndex: 1)),
+                  ),
+                
                 Padding(
                   padding: const EdgeInsets.only(top: 200.0, right: 15.0),
                   child: ElevatedButton(
@@ -144,7 +163,7 @@ class _DonorProfileDropOffState extends State<DonorProfileDropOff> {
                     ),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
-                      child: Text(
+                      child: const Text(
                         'Change Status',
                         style: TextStyle(
                           color: Color(0xFF23BE61),
@@ -175,93 +194,110 @@ class _DonorProfileDropOffState extends State<DonorProfileDropOff> {
                       ),
                     ],
                   ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(20.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: const [
-                            Text(
-                              'Name of Donor',
-                              style: TextStyle(
-                                fontSize: 30.0,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.black,
-                              ),
-                            ),
-                            Icon(
-                              Icons.person,
-                              color: Color(0xFF23BE61),
-                              size: 80.0,
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 5),
-                        const Text(
-                          'Cash Donated: 1000 PHP',
-                          style: TextStyle(
-                            fontSize: 15.0,
-                            color: Colors.black,
-                          ),
-                        ),
-                        const SizedBox(height: 10),
-                        const Text(
-                          'Clothes Donated: 10 kg',
-                          style: TextStyle(
-                            fontSize: 15.0,
-                            color: Colors.black,
-                          ),
-                        ),
-                        const SizedBox(height: 10),
-                        const Text(
-                          'Food Donated: 5 kg',
-                          style: TextStyle(
-                            fontSize: 15.0,
-                            color: Colors.black,
-                          ),
-                        ),
-                        const SizedBox(height: 10),
-                        const Text(
-                          'Necessities Donated: 1 kg',
-                          style: TextStyle(
-                            fontSize: 15.0,
-                            color: Colors.black,
-                          ),
-                        ),
-                        const SizedBox(height: 10),
-                        Row(
+                  child: FutureBuilder<DocumentSnapshot<Map<String, dynamic>>>(
+                    future: context.read<UserProvider>().fetchUserById(widget.donation.source),
+                    builder: (context, userSnapshot) {
+                      if (userSnapshot.connectionState == ConnectionState.waiting) {
+                        return const Center(child: CircularProgressIndicator());
+                      }
+                      if (userSnapshot.hasError) {
+                        return Text('Error: ${userSnapshot.error}');
+                      }
+                      if (!userSnapshot.hasData || !userSnapshot.data!.exists) {
+                        return const Text('Donor not found');
+                      }
+
+                      AppUser donor = AppUser.fromJson(userSnapshot.data!.data() as Map<String, dynamic>);
+
+                      return Padding(
+                        padding: const EdgeInsets.all(20.0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Icon(
-                              Icons.local_shipping,
-                              color: Colors.black,
-                              size: 30,
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  donor.firstName,
+                                  style: const TextStyle(
+                                    fontSize: 30.0,
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.black,
+                                  ),
+                                ),
+                                const Icon(
+                                  Icons.person,
+                                  color: Color(0xFF23BE61),
+                                  size: 80.0,
+                                ),
+                              ],
                             ),
-                            const SizedBox(width: 5),
+                            const SizedBox(height: 5),
                             const Text(
-                              'For Drop Off',
+                              'Cash Donated: 1000 PHP',
                               style: TextStyle(
-                                fontSize: 20.0,
-                                fontWeight: FontWeight.bold,
+                                fontSize: 15.0,
                                 color: Colors.black,
+                              ),
+                            ),
+                            const SizedBox(height: 10),
+                            const Text(
+                              'Clothes Donated: 10 kg',
+                              style: TextStyle(
+                                fontSize: 15.0,
+                                color: Colors.black,
+                              ),
+                            ),
+                            const SizedBox(height: 10),
+                            const Text(
+                              'Food Donated: 5 kg',
+                              style: TextStyle(
+                                fontSize: 15.0,
+                                color: Colors.black,
+                              ),
+                            ),
+                            const SizedBox(height: 10),
+                            const Text(
+                              'Necessities Donated: 1 kg',
+                              style: TextStyle(
+                                fontSize: 15.0,
+                                color: Colors.black,
+                              ),
+                            ),
+                            const SizedBox(height: 10),
+                            Row(
+                              children: [
+                                const Icon(
+                                  Icons.local_shipping,
+                                  color: Colors.black,
+                                  size: 30,
+                                ),
+                                const SizedBox(width: 5),
+                                const Text(
+                                  'For Drop Off',
+                                  style: TextStyle(
+                                    fontSize: 20.0,
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.black,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 10),
+                            Align(
+                              alignment: Alignment.bottomRight,
+                              child: const Text(
+                                'Status: Pending',
+                                style: TextStyle(
+                                  fontSize: 15.0,
+                                  color: Colors.black,
+                                ),
                               ),
                             ),
                           ],
                         ),
-                        const SizedBox(height: 10),
-                        Align(
-                          alignment: Alignment.bottomRight,
-                          child: const Text(
-                            'Status: Pending',
-                            style: TextStyle(
-                              fontSize: 15.0,
-                              color: Colors.black,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
+                      );
+                    },
                   ),
                 ),
               ),

@@ -1,5 +1,5 @@
 import 'package:cmsc_23_project/screens/OrgView/HomePage/OrgHomepage.dart';
-import 'package:cmsc_23_project/screens/OrgView/DonationPage/DonationDrive.dart';
+import 'package:cmsc_23_project/screens/OrgView/DonationPage/donations.dart';
 import 'package:cmsc_23_project/screens/OrgView/Account%20Page/AccountPage.dart';
 import 'package:cmsc_23_project/providers/user_auth_provider.dart';
 import 'package:cmsc_23_project/screens/homepage.dart';
@@ -9,19 +9,20 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class OrgNavigationpage extends StatefulWidget {
-  const OrgNavigationpage({Key? key});
+  final int? pageIndex;
+  const OrgNavigationpage({Key? key, this.pageIndex});
 
   @override
   State<OrgNavigationpage> createState() => _NavBarState();
 }
 
 class _NavBarState extends State<OrgNavigationpage> {
-  int pageIndex = 0;
+  late int pageIndex;
 
   //list of pages to navigate
   List<Widget> pageList = [
     const OrgHome(),
-    const DonationDrivePage(),
+    const DonationsPage(),
     const OrgProfile(),
   ];
 
@@ -32,6 +33,13 @@ class _NavBarState extends State<OrgNavigationpage> {
         MaterialPageRoute(builder: (context) => const HomePage()),
       );
     }
+  }
+  
+  @override
+  void initState() {
+    super.initState();
+    pageIndex =
+        widget.pageIndex ?? 0; // Initializing pageIndex from widget parameter
   }
 
   @override
