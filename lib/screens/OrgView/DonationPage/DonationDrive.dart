@@ -1,6 +1,10 @@
+import 'dart:convert';
+
 import 'package:cmsc_23_project/components/backArrow.dart';
 import 'package:cmsc_23_project/components/org_navbar.dart';
 import 'package:cmsc_23_project/models/donation_drive.dart';
+import 'package:cmsc_23_project/models/donation_model.dart';
+import 'package:cmsc_23_project/providers/donation_provider.dart';
 import 'package:cmsc_23_project/screens/OrgView/DonationPage/donation-drive-list.dart';
 import 'package:cmsc_23_project/providers/donation_drive_provider.dart';
 import 'package:cmsc_23_project/screens/OrgView/DonationPage/qr_scan_page.dart';
@@ -46,8 +50,12 @@ class _DonationDrivePageState extends State<DonationDrivePage> {
                         ),
                       );
 
-                      // TODO: handle scan results
-                      print(scanResult.text);
+                      if (mounted) {
+                      await context.read<DonationProvider>().updateDonation(scanResult.text, 'complete');
+                      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+                        content: Text('Donation Status updated to: "Complete" '),
+                      ));
+                      }
                     },
                     child: const Text('Scan QR'),
                     style: ElevatedButton.styleFrom(

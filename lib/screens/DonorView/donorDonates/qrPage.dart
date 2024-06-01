@@ -1,13 +1,14 @@
 import 'package:cmsc_23_project/components/buttons.dart';
+import 'package:cmsc_23_project/models/donation_model.dart';
 import 'package:cmsc_23_project/screens/DonorView/donorDonates/donationSuccess.dart';
-import 'package:cmsc_23_project/screens/DonorView/homepage/DonorHomepage.dart';
 import 'package:flutter/material.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:cmsc_23_project/providers/user_auth_provider.dart';
 import 'package:provider/provider.dart';
 
 class SaveQRPage extends StatefulWidget {
-  const SaveQRPage({super.key});
+  final String donationId;
+  const SaveQRPage(this.donationId, {super.key});
 
   @override
   State<SaveQRPage> createState() => _SaveQRPageState();
@@ -28,7 +29,7 @@ class _SaveQRPageState extends State<SaveQRPage> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   QrImageView(
-                    data: currentUser!.uid, // Use currentUser.uid as QR data
+                    data: widget.donationId, // Use currentUser.uid as QR data
                     version: QrVersions.auto,
                     size: 200.0,
                   ),

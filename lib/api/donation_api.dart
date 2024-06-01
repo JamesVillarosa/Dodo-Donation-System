@@ -5,8 +5,8 @@ class FirebaseDonationAPI {
 
   Future<String> addDonation(Map<String, dynamic> donation) async {
     try {
-      await db.collection("donations").add(donation);
-      return "Successfully added donation!";
+      final doc = await db.collection("donations").add(donation);
+      return doc.id;
     } on FirebaseException catch (e) {
       return "Failed with error '${e.code}: ${e.message}'";
     }

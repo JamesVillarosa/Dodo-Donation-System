@@ -47,6 +47,7 @@ class Donation {
 
   Map<String, dynamic> toJson() {
     return {
+      'id': id,
       'source': source,
       'target': target,
       'category': category,

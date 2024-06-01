@@ -173,7 +173,7 @@ class _DateAndTimeState extends State<DateAndTime> {
                     const SizedBox(height: 20),
 
                     CustomButton(
-                      onTap: () {
+                      onTap: () async {
                         if (_selectedDate != null && _selectedTime != null && _selectedTransportService != null) {
                           DateTime combinedDateTime = DateTime(
                             _selectedDate!.year,
@@ -205,11 +205,11 @@ class _DateAndTimeState extends State<DateAndTime> {
                             );
 
                             var donationProvider = context.read<DonationProvider>(); // Reads all the functions in the provider
-                            donationProvider.addDonation(temp);
+                            final donationId = await donationProvider.addDonation(temp);
 
                             Navigator.pushReplacement(
                               context,
-                              MaterialPageRoute(builder: (context) => const SaveQRPage()),
+                              MaterialPageRoute(builder: (context) => SaveQRPage(donationId)),
                             );
                           }
                         } else {

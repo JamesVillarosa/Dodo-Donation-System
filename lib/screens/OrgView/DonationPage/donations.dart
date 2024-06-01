@@ -47,7 +47,13 @@ class _DonationsPageState extends State<DonationsPage> {
                           builder: (context) => const QrScanPage(),
                         ),
                       );
-                      print(scanResult.text);
+
+                      if (mounted) {
+                      await context.read<DonationProvider>().updateDonation(scanResult.text, 'complete');
+                      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+                        content: Text('Donation Status updated to: "Complete" '),
+                      ));
+                      }
                     },
                     child: const Text('Scan QR'),
                     style: ElevatedButton.styleFrom(
