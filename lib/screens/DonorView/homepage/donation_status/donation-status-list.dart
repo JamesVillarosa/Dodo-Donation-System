@@ -135,7 +135,7 @@ class _DonationStatusState extends State<DonationStatus> {
                                               },
                                         child: DonationList(
                                           donationTitle: DateFormat('yyyy-MM-dd | HH:mm:ss').format(donation.date),
-                                          donationSubtitle: "${organization.name} | ${donation.status}",
+                                          donationSubtitle: "${organization.name} | Status: ${donation.status}",
                                         ),
                                       ),
                                     );

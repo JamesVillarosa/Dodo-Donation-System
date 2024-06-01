@@ -234,38 +234,40 @@ class _DonorProfilePickUpState extends State<DonorProfilePickUp> {
                                   ],
                                 ),
                                 const SizedBox(height: 5),
-                                const Text(
-                                  'Cash Donated: 1000 PHP',
+                                Text(
+                                  'Donated: ${widget.donation.category[0]}',
                                   style: TextStyle(
                                     fontSize: 15.0,
                                     color: Colors.black,
                                   ),
                                 ),
+                                const SizedBox(height: 20),
+                                if (widget.donation.category[1].isNotEmpty)
+                                  Text(
+                                    "Cash Donated: ${widget.donation.category[1]}",
+                                    style: TextStyle(
+                                      fontSize: 15.0,
+                                      color: Colors.black,
+                                    ),
+                                  ),
+                                if (widget.donation.category[1].isNotEmpty)
+                                  const SizedBox(height: 10),
+                                // const Text(
+                                //   'Food Donated: 5 kg',
+                                //   style: TextStyle(
+                                //     fontSize: 15.0,
+                                //     color: Colors.black,
+                                //   ),
+                                // ),
                                 const SizedBox(height: 10),
-                                const Text(
-                                  'Clothes Donated: 10 kg',
+                                Text(
+                                  'Total donation weight: ${widget.donation.weight}kg',
                                   style: TextStyle(
                                     fontSize: 15.0,
                                     color: Colors.black,
                                   ),
                                 ),
-                                const SizedBox(height: 10),
-                                const Text(
-                                  'Food Donated: 5 kg',
-                                  style: TextStyle(
-                                    fontSize: 15.0,
-                                    color: Colors.black,
-                                  ),
-                                ),
-                                const SizedBox(height: 10),
-                                const Text(
-                                  'Necessities Donated: 1 kg',
-                                  style: TextStyle(
-                                    fontSize: 15.0,
-                                    color: Colors.black,
-                                  ),
-                                ),
-                                const SizedBox(height: 10),
+                                const SizedBox(height: 20),
                                 Row(
                                   children: [
                                     const Icon(
@@ -332,7 +334,7 @@ class _DonorProfilePickUpState extends State<DonorProfilePickUp> {
                                 ),
                                 const SizedBox(height: 5),
                                 Text(
-                                  address,
+                                  widget.donation.pickUp[0] + ", " + widget.donation.pickUp[1],
                                   style: const TextStyle(
                                     fontSize: 15.0,
                                     color: Colors.black,
@@ -349,7 +351,7 @@ class _DonorProfilePickUpState extends State<DonorProfilePickUp> {
                                 ),
                                 const SizedBox(height: 5),
                                 Text(
-                                  donor.contactNumber,
+                                  widget.donation.pickUp[5],
                                   style: const TextStyle(
                                     fontSize: 15.0,
                                     color: Colors.black,

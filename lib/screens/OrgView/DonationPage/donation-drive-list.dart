@@ -12,6 +12,7 @@ import 'package:provider/provider.dart';
 import 'donor_profile_dropoff.dart';
 import 'donor_profile_pickup.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:intl/intl.dart';
 
 class DonationStatus extends StatefulWidget {
   const DonationStatus({
@@ -99,32 +100,42 @@ class _DonationStatusState extends State<DonationStatus> {
                                       final Donation donation = Donation.fromJson(donationData);
                                       donation.id = docs[index].id;
 
-                                      print(donation);
-
-                                      return GestureDetector(
-                                        onTap: () {
-                                          // Navigate to different pages based on donation type or other logic
-                                          Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                              builder: (context) =>
-                                                  (donation.mode == 'Drop-off') ? DonorProfileDropOff(donation, "donationDrive") : DonorProfilePickUp(donation, "donationDrive"),
+                                      return FutureBuilder<DocumentSnapshot<Map<String, dynamic>>>(
+                                        future: context.read<UserProvider>().fetchUserById(donation.source),
+                                        builder: (context, userSnapshot) {
+                                          if (userSnapshot.connectionState == ConnectionState.waiting) {
+                                            return const Center(child: CircularProgressIndicator());
+                                          }
+                                          if (userSnapshot.hasError) {
+                                            return Text('Error: ${userSnapshot.error}');
+                                          }
+                                          AppUser donor = AppUser.fromJson(userSnapshot.data!.data() as Map<String, dynamic>);
+                                          
+                                          return GestureDetector(
+                                            onTap: () {
+                                              // Navigate to different pages based on donation type or other logic
+                                              Navigator.push(
+                                                context,
+                                                MaterialPageRoute(
+                                                  builder: (context) =>
+                                                      (donation.mode == 'Drop-off') ? DonorProfileDropOff(donation, "donationDrive") : DonorProfilePickUp(donation, "donationDrive"),
+                                                ),
+                                              );
+                                            },
+                                            child: DonationList(
+                                              donationTitle: 'Donation by ${donor.firstName}',
+                                              donationSubtitle: '${DateFormat('yyyy-MM-dd | HH:mm:ss').format(donation.date)} | Status: ${donation.status}',
                                             ),
                                           );
                                         },
-                                        child: DonationList(
-                                          donationTitle: 'Donation by name',
-                                          donationSubtitle: 'Donation Status: ${donation.status}',
-                                        ),
                                       );
                                     },
                                   );
                                 }
                               },
                             ),
-                    ),
                   ),
-                ),
+                ),)
               ],
             ),
           );
@@ -284,8 +295,8 @@ class AddDonationDialog extends StatelessWidget {
 
             AppUser donor = AppUser.fromJson(userSnapshot.data!.data() as Map<String, dynamic>);
 
-            final donationTitle = donor.firstName;
-            final donationSubtitle = '${donor.userEmail} Status: ${donation.status}';
+            final donationTitle = "Donation by ${donor.firstName}";
+            final donationSubtitle = '${DateFormat('yyyy-MM-dd | HH:mm:ss').format(donation.date)} | Status: ${donation.status}';
 
             return DonationList(
               donationTitle: donationTitle,

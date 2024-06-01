@@ -25,6 +25,7 @@ class _DonationFormState extends State<DonationForm> {
   final List<String> donationInfo = [];
   File? _imageFile;
 
+  final _formKey = GlobalKey<FormState>();
   final otherDonationController = TextEditingController();
   final weightController = TextEditingController();
 
@@ -139,50 +140,47 @@ class _DonationFormState extends State<DonationForm> {
 
                     const SizedBox(height: 10),
 
-                    const Padding(
-                      padding: EdgeInsets.fromLTRB(15, 0, 0, 0),
-                      child: Text(
-                        'others (if cash please specify amount):',
-                        style: TextStyle(
-                          color: Color(0xFF3D3B40),
-                          fontSize: 12,
-                          fontWeight: FontWeight.normal,
-                        ),
-                      ),
-                    ),
-
-                    const SizedBox(height: 10),
-
-                    CustomFormField(
-                      controller: otherDonationController,
-                      hintText: 'Specify what you want to donate',
-                      obscureText: false,
-                    ),
-
-                    const SizedBox(height: 20),
-
-                    Row(
-                      children: [
-                        const Text(
-                          'Weight:*',
-                          style: TextStyle(
-                            fontSize: 20.0,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        Expanded(
-                          child: CustomFormField(
-                            controller: weightController,
-                            hintText: 'Enter weight in kg/lbs',
+                    Form(
+                      key: _formKey,
+                      child: Column(
+                        children: [
+                          CustomFormField(
+                            controller: otherDonationController,
+                            validator: (value) {
+                              return null; // You can add validation logic here if needed
+                            },
+                            hintText: 'Specify the amount of cash you want to donate',
                             obscureText: false,
                           ),
-                        ),
-                      ],
+                          const SizedBox(height: 20),
+                          Row(
+                            children: [
+                              const Text(
+                                'Weight:*',
+                                style: TextStyle(
+                                  fontSize: 20.0,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              Expanded(
+                                child: CustomFormField(
+                                  controller: weightController,
+                                  validator: (value) {
+                                    if (value == null || value.isEmpty) {
+                                      return 'Please enter the total weight of your donation';
+                                    }
+                                    return null;
+                                  },
+                                  hintText: 'Enter weight in kg/lbs',
+                                  obscureText: false,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
-
-
                     const SizedBox(height: 20),
-
                     const Text(
                       'Please upload photo of items to donate',
                       style: TextStyle(
@@ -190,11 +188,7 @@ class _DonationFormState extends State<DonationForm> {
                         fontWeight: FontWeight.normal,
                       ),
                     ),
-
-                    
                     const SizedBox(height: 5),
-
-
                     GestureDetector(
                       onTap: _uploadImage,
                       child: SizedBox(
@@ -218,34 +212,41 @@ class _DonationFormState extends State<DonationForm> {
                         ),
                       ),
                     ),
-
-
                     const SizedBox(height: 20),
-
                     CustomButton(
                       onTap: () async {
-                        String? donationPhoto;
-                        if (_imageFile != null) {
-                          donationPhoto = await context
-                          .read<StorageProvider>()
-                          .addDonationImage(_imageFile!);
+                        if (_formKey.currentState!.validate()) {
+                          if (selectedItems.isEmpty) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text('Please select at least one donation item'),
+                                duration: Duration(seconds: 2),
+                              ),
+                            );
+                            return;
+                          }
+                          _formKey.currentState?.save();
+                          String? donationPhoto;
+                          if (_imageFile != null) {
+                            donationPhoto = await context
+                                .read<StorageProvider>()
+                                .addDonationImage(_imageFile!);
+                          }
+                          Map<String, dynamic> donationInfo = {
+                            'target': widget.orgID,
+                            'source': widget.userID,
+                            'weight': int.tryParse(weightController.text),
+                            'photo': donationPhoto,
+                            'category': [
+                              selectedItems.join(','),
+                              otherDonationController.text,
+                            ],
+                          };
+                          widget.onNext('dateTime', donationInfo);
                         }
-                        Map<String, dynamic> donationInfo = {
-                          'target': widget.orgID,
-                          'source': widget.userID,
-                          'weight': int.tryParse(weightController.text),
-                          'photo': donationPhoto,
-                          'category': [
-                            selectedItems.join(','),
-                            otherDonationController.text
-                          ]
-                        };
-                        widget.onNext('dateTime', donationInfo);
                       },
                       text: 'NEXT',
                     ),
-
-
                     const SizedBox(height: 200),
                   ],
                 ),

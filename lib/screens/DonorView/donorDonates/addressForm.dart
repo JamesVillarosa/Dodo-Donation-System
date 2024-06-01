@@ -63,7 +63,13 @@ class _FormAddressState extends State<FormAddress> {
                     const SizedBox(height: 5),
 
                     CustomFormField(
-                      controller: add1Controller , 
+                      controller: add1Controller,
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return 'Please enter your address';
+                        }
+                        return null;
+                      },
                       hintText: 'ENTER HOUSE NUMBER/NAME & STREET', 
                       obscureText: false
                     ),
@@ -81,7 +87,10 @@ class _FormAddressState extends State<FormAddress> {
                     const SizedBox(height: 5),
 
                     CustomFormField(
-                      controller: add2Controller , 
+                      controller: add2Controller, 
+                      validator: (value) {
+                        return null;
+                      },
                       hintText: 'ENTER HOUSE NUMBER/NAME & STREET', 
                       obscureText: false
                     ),
@@ -99,7 +108,13 @@ class _FormAddressState extends State<FormAddress> {
                     const SizedBox(height: 5),
 
                     CustomFormField(
-                      controller: cityController , 
+                      controller: cityController,
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return 'Please enter your city';
+                        }
+                        return null;
+                      }, 
                       hintText: 'ENTER CITY', 
                       obscureText: false
                     ),
@@ -118,6 +133,12 @@ class _FormAddressState extends State<FormAddress> {
 
                     CustomFormField(
                       controller: provinceController , 
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return 'Please enter your province';
+                        }
+                        return null;
+                      },
                       hintText: 'ENTER PROVINCE', 
                       obscureText: false
                     ),
@@ -135,7 +156,13 @@ class _FormAddressState extends State<FormAddress> {
                     const SizedBox(height: 5),
 
                     CustomFormField(
-                      controller: zipCodeController , 
+                      controller: zipCodeController,
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return 'Please enter your zipcode';
+                        }
+                        return null;
+                      }, 
                       hintText: 'ENTER ZIP CODE', 
                       obscureText: false
                     ),
@@ -154,6 +181,12 @@ class _FormAddressState extends State<FormAddress> {
 
                     CustomFormField(
                       controller: numberController , 
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return 'Please enter your contact number';
+                        }
+                        return null;
+                      },
                       hintText: 'ENTER CONTACT NUMBER', 
                       obscureText: false
                     ),

@@ -14,6 +14,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'donor_profile_dropoff.dart';
 import 'donor_profile_pickup.dart';
+import 'package:intl/intl.dart';
 
 class DonationsPage extends StatefulWidget {
   const DonationsPage({Key? key}) : super(key: key);
@@ -40,13 +41,13 @@ class _DonationsPageState extends State<DonationsPage> {
                   // BackArrow(pageToNavigate: OrgNavigationpage()), // Assuming this widget is defined somewhere
                   ElevatedButton(
                     onPressed: () async {
-                      // final Result scanResult = await Navigator.push(
-                      //   context,
-                      //   MaterialPageRoute(
-                      //     builder: (context) => const QrScanPage(),
-                      //   ),
-                      // );
-                      // print(scanResult.text);
+                      final Result scanResult = await Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const QrScanPage(),
+                        ),
+                      );
+                      print(scanResult.text);
                     },
                     child: const Text('Scan QR'),
                     style: ElevatedButton.styleFrom(
@@ -168,8 +169,8 @@ class _DonationPageStatusState extends State<DonationPageStatus> {
                                             return Text('Error: ${userSnapshot.error}');
                                           }
                                           AppUser donor = AppUser.fromJson(userSnapshot.data!.data() as Map<String, dynamic>);
-                                          final donationTitle = donor.firstName;
-                                          final donationSubtitle = '${donor.userEmail} | Status: ${donation.status}';
+                                          final donationTitle = "Donation by ${donor.firstName}";
+                                          final donationSubtitle = '${DateFormat('yyyy-MM-dd | HH:mm:ss').format(donation.date)} | Status: ${donation.status}';
                                           return GestureDetector(
                                             onTap: () {
                                               Navigator.push(

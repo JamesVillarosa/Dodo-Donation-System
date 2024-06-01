@@ -253,9 +253,9 @@ class _SignupPersonalPageState extends State<SignupPersonalPage> {
             if (context.mounted) {
               Navigator.of(context).push(
                 MaterialPageRoute(
-                    builder: (context) => const SignUpEndPage(
-                          accountType: "Personal",
-                        )),
+                  builder: (context) => const SignUpEndPage(
+                    accountType: "Personal",
+                  )),
               );
             }
           }

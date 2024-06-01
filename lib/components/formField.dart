@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 
 class CustomFormField extends StatelessWidget {
   final TextEditingController controller; // access what the user typed in
+  final String? Function(String?)? validator;
   final String hintText;
   final bool obscureText; // hide the password
 
   const CustomFormField({
     Key? key,
     required this.controller,
+    required this.validator,
     required this.hintText,
     required this.obscureText,
   }) : super(key: key);
@@ -18,9 +20,10 @@ class CustomFormField extends StatelessWidget {
       height: 40, // width of the form field
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 10),
-        child: TextField(
+        child: TextFormField(
           //textAlign: TextAlign.center,
           controller: controller,
+          validator: validator,
           obscureText: obscureText,
           decoration: InputDecoration(
             enabledBorder: OutlineInputBorder(
