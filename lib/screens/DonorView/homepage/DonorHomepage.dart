@@ -82,7 +82,7 @@ class _DonorHomeState extends State<DonorHome> {
             const Padding(
               padding: EdgeInsets.fromLTRB(25, 0, 25, 0),
               child: Text(
-                'Welcome to the App Name!',
+                'Welcome to the DODO!',
                 style: TextStyle(
                   color: Color(0xFFFFFFFF),
                   fontStyle: FontStyle.italic,
