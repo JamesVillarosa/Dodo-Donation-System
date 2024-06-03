@@ -138,7 +138,7 @@ class _DonationPageStatusState extends State<DonationPageStatus> {
                   child: Transform.translate(
                     offset: const Offset(0, -40),
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 18),
+                      padding: const EdgeInsets.fromLTRB(18, 0, 18, 0),
                       child: FutureBuilder(
                         future: context.watch<OrganizationProvider>().fetchOrganizationByOwnerId(FirebaseAuth.instance.currentUser!.uid),
                         builder: (BuildContext context, AsyncSnapshot<QuerySnapshot> snapshot) {

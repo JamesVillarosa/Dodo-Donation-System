@@ -38,7 +38,7 @@ class _OrgHomeState extends State<OrgHome> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const SizedBox(height: 70),
+                  const SizedBox(height: 80),
                   const Padding(
                     padding: EdgeInsets.fromLTRB(25, 0, 0, 0),
                     child: Text(
@@ -83,7 +83,7 @@ class _OrgHomeState extends State<OrgHome> {
                               ),
                               SizedBox(width: 5),
                               Icon(
-                                Icons.add,
+                                Icons.playlist_add,
                                 color: Colors.white,
                                 size: 30,
                               ),

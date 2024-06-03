@@ -72,13 +72,13 @@ class _AdminOrganizationState extends State<AdminOrganization> {
                         children: [
                           SizedBox(height: 50),
                           BackArrow(pageToNavigate: AdminNavigationBar()),
-                          SizedBox(height: 50),
+                          SizedBox(height: 30),
                           Flexible(
                             child: Text(
                               "ORGANIZATIONS",
                               style: TextStyle(
                                 color: Colors.white,
-                                fontSize: 40,
+                                fontSize: 38,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),

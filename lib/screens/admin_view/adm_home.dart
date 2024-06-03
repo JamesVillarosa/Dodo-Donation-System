@@ -36,12 +36,15 @@ class _AdminHomeState extends State<AdminHome> {
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
+                              
+                              SizedBox(height: 20),
+                              
                               Text(
-                                "Admin",
+                                "Administrator",
                                 style: TextStyle(
                                   color: Colors
                                       .white, // Set the text color to contrast with the background color
-                                  fontSize: 40,
+                                  fontSize: 35,
                                   fontWeight:
                                       FontWeight.bold, // Apply bold font weight
                                 ),
@@ -67,7 +70,7 @@ class _AdminHomeState extends State<AdminHome> {
                                 title: "Pending",
                                 subtitle: "New accounts for approval",
                               ),
-                              const SizedBox(height: 20),
+                              const SizedBox(height: 10),
                               NavCard(
                                 onTap: () async {
                                   Navigator.of(context).push(
@@ -81,7 +84,7 @@ class _AdminHomeState extends State<AdminHome> {
                                 title: "Organizations",
                                 subtitle: "See all registered organizations",
                               ),
-                              const SizedBox(height: 20),
+                              const SizedBox(height: 10),
                               NavCard(
                                 onTap: () async {
                                   Navigator.of(context).push(
@@ -94,6 +97,8 @@ class _AdminHomeState extends State<AdminHome> {
                                 title: "Donors",
                                 subtitle: "See all donors & donations",
                               ),
+
+                              const SizedBox(height: 20),
                             ],
                           ),
                         ),
