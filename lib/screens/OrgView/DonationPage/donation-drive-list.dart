@@ -1,3 +1,4 @@
+import 'package:another_telephony/telephony.dart';
 import 'package:cmsc_23_project/api/notification_api.dart';
 import 'package:cmsc_23_project/models/donation_drive.dart';
 import 'package:cmsc_23_project/models/organization.dart';
@@ -111,15 +112,16 @@ class _DonationStatusState extends State<DonationStatus> {
                                             return Text('Error: ${userSnapshot.error}');
                                           }
                                           AppUser donor = AppUser.fromJson(userSnapshot.data!.data() as Map<String, dynamic>);
-                                          
+
                                           return GestureDetector(
                                             onTap: () {
                                               // Navigate to different pages based on donation type or other logic
                                               Navigator.push(
                                                 context,
                                                 MaterialPageRoute(
-                                                  builder: (context) =>
-                                                      (donation.mode == 'Drop-off') ? DonorProfileDropOff(donation, "donationDrive") : DonorProfilePickUp(donation, "donationDrive"),
+                                                  builder: (context) => (donation.mode == 'Drop-off')
+                                                      ? DonorProfileDropOff(donation, "donationDrive")
+                                                      : DonorProfilePickUp(donation, "donationDrive"),
                                                 ),
                                               );
                                             },
@@ -135,8 +137,9 @@ class _DonationStatusState extends State<DonationStatus> {
                                 }
                               },
                             ),
+                    ),
                   ),
-                ),)
+                )
               ],
             ),
           );
@@ -303,13 +306,20 @@ class AddDonationDialog extends StatelessWidget {
               donationTitle: donationTitle,
               donationSubtitle: donationSubtitle,
               onAddPressed: () async {
+                final Telephony telephony = Telephony.instance;
+                bool? permissionsGranted = await telephony.requestPhoneAndSmsPermissions;
+
+                final SmsSendStatusListener listener = (SendStatus status) {
+                  print("SMS STATUS: ${status}");
+                };
+
                 await context.read<DonationDriveProvider>().addDonationToDrive(drive!.id, donation.id);
                 drive.donationsId.add(donation.id!);
-                NotificationHelper.sendNotification(
-                  title: "Donations",
-                  body: "One of your donations has been added to ${drive.name}",
-                  token: donor.token!
-                );
+                await NotificationHelper.sendNotification(
+                    title: "Donations", body: "One of your donations has been added to ${drive.name}", token: donor.token!);
+                if (permissionsGranted ?? false) {
+                  await telephony.sendSms(to: "+63${donor.contactNumber}", message: "Some SMS testing", statusListener: listener);
+                }
                 if (context.mounted) {
                   context.read<DonationProvider>().refetchDonations();
                   context.read<DonationDriveProvider>().setViewedDonationDrive(drive);
