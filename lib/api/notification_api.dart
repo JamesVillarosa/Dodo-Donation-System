@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:googleapis_auth/auth_io.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -46,11 +47,14 @@ class NotificationHelper {
   }
 
   static Future<void> _onBackgroundMessage(RemoteMessage message) async {
-    print('we have received a notification ${message.notification}');
+    print('Title: ${message.notification?.title}');
+    print('Body: ${message.notification?.body}');
+    print('Payload: ${message.data}');
     // Note: setupNotification is not called here to avoid recursive calls.
   }
-  static Future<Map<String, dynamic>> getServerToken() async {
-    return {
+
+  static Future<ServiceAccountCredentials> getServiceAccountCredentials() async {
+    return ServiceAccountCredentials.fromJson({
       "type": "service_account",
       "project_id": "cmsc-23-project-2c90c",
       "private_key_id": "cba97b3a464291502357345fda8f8452eae0bb2b",
@@ -62,8 +66,14 @@ class NotificationHelper {
       "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
       "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/firebase-adminsdk-x0lt6%40cmsc-23-project-2c90c.iam.gserviceaccount.com",
       "universe_domain": "googleapis.com"
-    };
+    });
+  }
 
+  static Future<String> getAccessToken() async {
+    final ServiceAccountCredentials credentials = await getServiceAccountCredentials();
+    final AuthClient authClient = await clientViaServiceAccount(credentials, ['https://www.googleapis.com/auth/firebase.messaging']);
+    final AccessCredentials accessCredentials = await authClient.credentials;
+    return accessCredentials.accessToken.data;
   }
 
   static Future<bool> sendNotification({
@@ -71,8 +81,7 @@ class NotificationHelper {
     required String body,
     required String token,
   }) async {
-    final Map<String, dynamic> serverKeyMap = await getServerToken();
-    final String privateKey = serverKeyMap['private_key'].replaceAll('\n', '');
+    final String accessToken = await getAccessToken();
     const String fcmEndpoint = 'https://fcm.googleapis.com/v1/projects/cmsc-23-project-2c90c/messages:send';
 
     try {
@@ -80,7 +89,7 @@ class NotificationHelper {
         Uri.parse(fcmEndpoint),
         headers: <String, String>{
           'Content-Type': 'application/json',
-          'Authorization': 'key = cba97b3a464291502357345fda8f8452eae0bb2b',
+          'Authorization': 'Bearer $accessToken',
         },
         body: jsonEncode(<String, dynamic>{
           'message': <String, dynamic>{

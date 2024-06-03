@@ -307,7 +307,7 @@ class AddDonationDialog extends StatelessWidget {
                 drive.donationsId.add(donation.id!);
                 NotificationHelper.sendNotification(
                   title: "Donations",
-                  body: "One of your donations has been added to a donation drive",
+                  body: "One of your donations has been added to ${drive.name}",
                   token: donor.token!
                 );
                 if (context.mounted) {

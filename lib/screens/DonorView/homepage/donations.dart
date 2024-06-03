@@ -6,6 +6,7 @@ import 'package:cmsc_23_project/models/organization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 
 class Donation extends StatefulWidget {
   const Donation({Key? key});
@@ -96,7 +97,10 @@ class _DonationState extends State<Donation> {
                             if (organization.isApproved == true) {
                               if (organization.isOpen == true) {
                                 return GestureDetector(
-                                  onTap: () {
+                                  onTap: () async {
+                                    final String? userToken = await FirebaseMessaging.instance.getToken();
+                                    print(userToken);
+
                                     Navigator.push(
                                       context,
                                       MaterialPageRoute(
