@@ -11,6 +11,7 @@ class AppUser {
   String zipCode;
   String userEmail;
   String userType;
+  String? token;
 
   AppUser({
     this.id,
@@ -22,7 +23,8 @@ class AppUser {
     required this.province,
     required this.zipCode,
     required this.userEmail,
-    required this.userType
+    required this.userType,
+    this.token
   });
 
   // Factory constructor to instantiate object from JSON format
@@ -37,7 +39,8 @@ class AppUser {
       province: json['province'],
       zipCode: json['zipCode'],
       userEmail: json['userEmail'],
-      userType: json['userType']
+      userType: json['userType'],
+      token: json['token']
     );
   }
 
@@ -57,7 +60,8 @@ class AppUser {
       'province': province,
       'zipCode': zipCode,
       'userEmail': userEmail,
-      'userType': userType
+      'userType': userType,
+      'token' : token
     };
   }
 }

@@ -1,3 +1,4 @@
+import 'package:cmsc_23_project/api/notification_api.dart';
 import 'package:cmsc_23_project/models/donation_drive.dart';
 import 'package:cmsc_23_project/models/organization.dart';
 import 'package:cmsc_23_project/providers/donation_drive_provider.dart';
@@ -304,6 +305,11 @@ class AddDonationDialog extends StatelessWidget {
               onAddPressed: () async {
                 await context.read<DonationDriveProvider>().addDonationToDrive(drive!.id, donation.id);
                 drive.donationsId.add(donation.id!);
+                NotificationHelper.sendNotification(
+                  title: "Donations",
+                  body: "One of your donations has been added to a donation drive",
+                  token: donor.token!
+                );
                 if (context.mounted) {
                   context.read<DonationProvider>().refetchDonations();
                   context.read<DonationDriveProvider>().setViewedDonationDrive(drive);

@@ -6,6 +6,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cmsc_23_project/providers/donation_provider.dart';
 import 'package:cmsc_23_project/providers/donation_drive_provider.dart';
 import 'package:cmsc_23_project/providers/user_auth_provider.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 class AffiliatedDrive extends StatefulWidget {
   const AffiliatedDrive({Key? key});
@@ -22,14 +23,11 @@ class _AffiliatedDriveState extends State<AffiliatedDrive> {
         topLeft: Radius.circular(30.0),
         topRight: Radius.circular(30.0),
       ),
-      child: Consumer<UserAuthProvider>(
-        builder: (context, userProvider, _) {
-          final currentUser = userProvider.currentUser;
-          return Scaffold(
+      child: Scaffold(
             body: FutureBuilder<QuerySnapshot<Map<String, dynamic>>>(
               future: context
                   .watch<DonationProvider>()
-                  .fetchUserDonations(currentUser!.uid),
+                  .fetchUserDonations(FirebaseAuth.instance.currentUser!.uid),
               builder: (context, AsyncSnapshot<QuerySnapshot<Map<String, dynamic>>> snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
                   return const Center(child: CircularProgressIndicator());
@@ -51,7 +49,6 @@ class _AffiliatedDriveState extends State<AffiliatedDrive> {
                     if (snapshot.hasError) {
                       return Text('Error: ${snapshot.error}');
                     }
-
 
                     final userDonationDrivesData = snapshot.data!.map((doc) => doc.data()).toList();
 
@@ -122,9 +119,7 @@ class _AffiliatedDriveState extends State<AffiliatedDrive> {
                 );
               },
             ),
-          );
-        },
-      ),
+          ),
     );
   }
 }

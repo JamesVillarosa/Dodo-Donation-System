@@ -9,6 +9,7 @@ import 'package:provider/provider.dart';
 import '../../providers/user_auth_provider.dart';
 import '../../providers/user_provider.dart';
 import '../../models/user_model.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 
 import 'package:email_validator/email_validator.dart';
 
@@ -234,6 +235,9 @@ class _SignupPersonalPageState extends State<SignupPersonalPage> {
                 .read<UserAuthProvider>()
                 .signUp(_emailController.text, _passwordController.text);
 
+            final String? token = await FirebaseMessaging.instance.getToken();
+            if (token == null) return false;
+
             AppUser temp = AppUser(
               firstName: _firstNameController.text,
               lastName: _lastNameController.text,
@@ -244,7 +248,8 @@ class _SignupPersonalPageState extends State<SignupPersonalPage> {
               zipCode: _zipCodeController.text,
               userEmail: _emailController.text,
               userType: 'donor',
-              id: credential!.user!.uid
+              id: credential!.user!.uid,
+              token: token
             );
 
             var userProvider = context.read<UserProvider>(); // Reads all the functions in the provider

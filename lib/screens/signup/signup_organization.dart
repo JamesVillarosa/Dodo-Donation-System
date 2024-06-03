@@ -15,6 +15,7 @@ import 'package:cmsc_23_project/screens/signup/signup_end.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../providers/user_auth_provider.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 
 import 'package:email_validator/email_validator.dart';
 
@@ -275,6 +276,9 @@ class _SignupOrganizationPageState extends State<SignupOrganizationPage> {
             await context.read<OrganizationProvider>().addOrganization(org);
           }
 
+          final String? token = await FirebaseMessaging.instance.getToken();
+          if (token == null) return false;
+
           AppUser temp = AppUser(
             firstName: '',
             lastName: '',
@@ -289,6 +293,7 @@ class _SignupOrganizationPageState extends State<SignupOrganizationPage> {
             userEmail: _emailController.text,
             userType: 'organization',
             id: credential!.user!.uid,
+            token: token
           );
 
           if (context.mounted) {
