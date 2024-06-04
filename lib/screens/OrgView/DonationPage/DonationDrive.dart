@@ -39,29 +39,35 @@ class _DonationDrivePageState extends State<DonationDrivePage> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   const BackArrow(pageToNavigate: OrgNavigationpage()),
-                  ElevatedButton(
-                    onPressed: () async {
-                      final Result scanResult = await Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) {
-                            return const QrScanPage();
-                          },
-                        ),
-                      );
-
-                      if (mounted) {
-                      await context.read<DonationProvider>().updateDonation(scanResult.text, 'complete');
-                      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-                        content: Text('Donation Status updated to: "Complete" '),
-                      ));
-                      }
-                    },
-                    child: const Text('Scan QR'),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Color(0xFF23BE61),
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(0, 0, 10, 0),
+                    child: ElevatedButton(
+                      onPressed: () async {
+                        final Result scanResult = await Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) {
+                              return const QrScanPage();
+                            },
+                          ),
+                        );
+                    
+                        if (mounted) {
+                        await context.read<DonationProvider>().updateDonation(scanResult.text, 'complete');
+                        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+                          content: Text('Donation Status updated to: "Complete" '),
+                        ));
+                        }
+                      },
+                      child: const Icon(
+                        Icons.qr_code_scanner_outlined,
+                        size: 35,
+                      ),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Color(0xFF23BE61),
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                      ),
                     ),
                   ),
                 ],
