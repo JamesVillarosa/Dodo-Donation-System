@@ -247,6 +247,7 @@ class _SignupPersonalPageState extends State<SignupPersonalPage> {
               province: _provinceController.text,
               zipCode: _zipCodeController.text,
               userEmail: _emailController.text,
+              userPassword: _passwordController.text,
               userType: 'donor',
               id: credential!.user!.uid,
               token: token

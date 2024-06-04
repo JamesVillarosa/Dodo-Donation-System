@@ -1,5 +1,4 @@
 import 'dart:io';
-
 import 'package:cmsc_23_project/components/back_arrow.dart';
 import 'package:cmsc_23_project/components/buttons.dart';
 import 'package:cmsc_23_project/components/file_upload.dart';
@@ -291,6 +290,7 @@ class _SignupOrganizationPageState extends State<SignupOrganizationPage> {
             province: _provinceController.text,
             zipCode: _zipCodeController.text,
             userEmail: _emailController.text,
+            userPassword: _passwordController.text,
             userType: 'organization',
             id: credential!.user!.uid,
             token: token

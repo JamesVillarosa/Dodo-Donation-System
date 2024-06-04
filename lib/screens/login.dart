@@ -1,5 +1,7 @@
 import 'package:cmsc_23_project/components/buttons.dart';
 import 'package:cmsc_23_project/components/input_form_field.dart';
+import 'package:cmsc_23_project/models/user_model.dart';
+import 'package:cmsc_23_project/providers/user_provider.dart';
 import 'package:cmsc_23_project/screens/homepage.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -98,11 +100,32 @@ class _LoginPageState extends State<LoginPage> {
       padding: const EdgeInsets.symmetric(vertical: 16.0),
       child: ElevatedButton(
         onPressed: () async {
-          UserCredential? credential =
-              await context.read<UserAuthProvider>().signInWithGoogle();
-          // if (context.mounted)
-          //   await context.read<UserAuthProvider>().linkGoogleWithEmailPassword(
-          //       credential?.user, 'jatcv.27@gmail.com', 'password');
+          UserCredential? credential = await context.read<UserAuthProvider>().signInWithGoogle();
+          final existingUser = await context.read<UserProvider>().fetchUserById(credential!.user!.uid);
+          if (!existingUser.exists) {
+            final googleUserData = credential!.user!.providerData[0];
+            final name = googleUserData.displayName!.split(' ');
+            final user = AppUser(
+                firstName: name.first,
+                lastName: name.last,
+                address: ['', ''],
+                contactNumber: googleUserData.phoneNumber!,
+                city: '',
+                province: '',
+                zipCode: '',
+                userEmail: googleUserData.email!,
+                userPassword: '',
+                userType: 'donor');
+            context.read<UserProvider>().addUser(user);
+            return;
+          }
+
+          final userData = existingUser.data() as Map<String, dynamic>;
+          final user = AppUser.fromJson(userData);
+
+          if (context.mounted) {
+            await context.read<UserAuthProvider>().linkGoogleWithEmailPassword(credential.user, user.userEmail, user.userPassword);
+          }
         },
         style: ElevatedButton.styleFrom(
           // styling the button
@@ -133,8 +156,7 @@ class _LoginPageState extends State<LoginPage> {
           },
           child: const Text(
             'Sign Up',
-            style: TextStyle(
-                color: Color(0xFF23BE61), fontWeight: FontWeight.bold),
+            style: TextStyle(color: Color(0xFF23BE61), fontWeight: FontWeight.bold),
           ),
         )
       ],
@@ -160,8 +182,7 @@ class _LoginPageState extends State<LoginPage> {
                       Text(
                         "LOGIN",
                         style: TextStyle(
-                          color: Colors
-                              .white, // Set the text color to contrast with the background color
+                          color: Colors.white, // Set the text color to contrast with the background color
                           fontSize: 40,
                           fontWeight: FontWeight.bold, // Apply bold font weight
                         ),
@@ -175,8 +196,7 @@ class _LoginPageState extends State<LoginPage> {
             child: ClipRRect(
               borderRadius: const BorderRadius.only(
                 topLeft: Radius.circular(20.0), // Make top-left corner rounded
-                topRight:
-                    Radius.circular(20.0), // Make top-right corner rounded
+                topRight: Radius.circular(20.0), // Make top-right corner rounded
               ),
               child: Container(
                 color: Colors.white,

@@ -10,6 +10,7 @@ class AppUser {
   String province;
   String zipCode;
   String userEmail;
+  String userPassword;
   String userType;
   String? token;
 
@@ -23,6 +24,7 @@ class AppUser {
     required this.province,
     required this.zipCode,
     required this.userEmail,
+    required this.userPassword,
     required this.userType,
     this.token
   });
@@ -39,6 +41,7 @@ class AppUser {
       province: json['province'],
       zipCode: json['zipCode'],
       userEmail: json['userEmail'],
+      userPassword: json['userPassword'],
       userType: json['userType'],
       token: json['token']
     );
@@ -60,6 +63,7 @@ class AppUser {
       'province': province,
       'zipCode': zipCode,
       'userEmail': userEmail,
+      'userPassword': userPassword,
       'userType': userType,
       'token' : token
     };

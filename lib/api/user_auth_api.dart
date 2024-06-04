@@ -32,8 +32,9 @@ class AuthApi {
         EmailAuthProvider.credential(email: email, password: password);
     try {
       await user?.linkWithCredential(emailPasswordCredential);
+      print("SUCCESSFULLY LINKED GOOGLE WITH PASSWORD");
     } on FirebaseAuthException catch (e) {
-      print(e.code);
+      print("ERROR: ${e.code}");
     }
   }
 
