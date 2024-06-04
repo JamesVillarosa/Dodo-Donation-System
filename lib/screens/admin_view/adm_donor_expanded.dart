@@ -35,7 +35,9 @@ class _DonorExpandedState extends State<DonorExpanded> {
         mainAxisAlignment: MainAxisAlignment.end,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          SizedBox(height: 50),
           BackArrow(pageToNavigate: AdminDonors()),
+          SizedBox(height: 30),
           Text(
             "PROFILE",
             style: TextStyle(

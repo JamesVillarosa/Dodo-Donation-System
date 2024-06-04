@@ -43,10 +43,10 @@ class _AdminPendingState extends State<AdminPending> {
                         children: [
                           SizedBox(height: 50),
                           BackArrow(pageToNavigate: AdminNavigationBar()),
-                          SizedBox(height: 50),
+                          SizedBox(height: 30),
                           Flexible(
                             child: Text(
-                              "PENDING FOR APPROVAL",
+                              "PENDING",
                               style: TextStyle(
                                 color: Colors.white,
                                 fontSize: 40,

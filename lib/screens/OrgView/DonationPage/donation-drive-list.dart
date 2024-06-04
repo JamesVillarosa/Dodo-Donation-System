@@ -80,7 +80,7 @@ class _DonationStatusState extends State<DonationStatus> {
                   child: Transform.translate(
                     offset: const Offset(0, -40), // Adjust the vertical offset to move it upwards
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 18),
+                      padding: const EdgeInsets.fromLTRB(18, 0, 18, 0),
                       child: drive!.donationsId.isEmpty
                           ? const Center(
                               child: Text('No donations assigned'),
