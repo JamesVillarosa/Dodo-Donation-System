@@ -28,7 +28,8 @@ class DonationStatus extends StatefulWidget {
 class _DonationStatusState extends State<DonationStatus> {
   @override
   Widget build(BuildContext context) {
-    DonationDrive? drive = context.watch<DonationDriveProvider>().donationDriveViewedByOrg;
+    DonationDrive? drive =
+        context.watch<DonationDriveProvider>().donationDriveViewedByOrg;
     return ClipRRect(
       borderRadius: const BorderRadius.only(
         topLeft: Radius.circular(30.0),
@@ -42,7 +43,7 @@ class _DonationStatusState extends State<DonationStatus> {
             child: Column(
               children: [
                 Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20.0),
+                  padding: const EdgeInsets.fromLTRB(20, 20, 20, 10),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -70,7 +71,8 @@ class _DonationStatusState extends State<DonationStatus> {
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Color(0xFF23BE61),
                           foregroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 16.0, vertical: 8.0),
                         ),
                       ),
                     ],
@@ -78,7 +80,8 @@ class _DonationStatusState extends State<DonationStatus> {
                 ),
                 Expanded(
                   child: Transform.translate(
-                    offset: const Offset(0, -40), // Adjust the vertical offset to move it upwards
+                    offset: const Offset(
+                        0, -5), // Adjust the vertical offset to move it upwards
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(18, 0, 18, 0),
                       child: drive!.donationsId.isEmpty
@@ -86,8 +89,11 @@ class _DonationStatusState extends State<DonationStatus> {
                               child: Text('No donations assigned'),
                             )
                           : FutureBuilder(
-                              future: context.watch<DonationProvider>().fetchDonationsByIds(drive.donationsId),
-                              builder: (BuildContext context, AsyncSnapshot<QuerySnapshot> snapshot) {
+                              future: context
+                                  .watch<DonationProvider>()
+                                  .fetchDonationsByIds(drive.donationsId),
+                              builder: (BuildContext context,
+                                  AsyncSnapshot<QuerySnapshot> snapshot) {
                                 debugPrint('Building donations!');
                                 if (!snapshot.hasData) {
                                   return const Center(
@@ -98,20 +104,32 @@ class _DonationStatusState extends State<DonationStatus> {
                                   return ListView.builder(
                                     itemCount: docs.length,
                                     itemBuilder: (context, index) {
-                                      final donationData = docs[index].data() as Map<String, dynamic>;
-                                      final Donation donation = Donation.fromJson(donationData);
+                                      final donationData = docs[index].data()
+                                          as Map<String, dynamic>;
+                                      final Donation donation =
+                                          Donation.fromJson(donationData);
                                       donation.id = docs[index].id;
 
-                                      return FutureBuilder<DocumentSnapshot<Map<String, dynamic>>>(
-                                        future: context.read<UserProvider>().fetchUserById(donation.source),
+                                      return FutureBuilder<
+                                          DocumentSnapshot<
+                                              Map<String, dynamic>>>(
+                                        future: context
+                                            .read<UserProvider>()
+                                            .fetchUserById(donation.source),
                                         builder: (context, userSnapshot) {
-                                          if (userSnapshot.connectionState == ConnectionState.waiting) {
-                                            return const Center(child: CircularProgressIndicator());
+                                          if (userSnapshot.connectionState ==
+                                              ConnectionState.waiting) {
+                                            return const Center(
+                                                child:
+                                                    CircularProgressIndicator());
                                           }
                                           if (userSnapshot.hasError) {
-                                            return Text('Error: ${userSnapshot.error}');
+                                            return Text(
+                                                'Error: ${userSnapshot.error}');
                                           }
-                                          AppUser donor = AppUser.fromJson(userSnapshot.data!.data() as Map<String, dynamic>);
+                                          AppUser donor = AppUser.fromJson(
+                                              userSnapshot.data!.data()
+                                                  as Map<String, dynamic>);
 
                                           return GestureDetector(
                                             onTap: () {
@@ -119,15 +137,23 @@ class _DonationStatusState extends State<DonationStatus> {
                                               Navigator.push(
                                                 context,
                                                 MaterialPageRoute(
-                                                  builder: (context) => (donation.mode == 'Drop-off')
-                                                      ? DonorProfileDropOff(donation, "donationDrive")
-                                                      : DonorProfilePickUp(donation, "donationDrive"),
+                                                  builder: (context) =>
+                                                      (donation.mode ==
+                                                              'Drop-off')
+                                                          ? DonorProfileDropOff(
+                                                              donation,
+                                                              "donationDrive")
+                                                          : DonorProfilePickUp(
+                                                              donation,
+                                                              "donationDrive"),
                                                 ),
                                               );
                                             },
                                             child: DonationList(
-                                              donationTitle: 'Donation by ${donor.firstName}',
-                                              donationSubtitle: '${DateFormat('yyyy-MM-dd | HH:mm:ss').format(donation.date)} | Status: ${donation.status}',
+                                              donationTitle:
+                                                  'Donation by ${donor.firstName}',
+                                              donationSubtitle:
+                                                  '${DateFormat('yyyy-MM-dd | HH:mm:ss').format(donation.date)} | Status: ${donation.status}',
                                             ),
                                           );
                                         },
@@ -232,18 +258,27 @@ class AddDonationDialog extends StatelessWidget {
       content: SizedBox(
         width: double.maxFinite,
         child: FutureBuilder(
-          future: context.watch<OrganizationProvider>().fetchOrganizationByOwnerId(FirebaseAuth.instance.currentUser!.uid),
-          builder: (BuildContext context, AsyncSnapshot<QuerySnapshot> snapshot) {
+          future: context
+              .watch<OrganizationProvider>()
+              .fetchOrganizationByOwnerId(
+                  FirebaseAuth.instance.currentUser!.uid),
+          builder:
+              (BuildContext context, AsyncSnapshot<QuerySnapshot> snapshot) {
             if (!snapshot.hasData) {
               return const Center(
                 child: CircularProgressIndicator(),
               );
             } else {
-              final orgData = snapshot.data!.docs[0].data() as Map<String, dynamic>;
-              final Organization org = Organization.fromMap({...orgData, 'id': snapshot.data!.docs[0].id});
+              final orgData =
+                  snapshot.data!.docs[0].data() as Map<String, dynamic>;
+              final Organization org = Organization.fromMap(
+                  {...orgData, 'id': snapshot.data!.docs[0].id});
               return FutureBuilder(
-                future: context.watch<DonationProvider>().fetchDonationsforOrganization(org.id!),
-                builder: (BuildContext context, AsyncSnapshot<QuerySnapshot> snapshot) {
+                future: context
+                    .watch<DonationProvider>()
+                    .fetchDonationsforOrganization(org.id!),
+                builder: (BuildContext context,
+                    AsyncSnapshot<QuerySnapshot> snapshot) {
                   if (!snapshot.hasData) {
                     return const Center(
                       child: CircularProgressIndicator(),
@@ -268,13 +303,15 @@ class AddDonationDialog extends StatelessWidget {
     );
   }
 
-  Widget _buildListView(List<QueryDocumentSnapshot> docs, DonationDrive? drive) {
+  Widget _buildListView(
+      List<QueryDocumentSnapshot> docs, DonationDrive? drive) {
     List<String> donationsId = drive?.donationsId ?? [];
     return ListView.builder(
       shrinkWrap: true,
       itemCount: docs.length,
       itemBuilder: (context, index) {
-        Donation donation = Donation.fromJson(docs[index].data() as Map<String, dynamic>);
+        Donation donation =
+            Donation.fromJson(docs[index].data() as Map<String, dynamic>);
 
         donation.id = docs[index].id;
 
@@ -297,34 +334,49 @@ class AddDonationDialog extends StatelessWidget {
               return const Text('Donor not found');
             }
 
-            AppUser donor = AppUser.fromJson(userSnapshot.data!.data() as Map<String, dynamic>);
+            AppUser donor = AppUser.fromJson(
+                userSnapshot.data!.data() as Map<String, dynamic>);
 
             final donationTitle = "Donation by ${donor.firstName}";
-            final donationSubtitle = '${DateFormat('yyyy-MM-dd | HH:mm:ss').format(donation.date)} | Status: ${donation.status}';
+            final donationSubtitle =
+                '${DateFormat('yyyy-MM-dd | HH:mm:ss').format(donation.date)} | Status: ${donation.status}';
 
             return DonationList(
               donationTitle: donationTitle,
               donationSubtitle: donationSubtitle,
               onAddPressed: () async {
                 final Telephony telephony = Telephony.instance;
-                bool? permissionsGranted = await telephony.requestPhoneAndSmsPermissions;
+                bool? permissionsGranted =
+                    await telephony.requestPhoneAndSmsPermissions;
 
                 final SmsSendStatusListener listener = (SendStatus status) {
                   print("SMS STATUS: ${status}");
                 };
 
-                await context.read<DonationDriveProvider>().addDonationToDrive(drive!.id, donation.id);
+                await context
+                    .read<DonationDriveProvider>()
+                    .addDonationToDrive(drive!.id, donation.id);
                 drive.donationsId.add(donation.id!);
                 await NotificationHelper.sendNotification(
-                    title: "Donations", body: "One of your donations has been added to ${drive.name}", token: donor.token!);
+                    title: "Donations",
+                    body:
+                        "One of your donations has been added to ${drive.name}",
+                    token: donor.token!);
                 if (permissionsGranted ?? false) {
-                  await telephony.sendSms(to: "+63${donor.contactNumber}", message: "One of your donations has been added to ${drive.name}", statusListener: listener);
+                  await telephony.sendSms(
+                      to: "+63${donor.contactNumber}",
+                      message:
+                          "One of your donations has been added to ${drive.name}",
+                      statusListener: listener);
                 }
                 if (context.mounted) {
                   context.read<DonationProvider>().refetchDonations();
-                  context.read<DonationDriveProvider>().setViewedDonationDrive(drive);
+                  context
+                      .read<DonationDriveProvider>()
+                      .setViewedDonationDrive(drive);
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('$donationTitle added to the drive')),
+                    SnackBar(
+                        content: Text('$donationTitle added to the drive')),
                   );
                   Navigator.of(context).pop();
                 }
