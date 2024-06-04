@@ -92,7 +92,7 @@ class _AdminDonorsState extends State<AdminDonors> {
                                 if (user.userType != "donor") {
                                   return SizedBox.shrink(); // Skip if not a donor
                                 }
-                                donor = users[index].data() as Map<String, dynamic>; 
+                                Map<String, dynamic> donor = users[index].data() as Map<String, dynamic>; 
                                 donor['id'] = snapshot.data?.docs[index].id;
                                 final isEvenIndex = index % 2 == 0;
                                 final color = isEvenIndex

@@ -30,6 +30,8 @@ class _FormAddressState extends State<FormAddress> {
   final zipCodeController = TextEditingController();
   final numberController = TextEditingController();
 
+  final _formKey = GlobalKey<FormState>();
+
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +49,9 @@ class _FormAddressState extends State<FormAddress> {
             child: SingleChildScrollView(
               child: Padding(
                 padding: const EdgeInsets.all(20),
-                child: Column(
+                child: Form(
+                  key: _formKey,
+                  child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     const SizedBox(height: 5),
@@ -194,26 +198,29 @@ class _FormAddressState extends State<FormAddress> {
                     const SizedBox(height: 20),
 
                     CustomButton(
+                      
                       onTap: () {
-                        Donation temp = Donation(
-                          source: widget.donationInfo['source'],
-                          target: widget.donationInfo['target'],
-                          category: List<String>.from(widget.donationInfo['category']),
-                          mode: widget.donationInfo['mode'],
-                          weight: widget.donationInfo['weight'],
-                          photo: widget.donationInfo['photo'],
-                          date: DateTime.parse(widget.donationInfo['date']),
-                          status: 'pending',
-                          pickUp: [add1Controller.text, add2Controller.text, cityController.text, provinceController.text, zipCodeController.text, numberController.text],
-                        );
+                        if (_formKey.currentState!.validate()) {
+                          Donation temp = Donation(
+                            source: widget.donationInfo['source'],
+                            target: widget.donationInfo['target'],
+                            category: List<String>.from(widget.donationInfo['category']),
+                            mode: widget.donationInfo['mode'],
+                            weight: widget.donationInfo['weight'],
+                            photo: widget.donationInfo['photo'],
+                            date: DateTime.parse(widget.donationInfo['date']),
+                            status: 'pending',
+                            pickUp: [add1Controller.text, add2Controller.text, cityController.text, provinceController.text, zipCodeController.text, numberController.text],
+                          );
 
-                        var donationProvider = context.read<DonationProvider>();
-                        donationProvider.addDonation(temp);
+                          var donationProvider = context.read<DonationProvider>();
+                          donationProvider.addDonation(temp);
 
-                        Navigator.pushReplacement(
-                          context,
-                          MaterialPageRoute(builder: (context) => const DonationSuccess()),
-                        );
+                          Navigator.pushReplacement(
+                            context,
+                            MaterialPageRoute(builder: (context) => const DonationSuccess()),
+                          );
+                        }
                       },
                       text: "NEXT"
                     ),
@@ -222,6 +229,7 @@ class _FormAddressState extends State<FormAddress> {
                 
                   ],
                 ),
+                )
               ),
             ),
           );

@@ -71,7 +71,7 @@ class _SignUpEndPageState extends State<SignUpEndPage> {
                               ),
                               Text(
                                 textAlign: TextAlign.center,
-                                "Your account was successfully created.\nWelcome to <AppName>!",
+                                "Your account was successfully created.\nWelcome to DODO!",
                                 style: TextStyle(
                                   color: Colors
                                       .white, // Set the text color to contrast with the background color

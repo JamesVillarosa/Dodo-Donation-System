@@ -100,7 +100,7 @@ class _DonorDonateState extends State<DonorDonate> {
                     Padding(
                       padding: const EdgeInsets.fromLTRB(25, 0, 25, 0),
                       child: Text(
-                        'Donation drive description',
+                        organization["about"],
                         style: TextStyle(
                           color: Color(0xFFFFFFFF),
                           fontStyle: FontStyle.italic,

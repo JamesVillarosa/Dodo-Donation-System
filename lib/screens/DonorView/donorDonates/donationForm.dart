@@ -140,6 +140,20 @@ class _DonationFormState extends State<DonationForm> {
 
                     const SizedBox(height: 10),
 
+                    const Padding(
+                      padding: EdgeInsets.fromLTRB(0, 0, 0, 0),
+                      child: Text(
+                        'others (if cash please specify amount):',
+                        style: TextStyle(
+                          color: Color(0xFF3D3B40),
+                          fontSize: 12,
+                          fontWeight: FontWeight.normal,
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(height: 10),
+
                     Form(
                       key: _formKey,
                       child: Column(
@@ -149,7 +163,7 @@ class _DonationFormState extends State<DonationForm> {
                             validator: (value) {
                               return null; // You can add validation logic here if needed
                             },
-                            hintText: 'Specify the amount of cash you want to donate',
+                            hintText: 'Specify the amount you want to donate',
                             obscureText: false,
                           ),
                           const SizedBox(height: 20),
@@ -225,6 +239,17 @@ class _DonationFormState extends State<DonationForm> {
                             );
                             return;
                           }
+                          
+                          if (selectedItems.contains('Cash') && otherDonationController.text.isEmpty) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text('Please specify the amount you want to donate for cash'),
+                                duration: Duration(seconds: 2),
+                              ),
+                            );
+                            return;
+                          }
+
                           _formKey.currentState?.save();
                           String? donationPhoto;
                           if (_imageFile != null) {
