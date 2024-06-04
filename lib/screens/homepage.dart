@@ -68,7 +68,7 @@ class _HomePageState extends State<HomePage> {
               // Create the user object
               final AppUser user = AppUser.fromJson(Map<String, dynamic>.from(userData as Map<String, dynamic>)
               ..addAll({'id': snapshot.data!.id}));
-
+              
               if (user.userType == 'donor') {
                 return const DonorNavigationPage();
               } else if (user.userType == 'organization') {

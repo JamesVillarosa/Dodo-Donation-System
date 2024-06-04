@@ -122,10 +122,10 @@ class _LoginPageState extends State<LoginPage> {
 
           final userData = existingUser.data() as Map<String, dynamic>;
           final user = AppUser.fromJson(userData);
+          debugPrint("THIS IS THE CURRENT USER: ${user.toJson()}");
 
-          if (context.mounted) {
-            await context.read<UserAuthProvider>().linkGoogleWithEmailPassword(credential.user, user.userEmail, user.userPassword);
-          }
+          final passwordCredential = EmailAuthProvider.credential(email: user.userEmail, password: user.userPassword);
+          await FirebaseAuth.instance.currentUser!.linkWithCredential(passwordCredential);
         },
         style: ElevatedButton.styleFrom(
           // styling the button
