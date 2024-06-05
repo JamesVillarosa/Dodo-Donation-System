@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:another_telephony/telephony.dart';
 import 'package:cmsc_23_project/api/notification_api.dart';
+import 'package:cmsc_23_project/components/file_upload.dart';
 import 'package:cmsc_23_project/models/donation_drive.dart';
 import 'package:cmsc_23_project/models/organization.dart';
 import 'package:cmsc_23_project/providers/donation_drive_provider.dart';
@@ -10,6 +13,7 @@ import 'package:cmsc_23_project/models/donation_model.dart';
 import 'package:cmsc_23_project/models/user_model.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:provider/provider.dart';
 import 'donor_profile_dropoff.dart';
 import 'donor_profile_pickup.dart';
@@ -26,6 +30,41 @@ class DonationStatus extends StatefulWidget {
 }
 
 class _DonationStatusState extends State<DonationStatus> {
+  late File _file = File('/'); // Default initialization
+
+  void _updateFile(File newFile) {
+    setState(() {
+      _file = newFile;
+    });
+  }
+
+  void _triggerFileUpload() {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return Center(
+          child: AlertDialog(
+            title: const Text('Upload Photo'),
+            content: SingleChildScrollView(
+              child: FileUploadButton(
+                fileUploaded: _file,
+                setFileUploaded: _updateFile,
+              ),
+            ),
+            actions: <Widget>[
+              TextButton(
+                child: const Text('Close'),
+                onPressed: () {
+                  Navigator.of(context).pop();
+                },
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     DonationDrive? drive = context.watch<DonationDriveProvider>().donationDriveViewedByOrg;
@@ -44,7 +83,6 @@ class _DonationStatusState extends State<DonationStatus> {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(20, 20, 20, 10),
                   child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       const Padding(
                         padding: EdgeInsets.only(right: 20.0),
@@ -56,6 +94,9 @@ class _DonationStatusState extends State<DonationStatus> {
                           ),
                         ),
                       ),
+
+                      SizedBox(width: 80),
+
                       ElevatedButton(
                         onPressed: () {
                           // Show Add Donation dialog
@@ -71,6 +112,17 @@ class _DonationStatusState extends State<DonationStatus> {
                           backgroundColor: Color(0xFF23BE61),
                           foregroundColor: Colors.white,
                           padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                        ),
+                      ),
+
+                      SizedBox(width: 10),
+
+                      GestureDetector(
+                        onTap: _triggerFileUpload,  // on tap of the icon
+                        child: const Icon(
+                          Icons.upload_file,
+                          size: 35,
+                          color: Color(0xFF23BE61),
                         ),
                       ),
                     ],
