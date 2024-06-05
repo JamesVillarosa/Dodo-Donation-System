@@ -31,26 +31,29 @@ class _AdminHomeState extends State<AdminHome> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Expanded(
-                          flex: 1,
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              
-                              SizedBox(height: 20),
-                              
-                              Text(
-                                "Administrator",
-                                style: TextStyle(
-                                  color: Colors
-                                      .white, // Set the text color to contrast with the background color
-                                  fontSize: 35,
-                                  fontWeight:
-                                      FontWeight.bold, // Apply bold font weight
-                                ),
-                              ),
-                            ],
-                          )),
+                      Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          
+                          SizedBox(height: 40),
+                          
+                          Text(
+                            "Administrator",
+                            style: TextStyle(
+                              color: Colors
+                                  .white, // Set the text color to contrast with the background color
+                              fontSize: 50,
+                              fontWeight:
+                                  FontWeight.bold, // Apply bold font weight
+                            ),
+                          ),
+                      
+                           SizedBox(height: 30),
+                        ],
+                      ),
+
+                          
+
                       Expanded(
                         flex: 7,
                         child: SingleChildScrollView(
@@ -98,7 +101,7 @@ class _AdminHomeState extends State<AdminHome> {
                                 subtitle: "See all donors & donations",
                               ),
 
-                              const SizedBox(height: 20),
+                              //const SizedBox(height: 20),
                             ],
                           ),
                         ),
