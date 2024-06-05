@@ -62,16 +62,6 @@ class _DonationStatusState extends State<DonationStatus> {
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
-                              const Spacer(),
-                              const Text(
-                                'Filter',
-                                style: TextStyle(
-                                  color: Color(0xFF3D3B40),
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              const SizedBox(width: 10),
-                              const Icon(Icons.filter_list),
                             ],
                           ),
                         ),

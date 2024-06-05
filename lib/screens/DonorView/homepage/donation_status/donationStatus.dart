@@ -33,15 +33,7 @@ class _DonationStatusPageState extends State<DonationStatusPage> {
                 crossAxisAlignment: CrossAxisAlignment.start, // Align text to the start (left)
                 children: [
                   Text(
-                    'Donation',
-                    style: TextStyle(
-                      color: Color(0xFFFFFFFF),
-                      fontWeight: FontWeight.bold,
-                      fontSize: 40,
-                    ),
-                  ),
-                  Text(
-                    'Status',
+                    'Donation Status',
                     style: TextStyle(
                       color: Color(0xFFFFFFFF),
                       fontWeight: FontWeight.bold,
