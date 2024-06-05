@@ -264,6 +264,8 @@ class _DonorProfilePickUpState extends State<DonorProfilePickUp> {
                                     ),
                                   ),
                                 if (widget.donation.category[1].isNotEmpty) const SizedBox(height: 10),
+                                
+                                const SizedBox(height: 10),
 
                                 if(!(itemSet.length == 1 && itemSet.contains('Cash')))
                                   Text(
@@ -274,9 +276,8 @@ class _DonorProfilePickUpState extends State<DonorProfilePickUp> {
                                     ),
                                   ),
 
-                                if(!(itemSet.length == 1 && itemSet.contains('Cash')))
-                                  const SizedBox(height: 20),
-                                  
+                                const SizedBox(height: 30),
+                                
                                 Row(
                                   children: [
                                     const Icon(

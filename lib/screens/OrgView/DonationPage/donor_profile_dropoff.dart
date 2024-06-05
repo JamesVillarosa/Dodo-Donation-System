@@ -271,8 +271,9 @@ class _DonorProfileDropOffState extends State<DonorProfileDropOff> {
                                   color: Colors.black,
                                 ),
                               ),
-                            if(!(itemSet.length == 1 && itemSet.contains('Cash')))
-                              const SizedBox(height: 20),
+
+                            const SizedBox(height: 30),
+
                             Row(
                               children: [
                                 const Icon(
