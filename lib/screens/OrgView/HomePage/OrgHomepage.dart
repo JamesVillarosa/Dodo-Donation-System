@@ -17,6 +17,7 @@ class OrgHome extends StatefulWidget {
 
 class _OrgHomeState extends State<OrgHome> {
   late Organization organization;
+
   @override
   Widget build(BuildContext context) {
     return FutureBuilder(
@@ -112,8 +113,7 @@ class _OrgHomeState extends State<OrgHome> {
                                   const SliverGridDelegateWithFixedCrossAxisCount(
                                 crossAxisCount: 2,
                                 mainAxisSpacing: 10,
-                                crossAxisSpacing:
-                                    10, // Nilakihan ko yung size ng donation card
+                                crossAxisSpacing: 10,
                                 childAspectRatio: 0.8,
                               ),
                               itemCount: snapshot.data?.docs.length,
@@ -131,7 +131,8 @@ class _OrgHomeState extends State<OrgHome> {
                                 return DonationCard(
                                   donationDrive,
                                   onLongPress: () {
-                                    _showAddDonationDriveDialog(context);
+                                    _showAddDonationDriveDialog(
+                                        context, donationDrive);
                                   },
                                 );
                               },
@@ -149,10 +150,13 @@ class _OrgHomeState extends State<OrgHome> {
     );
   }
 
-  void _showAddDonationDriveDialog(BuildContext context) {
-    bool _isSwitched = false;
-    TextEditingController driveNameController = TextEditingController();
-    TextEditingController driveDescriptionController = TextEditingController();
+  void _showAddDonationDriveDialog(BuildContext context,
+      [DonationDrive? donationDrive]) {
+    bool _isSwitched = donationDrive?.isOpen ?? false;
+    TextEditingController driveNameController = TextEditingController(
+        text: donationDrive?.name ?? '');
+    TextEditingController driveDescriptionController = TextEditingController(
+        text: donationDrive?.description ?? '');
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -161,17 +165,16 @@ class _OrgHomeState extends State<OrgHome> {
             width: 3000,
             height: 4000,
             child: AlertDialog(
-              title: const Text(
-                "Donation Drive",
-                style: TextStyle(
+              title: Text(
+                donationDrive == null ? "New Donation Drive" : "Edit Donation Drive",
+                style: const TextStyle(
                   fontWeight: FontWeight.bold,
                 ),
               ),
               content: StatefulBuilder(
                 builder: (context, setState) {
                   return Container(
-                    constraints:
-                        const BoxConstraints(maxWidth: 300, maxHeight: 400),
+                    constraints: const BoxConstraints(maxWidth: 300, maxHeight: 400),
                     child: SingleChildScrollView(
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
@@ -219,17 +222,26 @@ class _OrgHomeState extends State<OrgHome> {
                 ),
                 ElevatedButton(
                   onPressed: () async {
-                    // Save functionality
-                    DonationDrive donationDrive = DonationDrive(
-                        organization.id!,
-                        driveNameController.text,
-                        driveDescriptionController.text,
-                        [],
-                        [],
-                        _isSwitched);
-                    await context
-                        .read<DonationDriveProvider>()
-                        .addDonationDrive(donationDrive);
+                    // Save or update functionality
+                    if (donationDrive == null) {
+                      DonationDrive newDrive = DonationDrive(
+                          organization.id!,
+                          driveNameController.text,
+                          driveDescriptionController.text,
+                          [],
+                          [],
+                          _isSwitched);
+                      await context
+                          .read<DonationDriveProvider>()
+                          .addDonationDrive(newDrive);
+                    } else {
+                      donationDrive.name = driveNameController.text;
+                      donationDrive.description = driveDescriptionController.text;
+                      donationDrive.isOpen = _isSwitched;
+                      await context
+                          .read<DonationDriveProvider>()
+                          .editDonationDrive(donationDrive);
+                    }
 
                     Navigator.of(context).pop();
                   },
@@ -273,7 +285,6 @@ class _DonationCardState extends State<DonationCard> {
           MaterialPageRoute(builder: (context) => const DonationDrivePage()),
         );
       },
-      
       child: SizedBox(
         width: 60,
         child: Card(
@@ -323,7 +334,6 @@ class _DonationCardState extends State<DonationCard> {
                       },
                       activeColor: Colors.green,
                     ),
-                   
                     IconButton(
                       onPressed: () async {
                         await context
