@@ -94,7 +94,7 @@ class _OrgHomeState extends State<OrgHome> {
                     ),
                   ),
                   Padding(
-                      padding: const EdgeInsets.fromLTRB(10, 0, 10, 0),
+                      padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
                       child: FutureBuilder(
                         future: context
                             .watch<DonationDriveProvider>()
@@ -111,9 +111,9 @@ class _OrgHomeState extends State<OrgHome> {
                               gridDelegate:
                                   const SliverGridDelegateWithFixedCrossAxisCount(
                                 crossAxisCount: 2,
-                                mainAxisSpacing: 20,
+                                mainAxisSpacing: 10,
                                 crossAxisSpacing:
-                                    20, // Nilakihan ko yung size ng donation card
+                                    10, // Nilakihan ko yung size ng donation card
                                 childAspectRatio: 0.8,
                               ),
                               itemCount: snapshot.data?.docs.length,
@@ -275,33 +275,43 @@ class _DonationCardState extends State<DonationCard> {
       },
       
       child: SizedBox(
-        width: 180,
+        width: 60,
         child: Card(
           child: Padding(
-            padding: const EdgeInsets.all(20.0),
+            padding: const EdgeInsets.all(15.0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  widget.drive.name,
-                  style: const TextStyle(
-                      fontSize: 17, fontWeight: FontWeight.bold),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(10, 0, 0, 0),
+                  child: Text(
+                    widget.drive.name,
+                    style: const TextStyle(
+                        fontSize: 20, fontWeight: FontWeight.bold),
+                  ),
                 ),
                 const SizedBox(height: 5),
-                Text(
-                  widget.drive.description,
-                  style: const TextStyle(fontSize: 12),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(10, 0, 0, 0),
+                  child: Text(
+                    widget.drive.description,
+                    style: const TextStyle(fontSize: 12),
+                  ),
                 ),
                 const SizedBox(height: 10),
-                Text(
-                  "${widget.drive.donationsId.length} donors",
-                  style: const TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xFF23BE61)),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(10, 0, 0, 0),
+                  child: Text(
+                    "${widget.drive.donationsId.length} donors",
+                    style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xFF23BE61)),
+                  ),
                 ),
                 const SizedBox(height: 5),
                 Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Switch(
                       value: widget.drive.isOpen,
@@ -313,7 +323,7 @@ class _DonationCardState extends State<DonationCard> {
                       },
                       activeColor: Colors.green,
                     ),
-                    const SizedBox(width: 20),
+                   
                     IconButton(
                       onPressed: () async {
                         await context
@@ -321,7 +331,7 @@ class _DonationCardState extends State<DonationCard> {
                             .deleteDonationDrive(widget.drive);
                       },
                       icon: const Icon(
-                        Icons.delete,
+                        Icons.delete_sweep,
                         color: Colors.red,
                       ),
                     ),
