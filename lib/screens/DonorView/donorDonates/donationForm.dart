@@ -289,7 +289,7 @@ class _DonationFormState extends State<DonationForm> {
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(
                                 content: Text('Please select at least one donation item'),
-                                duration: Duration(seconds: 2),
+                                duration: Duration(seconds: 4),
                               ),
                             );
                             return;
@@ -299,7 +299,17 @@ class _DonationFormState extends State<DonationForm> {
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(
                                 content: Text('Please specify the amount you want to donate for cash'),
-                                duration: Duration(seconds: 2),
+                                duration: Duration(seconds: 4),
+                              ),
+                            );
+                            return;
+                          }
+
+                          if(_selectedTransportService == null){
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text('Please select a transport service'),
+                                duration: Duration(seconds: 4),
                               ),
                             );
                             return;
@@ -325,6 +335,7 @@ class _DonationFormState extends State<DonationForm> {
                               selectedItems.join(','),
                               otherDonationController.text,
                             ],
+                            'mode': _selectedTransportService,
                           };
                           widget.onNext('dateTime', donationInfo);
                         }

@@ -115,11 +115,18 @@ class _DonationStatusState extends State<DonationStatus> {
                                             ? () {
                                                 var donationUpdate = context.read<DonationProvider>();
                                                 donationUpdate.updateDonation(donation.id, "cancelled");
+                                                ScaffoldMessenger.of(context).showSnackBar(
+                                                  SnackBar(
+                                                    content: Text('You cancelled your donation for ${organization.name}'),
+                                                    duration: Duration(seconds: 4),
+                                                  ),
+                                                );
                                               }
                                             : () {
                                                 ScaffoldMessenger.of(context).showSnackBar(
                                                   SnackBar(
-                                                    content: Text('Sorry, you can only cancel orders that are still pending')
+                                                    content: Text('Sorry, you can only cancel orders that are still pending'),
+                                                    duration: Duration(seconds: 4),
                                                   )
                                                 );
                                               },

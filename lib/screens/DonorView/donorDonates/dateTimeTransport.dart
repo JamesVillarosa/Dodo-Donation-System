@@ -18,7 +18,6 @@ class DateAndTime extends StatefulWidget {
 }
 
 class _DateAndTimeState extends State<DateAndTime> {
-  String? _selectedTransportService;
   DateTime? _selectedDate;
   TimeOfDay? _selectedTime;
 
@@ -43,56 +42,9 @@ class _DateAndTimeState extends State<DateAndTime> {
                   children: [
                     const SizedBox(height: 5),
 
-                    //1. pick transport service
-
-                    // const Text(
-                    //   'Transport Service:*',
-                    //   style: TextStyle(
-                    //     fontSize: 20.0,
-                    //     fontWeight: FontWeight.bold,
-                    //   ),
-                    // ),
-
-
-                    // const SizedBox(height: 5),
-
-
-                    // Padding(
-                    //   padding: const EdgeInsets.fromLTRB(15, 0, 15, 0),
-                    //   child: DropdownButtonFormField(
-                    //     value: _selectedTransportService,
-                    //     items: <String>['Pick-up', 'Drop-off']
-                    //         .map<DropdownMenuItem<String>>((String value) {
-                    //       return DropdownMenuItem<String>(
-                    //         value: value,
-                    //         child: Text(value),
-                    //       );
-                    //     }).toList(),
-                    //     onChanged: (String? newValue) {
-                    //       setState(() {
-                    //         _selectedTransportService = newValue;
-                    //       });
-                    //     },
-                    //     decoration: InputDecoration(
-                    //       contentPadding:
-                    //           const EdgeInsets.symmetric(vertical: 5.0, horizontal: 10.0),
-                    //       enabledBorder: OutlineInputBorder(
-                    //         borderSide: const BorderSide(color: Color(0xFF23BE61)),
-                    //         borderRadius: BorderRadius.circular(10.0),
-                    //       ),
-                    //       focusedBorder: const OutlineInputBorder(
-                    //         borderSide: BorderSide(color: Color(0xFF23BE61)),
-                    //       ),
-                    //       fillColor: const Color(0xFFFFFFFF),
-                    //       filled: true,
-                    //     ),
-                    //   ),
-                    // ),
-
                     const SizedBox(height: 10),
 
-
-                    //2. pick date and time
+                    //1. pick date and time
 
                     const Text(
                       'Date and Time*',
@@ -174,7 +126,7 @@ class _DateAndTimeState extends State<DateAndTime> {
 
                     CustomButton(
                       onTap: () async {
-                        if (_selectedDate != null && _selectedTime != null && _selectedTransportService != null) {
+                        if (_selectedDate != null && _selectedTime != null) {
                           DateTime combinedDateTime = DateTime(
                             _selectedDate!.year,
                             _selectedDate!.month,
@@ -187,9 +139,8 @@ class _DateAndTimeState extends State<DateAndTime> {
                           Map<String, dynamic> updatedDonationInfo = {
                             ...widget.donationInfo,
                             'date': iso8601DateTime,
-                            'mode': _selectedTransportService,
                           };
-                          if (_selectedTransportService == 'Pick-up') {
+                          if (updatedDonationInfo['mode'] == 'Pick-up') {
                             widget.onNext('pickUp', updatedDonationInfo);
                           } else {
                             Donation temp = Donation(
@@ -214,7 +165,7 @@ class _DateAndTimeState extends State<DateAndTime> {
                           }
                         } else {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text('Please select a date, time, and transport service.')),
+                            const SnackBar(content: Text('Please select a date, and time')),
                           );
                         }
                       },
