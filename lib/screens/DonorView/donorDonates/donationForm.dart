@@ -24,6 +24,7 @@ class _DonationFormState extends State<DonationForm> {
   final Set<String> selectedItems = {};
   final List<String> donationInfo = [];
   File? _imageFile;
+  String? _selectedTransportService;
 
   final _formKey = GlobalKey<FormState>();
   final otherDonationController = TextEditingController();
@@ -233,6 +234,53 @@ class _DonationFormState extends State<DonationForm> {
                         ),
                       ),
                     ),
+
+                    const SizedBox(height: 20),
+
+                    const Text(
+                      'Transport Service:*',
+                      style: TextStyle(
+                        fontSize: 20.0,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+
+
+                    const SizedBox(height: 5),
+
+
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(15, 0, 15, 0),
+                      child: DropdownButtonFormField(
+                        value: _selectedTransportService,
+                        items: <String>['Pick-up', 'Drop-off']
+                            .map<DropdownMenuItem<String>>((String value) {
+                          return DropdownMenuItem<String>(
+                            value: value,
+                            child: Text(value),
+                          );
+                        }).toList(),
+                        onChanged: (String? newValue) {
+                          setState(() {
+                            _selectedTransportService = newValue;
+                          });
+                        },
+                        decoration: InputDecoration(
+                          contentPadding:
+                              const EdgeInsets.symmetric(vertical: 5.0, horizontal: 10.0),
+                          enabledBorder: OutlineInputBorder(
+                            borderSide: const BorderSide(color: Color(0xFF23BE61)),
+                            borderRadius: BorderRadius.circular(10.0),
+                          ),
+                          focusedBorder: const OutlineInputBorder(
+                            borderSide: BorderSide(color: Color(0xFF23BE61)),
+                          ),
+                          fillColor: const Color(0xFFFFFFFF),
+                          filled: true,
+                        ),
+                      ),
+                    ),
+
                     const SizedBox(height: 20),
                     CustomButton(
                       onTap: () async {
@@ -283,7 +331,7 @@ class _DonationFormState extends State<DonationForm> {
                       },
                       text: 'NEXT',
                     ),
-                    const SizedBox(height: 200),
+                    //const SizedBox(height: 200),
                   ],
                 ),
               ),

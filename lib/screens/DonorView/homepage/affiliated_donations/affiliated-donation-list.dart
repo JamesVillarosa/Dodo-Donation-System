@@ -68,16 +68,8 @@ class _AffiliatedDriveState extends State<AffiliatedDrive> {
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
-                              SizedBox(width: 90),
-                              Text(
-                                'Filter',
-                                style: TextStyle(
-                                  color: Color(0xFF3D3B40),
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              SizedBox(width: 10),
-                              Icon(Icons.filter_list),
+
+                              const SizedBox(height: 20)
                             ],
                           ),
                         ),
@@ -118,7 +110,7 @@ class _AffiliatedDriveState extends State<AffiliatedDrive> {
                             ),
                           ),
                         ),
-                        const SizedBox(height: 300),
+                        //const SizedBox(height: 400),
                       ],
                     ),
                   ),

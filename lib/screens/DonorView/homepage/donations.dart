@@ -64,20 +64,13 @@ class _DonationState extends State<Donation> {
                           Text(
                             'Organizations',
                             style: TextStyle(
-                              fontSize: 25.0,
+                              fontSize: 30.0,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
-                          SizedBox(width: 90),
-                          Text(
-                            'Filter',
-                            style: TextStyle(
-                              color: Color(0xFF3D3B40),
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          SizedBox(width: 10),
-                          Icon(Icons.filter_list),
+                      
+                          SizedBox(height: 20),
+                
                         ],
                       ),
                     ),

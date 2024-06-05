@@ -57,7 +57,7 @@ class _DonationStatusPageState extends State<DonationStatusPage> {
 
             // Call for donation drive list
             SizedBox(
-              height: MediaQuery.of(context).size.height - 300, // Adjust the height as needed
+              height: MediaQuery.of(context).size.height - 200, // Adjust the height as needed
               child: const DonationStatus(),
             ),
           ],

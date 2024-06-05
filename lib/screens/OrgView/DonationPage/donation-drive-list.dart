@@ -50,6 +50,7 @@ class _DonationStatusState extends State<DonationStatus> {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(20, 20, 20, 10),
                   child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       const Padding(
                         padding: EdgeInsets.only(right: 20.0),
@@ -61,69 +62,75 @@ class _DonationStatusState extends State<DonationStatus> {
                           ),
                         ),
                       ),
-                      SizedBox(width: 80),
-                      ElevatedButton(
-                        onPressed: () {
-                          // Show Add Donation dialog
-                          showDialog(
-                            context: context,
-                            builder: (BuildContext context) {
-                              return AddDonationDialog(drive: drive);
+
+                      Row(
+                        children: [
+                          ElevatedButton(
+                            onPressed: () {
+                              // Show Add Donation dialog
+                              showDialog(
+                                context: context,
+                                builder: (BuildContext context) {
+                                  return AddDonationDialog(drive: drive);
+                                },
+                              );
                             },
-                          );
-                        },
-                        child: const Text('Add Donation'),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Color(0xFF23BE61),
-                          foregroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-                        ),
-                      ),
-                      SizedBox(width: 10),
-                      GestureDetector(
-                        onTap: () async {
-                          final List<XFile> files = await ImagePicker().pickMultiImage(imageQuality: 50);
+                            child: const Text('Add Donation'),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Color(0xFF23BE61),
+                              foregroundColor: Colors.white,
+                              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                            ),
+                          ),
 
-                          if (context.mounted) {
-                            showDialog(
-                              context: context,
-                              builder: (context) {
-                                return AlertDialog(
-                                  title: const Text('Adding photos to drive',  style: TextStyle(
-                                    fontSize: 20.0, 
-                                  ),),
-                                  content: Container(
-                                    height: 50, 
-                                    width: 50,  
-                                    child: const Center(
-                                      child: CircularProgressIndicator(),
-                                    ),
-                                  ),
+                          SizedBox(width: 10),
+
+                          GestureDetector(
+                            onTap: () async {
+                              final List<XFile> files = await ImagePicker().pickMultiImage(imageQuality: 50);
+
+                              if (context.mounted) {
+                                showDialog(
+                                  context: context,
+                                  builder: (context) {
+                                    return AlertDialog(
+                                      title: const Text('Adding photos to drive',  style: TextStyle(
+                                        fontSize: 20.0, 
+                                      ),),
+                                      content: Container(
+                                        height: 50, 
+                                        width: 50,  
+                                        child: const Center(
+                                          child: CircularProgressIndicator(),
+                                        ),
+                                      ),
+                                    );
+                                  },
                                 );
-                              },
-                            );
-                          }
-
-
-                          for (int i = 0; i < files.length; i++) {
-                            if (context.mounted) {
-                              String? imageUrl = await context.read<StorageProvider>().addDonationDriveImage(File(files[i].path));
-                              if (imageUrl != null) {
-                                drive!.photos.add(imageUrl);
                               }
-                              await context.read<DonationDriveProvider>().editDonationDrive(drive!);
-                            }
-                          }
 
-                          if (context.mounted) {
-                            Navigator.pop(context);
-                          }
-                        }, // on tap of the icon
-                        child: const Icon(
-                          Icons.upload_file,
-                          size: 35,
-                          color: Color(0xFF23BE61),
-                        ),
+
+                              for (int i = 0; i < files.length; i++) {
+                                if (context.mounted) {
+                                  String? imageUrl = await context.read<StorageProvider>().addDonationDriveImage(File(files[i].path));
+                                  if (imageUrl != null) {
+                                    drive!.photos.add(imageUrl);
+                                  }
+                                  await context.read<DonationDriveProvider>().editDonationDrive(drive!);
+                                }
+                              }
+
+                              if (context.mounted) {
+                                Navigator.pop(context);
+                              }
+                            }, // on tap of the icon
+                            child: const Icon(
+                              Icons.upload_file,
+                              size: 35,
+                              color: Color(0xFF23BE61),
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),

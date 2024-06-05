@@ -225,7 +225,7 @@ class _FormAddressState extends State<FormAddress> {
                       text: "NEXT"
                     ),
                     
-                    const SizedBox(height: 200),
+                    //const SizedBox(height: 200),
                 
                   ],
                 ),
