@@ -1,61 +1,72 @@
-import 'package:cmsc_23_project/providers/user_auth_provider.dart';
-import 'package:flutter/material.dart';
-import 'package:firebase_core/firebase_core.dart';
-import 'package:provider/provider.dart';
-import 'firebase_options.dart';
+  import 'package:cmsc_23_project/api/notification_api.dart';
+  import 'package:cmsc_23_project/providers/donation_drive_provider.dart';
+  import 'package:cmsc_23_project/providers/organization_provider.dart';
+  import 'package:cmsc_23_project/providers/storage_provider.dart';
+  import 'package:cmsc_23_project/providers/user_auth_provider.dart';
+  import 'package:cmsc_23_project/providers/user_provider.dart';
+  import 'package:cmsc_23_project/providers/donation_provider.dart';
+  import 'package:firebase_auth/firebase_auth.dart';
+  import 'package:firebase_messaging/firebase_messaging.dart';
+  import 'package:flutter/material.dart';
+  import 'package:firebase_core/firebase_core.dart';
+  import 'package:provider/provider.dart';
+  import 'firebase_options.dart';
 
-void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
-  runApp(
-    MultiProvider(
-      providers: [
-        ChangeNotifierProvider(create: (context) => UserAuthProvider()),
-      ],
-      child: const MainApp(),
-    ),
-  );
-}
+  import '../screens/login.dart';
+  import '../screens/homepage.dart';
 
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
+  import 'package:cmsc_23_project/components/notifications.dart';
 
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      home: Scaffold(
-        body: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              ElevatedButton(
-                onPressed: () async {
-                    if (context.mounted) {
-                      await context.read<UserAuthProvider>().signInWithGoogle();
-                      //check if user exists in db and has a password.
+  void main() async {
+    WidgetsFlutterBinding.ensureInitialized();
+    
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
 
-                      //get user details from db
+    await NotificationHelper.setupNotification();
+    await NotificationService.initializedNotification();
 
-                      //link google and email password sign in
-                      //await context.read<AuthProvider>().linkGoogleWithEmailPassword(credential?.user, email, password);
-                    }
-                },
-                child: const Text('Sign in with google'),
-              ),
-              ElevatedButton(
-                onPressed: () async {
-                  if (context.mounted) {
-                    await context.read<UserAuthProvider>().signOut();
-                  }
-                },
-                child: const Text('Sign out'),
-              ),
-            ],
-          ),
-        ),
+
+    runApp(
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider(create: (context) => UserAuthProvider()),
+          ChangeNotifierProvider(create: (context) => OrganizationProvider()),
+          ChangeNotifierProvider(create: (context) => DonationDriveProvider()),
+          ChangeNotifierProvider(create: (context) => StorageProvider()),
+          ChangeNotifierProvider(create: (context) => UserProvider()),
+          ChangeNotifierProvider(create: (context) => DonationProvider()),
+        ],
+        child: const MainApp(),
       ),
     );
   }
-}
+  
+  requestNotificationPermission() {
+  }
+
+  class MainApp extends StatelessWidget {
+    const MainApp({super.key});
+
+    @override
+    Widget build(BuildContext context) {
+      NotificationService.configureFirebaseMessaging(context);
+      //context.read<UserAuthProvider>().signOut();
+      return MaterialApp(
+        title: 'Project',
+        initialRoute: '/',
+        theme: ThemeData(
+          colorScheme: ColorScheme.fromSeed(
+            // brightness: MediaQuery.platformBrightnessOf(context),
+            seedColor: const Color(0xFF23BE61),
+          ),
+          primaryColor: const Color(0xFF23BE61),
+        ),
+        routes: {
+          '/': (context) => const HomePage(),
+          '/login': (context) => const LoginPage(),
+        },
+      );
+    }
+  }

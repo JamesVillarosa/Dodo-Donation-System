@@ -1,0 +1,62 @@
+import 'dart:convert';
+
+class Donation {
+  String? id;
+  String source;
+  String target;
+  List<String> category;
+  String mode;
+  num? weight;
+  String? photo;
+  DateTime date;
+  String status;
+  List<String> pickUp;
+
+  Donation({
+    this.id,
+    required this.source,
+    required this.target,
+    required this.category,
+    required this.mode,
+    this.weight,
+    this.photo,
+    required this.date,
+    required this.status,
+    required this.pickUp,
+  });
+
+  factory Donation.fromJson(Map<String, dynamic> json) {
+    return Donation(
+      id: json['id'],
+      source: json['source'],
+      target: json['target'],
+      category: List<String>.from(json['category']),
+      mode: json['mode'],
+      weight: json['weight'],
+      photo: json['photo'],
+      date: DateTime.parse(json['date']),
+      status: json['status'],
+      pickUp: List<String>.from(json['pickUp'])
+    );
+  }
+
+  static List<Donation> fromJsonArray(String jsonData) {
+    final Iterable<dynamic> data = jsonDecode(jsonData);
+    return data.map<Donation>((dynamic d) => Donation.fromJson(d)).toList();
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'source': source,
+      'target': target,
+      'category': category,
+      'mode': mode,
+      'weight': weight,
+      'photo': photo,
+      'date': date.toIso8601String(),
+      'status': status,
+      'pickUp': pickUp
+    };
+  }
+}

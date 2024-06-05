@@ -64,6 +64,7 @@ class DefaultFirebaseOptions {
     messagingSenderId: '953564522138',
     projectId: 'cmsc-23-project-2c90c',
     storageBucket: 'cmsc-23-project-2c90c.appspot.com',
+    androidClientId: '953564522138-0vfbsjme7sppep1c860631ra2f0s598d.apps.googleusercontent.com',
     iosClientId: '953564522138-mm8bvdkvnnkt5u7a6ea12pdhgmk7m6s1.apps.googleusercontent.com',
     iosBundleId: 'com.example.cmsc23Project',
   );
@@ -74,6 +75,7 @@ class DefaultFirebaseOptions {
     messagingSenderId: '953564522138',
     projectId: 'cmsc-23-project-2c90c',
     storageBucket: 'cmsc-23-project-2c90c.appspot.com',
+    androidClientId: '953564522138-0vfbsjme7sppep1c860631ra2f0s598d.apps.googleusercontent.com',
     iosClientId: '953564522138-mm8bvdkvnnkt5u7a6ea12pdhgmk7m6s1.apps.googleusercontent.com',
     iosBundleId: 'com.example.cmsc23Project',
   );
