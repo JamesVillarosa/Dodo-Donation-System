@@ -20,7 +20,7 @@ class _FileUploadButtonState extends State<FileUploadButton> {
   Future<void> _pickFile() async {
     try {
       final pickedFile =
-          await ImagePicker().pickImage(source: ImageSource.gallery);
+          await ImagePicker().pickImage(source: ImageSource.gallery, imageQuality: 50);
 
       setState(() {
         if (pickedFile != null) {

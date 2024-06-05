@@ -82,7 +82,7 @@ class _DonationStatusState extends State<DonationStatus> {
                       SizedBox(width: 10),
                       GestureDetector(
                         onTap: () async {
-                          final List<XFile> files = await ImagePicker().pickMultiImage();
+                          final List<XFile> files = await ImagePicker().pickMultiImage(imageQuality: 50);
 
                           if (context.mounted) {
                             showDialog(
