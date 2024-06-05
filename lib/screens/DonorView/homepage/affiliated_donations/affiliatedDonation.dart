@@ -22,7 +22,10 @@ class _AfflliatedDonationState extends State<AfflliatedDonation> {
           children: [
             const SizedBox(height: 100),
 
-            const BackArrow(pageToNavigate: DonorNavigationPage()),
+            const Padding(
+             padding: EdgeInsets.fromLTRB(10, 0, 20, 0),
+              child: BackArrow(pageToNavigate: DonorNavigationPage()),
+            ),
 
              const SizedBox(height: 30),
       

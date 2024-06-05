@@ -184,8 +184,11 @@ class _DonationStatusState extends State<DonationStatus> {
                             ),
                     ),
                   ),
-                )
+                ),
+                const SizedBox(height: 200),
               ],
+
+              
             ),
           );
         },
