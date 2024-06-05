@@ -103,16 +103,21 @@ class _DonorProfileDropOffState extends State<DonorProfileDropOff> {
               child: Text('Cancel'),
             ),
             ElevatedButton(
-              onPressed: () {
+              onPressed: () async {
                 // Save logic here
                 // Update status
-                context.read<DonationProvider>().updateDonation(widget.donation.id, widget.donation.status);
-                Navigator.pop(context); // Close the dialog
+                await context.read<DonationProvider>().updateDonation(widget.donation.id, widget.donation.status);
+                if (context.mounted) {
+                  Navigator.pop(context); // Close the dialog
+                }
                 // Additional logic to reflect the updated status if needed
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text('Status updated to ${widget.donation.status}')),
-                );
+                if (context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text('Status updated to ${widget.donation.status}')),
+                  );
+                }
                 print(widget.currentPage);
+                setState(() {});
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.green,
@@ -130,8 +135,6 @@ class _DonorProfileDropOffState extends State<DonorProfileDropOff> {
     );
   }
 
-
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -143,17 +146,16 @@ class _DonorProfileDropOffState extends State<DonorProfileDropOff> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                if(widget.currentPage == "donationDrive")
+                if (widget.currentPage == "donationDrive")
                   Align(
                     alignment: Alignment.topLeft,
                     child: BackArrow(pageToNavigate: DonationDrivePage()),
                   ),
-                if(widget.currentPage != "donationDrive")
+                if (widget.currentPage != "donationDrive")
                   Align(
                     alignment: Alignment.topLeft,
                     child: BackArrow(pageToNavigate: OrgNavigationpage(pageIndex: 1)),
                   ),
-                
                 Padding(
                   padding: const EdgeInsets.only(top: 200.0, right: 15.0),
                   child: ElevatedButton(
@@ -249,8 +251,7 @@ class _DonorProfileDropOffState extends State<DonorProfileDropOff> {
                                   color: Colors.black,
                                 ),
                               ),
-                            if (widget.donation.category[1].isNotEmpty)
-                              const SizedBox(height: 10),
+                            if (widget.donation.category[1].isNotEmpty) const SizedBox(height: 10),
                             // const Text(
                             //   'Food Donated: 5 kg',
                             //   style: TextStyle(
@@ -288,8 +289,8 @@ class _DonorProfileDropOffState extends State<DonorProfileDropOff> {
                             const SizedBox(height: 10),
                             Align(
                               alignment: Alignment.bottomRight,
-                              child: const Text(
-                                'Status: Pending',
+                              child: Text(
+                                'Status: ${widget.donation.status}',
                                 style: TextStyle(
                                   fontSize: 15.0,
                                   color: Colors.black,

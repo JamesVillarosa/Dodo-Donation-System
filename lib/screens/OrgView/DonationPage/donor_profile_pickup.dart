@@ -104,15 +104,20 @@ class _DonorProfilePickUpState extends State<DonorProfilePickUp> {
               child: const Text('Cancel'),
             ),
             ElevatedButton(
-              onPressed: () {
+              onPressed: () async {
                 // Save logic here
                 // Update status
-                context.read<DonationProvider>().updateDonation(widget.donation.id, widget.donation.status);
-                Navigator.pop(context); // Close the dialog
+                await context.read<DonationProvider>().updateDonation(widget.donation.id, widget.donation.status);
+                if (context.mounted) {
+                  Navigator.pop(context); // Close the dialog
+                }
                 // Additional logic to reflect the updated status if needed
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text('Status updated to ${widget.donation.status}')),
-                );
+                if (context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text('Status updated to ${widget.donation.status}')),
+                  );
+                }
+                setState(() {});
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.green,
@@ -141,12 +146,12 @@ class _DonorProfilePickUpState extends State<DonorProfilePickUp> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                if(widget.currentPage == "donationDrive")
+                if (widget.currentPage == "donationDrive")
                   Align(
                     alignment: Alignment.topLeft,
                     child: BackArrow(pageToNavigate: DonationDrivePage()),
                   ),
-                if(widget.currentPage != "donationDrive")
+                if (widget.currentPage != "donationDrive")
                   Align(
                     alignment: Alignment.topLeft,
                     child: BackArrow(pageToNavigate: OrgNavigationpage(pageIndex: 1)),
@@ -250,8 +255,7 @@ class _DonorProfilePickUpState extends State<DonorProfilePickUp> {
                                       color: Colors.black,
                                     ),
                                   ),
-                                if (widget.donation.category[1].isNotEmpty)
-                                  const SizedBox(height: 10),
+                                if (widget.donation.category[1].isNotEmpty) const SizedBox(height: 10),
                                 // const Text(
                                 //   'Food Donated: 5 kg',
                                 //   style: TextStyle(
@@ -289,8 +293,8 @@ class _DonorProfilePickUpState extends State<DonorProfilePickUp> {
                                 const SizedBox(height: 10),
                                 Align(
                                   alignment: Alignment.bottomRight,
-                                  child: const Text(
-                                    'Status: Pending',
+                                  child: Text(
+                                    'Status: ${widget.donation.status}',
                                     style: TextStyle(
                                       fontSize: 15.0,
                                       color: Colors.black,
