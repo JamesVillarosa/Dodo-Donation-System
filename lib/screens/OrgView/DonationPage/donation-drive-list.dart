@@ -88,15 +88,22 @@ class _DonationStatusState extends State<DonationStatus> {
                             showDialog(
                               context: context,
                               builder: (context) {
-                                return const AlertDialog(
-                                  title: Text('Adding photos to donation drive'),
-                                  content: Center(
-                                    child: CircularProgressIndicator(),
+                                return AlertDialog(
+                                  title: const Text('Adding photos to drive',  style: TextStyle(
+                                    fontSize: 20.0, 
+                                  ),),
+                                  content: Container(
+                                    height: 50, 
+                                    width: 50,  
+                                    child: const Center(
+                                      child: CircularProgressIndicator(),
+                                    ),
                                   ),
                                 );
                               },
                             );
                           }
+
 
                           for (int i = 0; i < files.length; i++) {
                             if (context.mounted) {

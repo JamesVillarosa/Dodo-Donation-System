@@ -1,5 +1,6 @@
 import 'package:cmsc_23_project/components/back_arrow.dart';
 import 'package:cmsc_23_project/screens/DonorView/homepage/affiliated_donations/affiliated-donation-list.dart';
+import 'package:cmsc_23_project/screens/DonorView/homepage/affiliated_donations/affiliatedDonation.dart';
 import 'package:flutter/material.dart';
 
 class DonationDriveDetails extends StatefulWidget {
@@ -25,7 +26,7 @@ class DonationDriveDetailsState extends State<DonationDriveDetails> {
             const SizedBox(height: 100),
             const Padding(
               padding: EdgeInsets.fromLTRB(25, 0, 20, 0),
-              child: BackArrow(pageToNavigate: AffiliatedDrive()),
+              child: BackArrow(pageToNavigate: AfflliatedDonation()),
             ),
             const SizedBox(height: 30),
             const Padding(
@@ -85,7 +86,7 @@ class DonationDriveDetailsState extends State<DonationDriveDetails> {
                         );
                       },
                     ),
-                    const SizedBox(height: 300),
+                    const SizedBox(height: 500),
                   ],
                 ),
               ),
