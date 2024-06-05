@@ -380,7 +380,7 @@ class AddDonationDialog extends StatelessWidget {
                     title: "Donations", body: "One of your donations has been added to ${drive.name}", token: donor.token!);
                 if (permissionsGranted ?? false) {
                   await telephony.sendSms(
-                      to: "+63${donor.contactNumber}", message: "One of your donations has been added to ${drive.name}", statusListener: listener);
+                      to: donor.contactNumber, message: "One of your donations has been added to ${drive.name}", statusListener: listener);
                 }
                 if (context.mounted) {
                   context.read<DonationProvider>().refetchDonations();
