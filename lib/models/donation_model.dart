@@ -6,7 +6,7 @@ class Donation {
   String target;
   List<String> category;
   String mode;
-  num weight;
+  num? weight;
   String? photo;
   DateTime date;
   String status;
@@ -18,7 +18,7 @@ class Donation {
     required this.target,
     required this.category,
     required this.mode,
-    required this.weight,
+    this.weight,
     this.photo,
     required this.date,
     required this.status,

@@ -20,6 +20,14 @@ class DonorProfilePickUp extends StatefulWidget {
 }
 
 class _DonorProfilePickUpState extends State<DonorProfilePickUp> {
+  late Set<String> itemSet;
+
+  @override
+  void initState() {
+    super.initState();
+    itemSet = widget.donation.category[0].split(',').toSet();
+  }
+
   // Function to show the status change dialog
   void _showStatusChangeDialog() {
     showDialog(
@@ -256,22 +264,19 @@ class _DonorProfilePickUpState extends State<DonorProfilePickUp> {
                                     ),
                                   ),
                                 if (widget.donation.category[1].isNotEmpty) const SizedBox(height: 10),
-                                // const Text(
-                                //   'Food Donated: 5 kg',
-                                //   style: TextStyle(
-                                //     fontSize: 15.0,
-                                //     color: Colors.black,
-                                //   ),
-                                // ),
-                                const SizedBox(height: 10),
-                                Text(
-                                  'Total donation weight: ${widget.donation.weight}kg',
-                                  style: TextStyle(
-                                    fontSize: 15.0,
-                                    color: Colors.black,
+
+                                if(!(itemSet.length == 1 && itemSet.contains('Cash')))
+                                  Text(
+                                    'Total donation weight: ${widget.donation.weight}kg', // Di ako sure if eto yung tamang word para dito
+                                    style: TextStyle(
+                                      fontSize: 15.0,
+                                      color: Colors.black,
+                                    ),
                                   ),
-                                ),
-                                const SizedBox(height: 20),
+
+                                if(!(itemSet.length == 1 && itemSet.contains('Cash')))
+                                  const SizedBox(height: 20),
+                                  
                                 Row(
                                   children: [
                                     const Icon(

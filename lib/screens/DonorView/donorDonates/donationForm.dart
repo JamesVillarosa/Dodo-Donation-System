@@ -162,7 +162,7 @@ class _DonationFormState extends State<DonationForm> {
                           CustomFormField(
                             controller: otherDonationController,
                             validator: (value) {
-                              return null; // You can add validation logic here if needed
+                              return null;
                             },
                             hintText: 'Specify the amount you want to donate',
                             obscureText: false,
@@ -180,10 +180,16 @@ class _DonationFormState extends State<DonationForm> {
                               Expanded(
                                 child: CustomFormField(
                                   controller: weightController,
+                                  
                                   validator: (value) {
+                                    if(selectedItems.length == 1 && selectedItems.contains('Cash')){
+                                      return null;
+                                    }
+
                                     if (value == null || value.isEmpty) {
                                       return 'Please enter the total weight of your donation';
                                     }
+                                    
                                     return null;
                                   },
                                   hintText: 'Enter weight in kg/lbs',
@@ -261,7 +267,11 @@ class _DonationFormState extends State<DonationForm> {
                           Map<String, dynamic> donationInfo = {
                             'target': widget.orgID,
                             'source': widget.userID,
-                            'weight': int.tryParse(weightController.text),
+                            'weight': selectedItems.length == 1 && selectedItems.contains('Cash')
+                                ? null
+                                : weightController.text.isEmpty
+                                    ? null
+                                    : int.tryParse(weightController.text),
                             'photo': donationPhoto,
                             'category': [
                               selectedItems.join(','),
