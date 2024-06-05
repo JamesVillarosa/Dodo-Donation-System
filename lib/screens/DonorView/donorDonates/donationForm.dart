@@ -32,7 +32,8 @@ class _DonationFormState extends State<DonationForm> {
   Future<void> _uploadImage() async {
     final picker = ImagePicker();
     final pickedFile = await picker.pickImage(
-      source: ImageSource.camera, // You can change this to ImageSource.camera to use the device camera
+      source: ImageSource.camera,
+      imageQuality: 50 // You can change this to ImageSource.camera to use the device camera
     );
 
     if (pickedFile != null) {
