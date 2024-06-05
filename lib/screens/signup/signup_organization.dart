@@ -31,6 +31,7 @@ class _SignupOrganizationPageState extends State<SignupOrganizationPage> {
   int _currentStep = 1;
 
   final TextEditingController _orgNameController = TextEditingController();
+  final TextEditingController _aboutController = TextEditingController();
   final TextEditingController _contactController = TextEditingController();
   final TextEditingController _firstAddressController = TextEditingController();
   final TextEditingController _secondAddressController =
@@ -120,6 +121,18 @@ class _SignupOrganizationPageState extends State<SignupOrganizationPage> {
       fileUploaded: _file,
       setFileUploaded: _updateFile,
     );
+
+    final about = CustomTextFormField(
+        key: const Key("about"),
+        controller: _aboutController,
+        validator: (value) {
+          if (value == null || value.isEmpty) {
+            return 'Please enter your organization\'s description';
+          }
+          return null;
+        },
+        labelText: "about",
+        hintText: "About");
 
     final contact = CustomTextFormField(
         key: const Key("contactField"),
@@ -270,7 +283,7 @@ class _SignupOrganizationPageState extends State<SignupOrganizationPage> {
                 proofOfLegitimacy,
                 false,
                 [],
-                '',
+                _aboutController.text,
                 false);
             await context.read<OrganizationProvider>().addOrganization(org);
           }
@@ -374,6 +387,7 @@ class _SignupOrganizationPageState extends State<SignupOrganizationPage> {
                               if (_currentStep == 1) ...[
                                 organizationInfoHeader,
                                 orgName,
+                                about,
                                 contact,
                                 legitimacyProof,
                               ],
