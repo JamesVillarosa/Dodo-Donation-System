@@ -74,21 +74,13 @@ class _DonationDrivePageState extends State<DonationDrivePage> {
               ),
             ),
 
-            const SizedBox(height: 30),
+            const SizedBox(height: 25),
       
             Padding(
-              padding: const EdgeInsets.fromLTRB(35, 0, 35, 0),
+              padding: const EdgeInsets.fromLTRB(35, 0, 25, 0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'Donation Drive',
-                    style: TextStyle(
-                      color: Color(0xFFFFFFFF),
-                      fontWeight: FontWeight.bold,
-                      fontSize: 40,
-                    ),
-                  ),
                   Text(
                     drive?.name ?? "Name",
                     style: const TextStyle(
