@@ -133,7 +133,7 @@ class _DateAndTimeState extends State<DateAndTime> {
                       },
                       calendarStyle: const CalendarStyle(
                         todayDecoration: BoxDecoration(
-                          color: Color(0xFF44CD7B),
+                          color: Color(0xFFB4B4B8),
                           shape: BoxShape.circle,
                         ),
                         selectedDecoration: BoxDecoration(
