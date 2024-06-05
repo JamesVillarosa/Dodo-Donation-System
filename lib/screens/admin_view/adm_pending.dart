@@ -89,86 +89,89 @@ class _AdminPendingState extends State<AdminPending> {
                                 );
                               } else {
                                 final docs = snapshot.data!.docs;
-                                return ListView.builder(
-                                  itemCount: docs.length,
-                                  itemBuilder:
-                                      (BuildContext context, int index) {
-                                    final orgData = docs[index].data()
-                                        as Map<String, dynamic>;
-                                    final organization = Organization.fromMap(
-                                        {...orgData, 'id': docs[index].id});
-                                    final isEvenIndex = index % 2 ==
-                                        0; // Check if index is even
-                                    final color = isEvenIndex
-                                        ? const Color(0xFF23BE61)
-                                        : const Color.fromARGB(
-                                            255, 50, 191, 106);
-
-                                    return Card(
-                                      color: color,
-                                      elevation: 1,
-                                      margin: const EdgeInsets.symmetric(
-                                          vertical: 6),
-                                      child: ListTile(
-                                        iconColor: const Color.fromARGB(
-                                            255, 100, 231, 152),
-                                        leading: const Icon(
-                                          Icons.group_rounded,
-                                          color: Colors.white,
-                                          size: 50,
+                                if(docs.isEmpty){
+                                  return const Center(
+                                    child: Column(
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      children: [
+                                        Icon(
+                                          Icons.celebration_rounded,
+                                          size: 60,
+                                          color: Color(0xFF23BE61),
                                         ),
-                                        title: Text(
-                                          organization.name,
-                                          style: const TextStyle(
-                                            color: Color(0xFFFFFFFF),
-                                            fontSize: 21,
-                                            fontWeight: FontWeight.w600,
+                                        Text(
+                                          textAlign: TextAlign.center,
+                                          "HOORAY!",
+                                          style: TextStyle(
+                                            color: Color(0xFF23BE61),
+                                            fontSize: 30,
+                                            fontWeight: FontWeight.bold,
                                           ),
                                         ),
-                                        onTap: () async {
-                                          Navigator.of(context).push(
-                                            MaterialPageRoute(
-                                              builder: (context) =>
-                                                  PendingOrganization(
-                                                      pendingOrg: organization),
+                                        Text(
+                                          textAlign: TextAlign.center,
+                                          "There are currently no pending requests.",
+                                          style: TextStyle(
+                                            color: Color(0xFF252525),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  );
+                                } else {
+                                  return ListView.builder(
+                                    itemCount: docs.length,
+                                    itemBuilder:
+                                        (BuildContext context, int index) {
+                                      final orgData = docs[index].data()
+                                          as Map<String, dynamic>;
+                                      final organization = Organization.fromMap(
+                                          {...orgData, 'id': docs[index].id});
+                                      final isEvenIndex = index % 2 ==
+                                          0; // Check if index is even
+                                      final color = isEvenIndex
+                                          ? const Color(0xFF23BE61)
+                                          : const Color.fromARGB(
+                                              255, 50, 191, 106);
+
+                                      return Card(
+                                        color: color,
+                                        elevation: 1,
+                                        margin: const EdgeInsets.symmetric(
+                                            vertical: 6),
+                                        child: ListTile(
+                                          iconColor: const Color.fromARGB(
+                                              255, 100, 231, 152),
+                                          leading: const Icon(
+                                            Icons.group_rounded,
+                                            color: Colors.white,
+                                            size: 50,
+                                          ),
+                                          title: Text(
+                                            organization.name,
+                                            style: const TextStyle(
+                                              color: Color(0xFFFFFFFF),
+                                              fontSize: 21,
+                                              fontWeight: FontWeight.w600,
                                             ),
-                                          );
-                                        },
-                                      ),
-                                    );
-                                  },
-                                );
+                                          ),
+                                          onTap: () async {
+                                            Navigator.of(context).push(
+                                              MaterialPageRoute(
+                                                builder: (context) =>
+                                                    PendingOrganization(
+                                                        pendingOrg: organization),
+                                              ),
+                                            );
+                                          },
+                                        ),
+                                      );
+                                    },
+                                  );
+                                }
                               }
                             },
                           ),
-                          // ? const Center(
-                          //     child: Column(
-                          //       mainAxisAlignment: MainAxisAlignment.center,
-                          //       children: [
-                          //         Icon(
-                          //           Icons.celebration_rounded,
-                          //           size: 60,
-                          //           color: Color(0xFF23BE61),
-                          //         ),
-                          //         Text(
-                          //           textAlign: TextAlign.center,
-                          //           "HOORAY!",
-                          //           style: TextStyle(
-                          //             color: Color(0xFF23BE61),
-                          //             fontSize: 30,
-                          //             fontWeight: FontWeight.bold,
-                          //           ),
-                          //         ),
-                          //         Text(
-                          //           textAlign: TextAlign.center,
-                          //           "There are currently no pending requests.",
-                          //           style: TextStyle(
-                          //             color: Color(0xFF252525),
-                          //           ),
-                          //         ),
-                          //       ],
-                          //     ),
-                          //   )
                         ),
                       ),
                     ),
