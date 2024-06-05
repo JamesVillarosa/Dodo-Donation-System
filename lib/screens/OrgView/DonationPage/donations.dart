@@ -147,6 +147,7 @@ class _DonationPageStatusState extends State<DonationPageStatus> {
                     ],
                   ),
                 ),
+
                 Expanded(
                   child: Transform.translate(
                     offset: const Offset(0, -5),

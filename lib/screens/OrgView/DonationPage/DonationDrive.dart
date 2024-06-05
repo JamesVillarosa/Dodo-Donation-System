@@ -77,7 +77,7 @@ class _DonationDrivePageState extends State<DonationDrivePage> {
             const SizedBox(height: 30),
       
             Padding(
-              padding: const EdgeInsets.fromLTRB(35, 0, 0, 0),
+              padding: const EdgeInsets.fromLTRB(35, 0, 35, 0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
