@@ -21,4 +21,10 @@ class StorageProvider with ChangeNotifier {
     notifyListeners();
     return downloadURL;
   }
+
+  Future<String?> addDonationDriveImage(File file) async {
+    String? downloadURL = await storageApi.addDonationDriveImage(file);
+    notifyListeners();
+    return downloadURL;
+  }
 }

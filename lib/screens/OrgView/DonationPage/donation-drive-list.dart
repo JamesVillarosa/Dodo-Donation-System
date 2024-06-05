@@ -8,12 +8,14 @@ import 'package:cmsc_23_project/models/organization.dart';
 import 'package:cmsc_23_project/providers/donation_drive_provider.dart';
 import 'package:cmsc_23_project/providers/donation_provider.dart';
 import 'package:cmsc_23_project/providers/organization_provider.dart';
+import 'package:cmsc_23_project/providers/storage_provider.dart';
 import 'package:cmsc_23_project/providers/user_provider.dart';
 import 'package:cmsc_23_project/models/donation_model.dart';
 import 'package:cmsc_23_project/models/user_model.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 import 'donor_profile_dropoff.dart';
 import 'donor_profile_pickup.dart';
@@ -30,41 +32,6 @@ class DonationStatus extends StatefulWidget {
 }
 
 class _DonationStatusState extends State<DonationStatus> {
-  late File _file = File('/'); // Default initialization
-
-  void _updateFile(File newFile) {
-    setState(() {
-      _file = newFile;
-    });
-  }
-
-  void _triggerFileUpload() {
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return Center(
-          child: AlertDialog(
-            title: const Text('Upload Photo'),
-            content: SingleChildScrollView(
-              child: FileUploadButton(
-                fileUploaded: _file,
-                setFileUploaded: _updateFile,
-              ),
-            ),
-            actions: <Widget>[
-              TextButton(
-                child: const Text('Close'),
-                onPressed: () {
-                  Navigator.of(context).pop();
-                },
-              ),
-            ],
-          ),
-        );
-      },
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     DonationDrive? drive = context.watch<DonationDriveProvider>().donationDriveViewedByOrg;
@@ -94,9 +61,7 @@ class _DonationStatusState extends State<DonationStatus> {
                           ),
                         ),
                       ),
-
                       SizedBox(width: 80),
-
                       ElevatedButton(
                         onPressed: () {
                           // Show Add Donation dialog
@@ -114,11 +79,39 @@ class _DonationStatusState extends State<DonationStatus> {
                           padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
                         ),
                       ),
-
                       SizedBox(width: 10),
-
                       GestureDetector(
-                        onTap: _triggerFileUpload,  // on tap of the icon
+                        onTap: () async {
+                          final List<XFile> files = await ImagePicker().pickMultiImage();
+
+                          if (context.mounted) {
+                            showDialog(
+                              context: context,
+                              builder: (context) {
+                                return const AlertDialog(
+                                  title: Text('Adding photos to donation drive'),
+                                  content: Center(
+                                    child: CircularProgressIndicator(),
+                                  ),
+                                );
+                              },
+                            );
+                          }
+
+                          for (int i = 0; i < files.length; i++) {
+                            if (context.mounted) {
+                              String? imageUrl = await context.read<StorageProvider>().addDonationDriveImage(File(files[i].path));
+                              if (imageUrl != null) {
+                                drive!.photos.add(imageUrl);
+                              }
+                              await context.read<DonationDriveProvider>().editDonationDrive(drive!);
+                            }
+                          }
+
+                          if (context.mounted) {
+                            Navigator.pop(context);
+                          }
+                        }, // on tap of the icon
                         child: const Icon(
                           Icons.upload_file,
                           size: 35,

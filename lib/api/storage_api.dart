@@ -28,4 +28,16 @@ class StorageApi {
       return null;
     }
   }
+
+  Future<String?> addDonationDriveImage(File file) async {
+    final imageRef = storageRef.child('donationDrives/${file.uri.pathSegments.last}');
+    
+    try {
+      await imageRef.putFile(file);
+      final downloadUrl = await imageRef.getDownloadURL();
+      return downloadUrl;
+    } on FirebaseException {
+      return null;
+    }
+  }
 }
