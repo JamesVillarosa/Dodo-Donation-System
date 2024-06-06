@@ -52,7 +52,7 @@
     @override
     Widget build(BuildContext context) {
       NotificationService.configureFirebaseMessaging(context);
-      context.read<UserAuthProvider>().signOut();
+      //context.read<UserAuthProvider>().signOut();
       return MaterialApp(
         title: 'Project',
         initialRoute: '/',
