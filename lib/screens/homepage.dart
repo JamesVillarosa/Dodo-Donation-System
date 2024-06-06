@@ -49,33 +49,64 @@ class _HomePageState extends State<HomePage> {
   Scaffold displayScaffold(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      //TODO: change body to correct page depending on user type in firestore
       body: FutureBuilder(
-        future: context.read<UserProvider>().fetchUserInfo(FirebaseAuth.instance.currentUser!.email!),
+        future: context.watch<UserProvider>().fetchUserInfo(FirebaseAuth.instance.currentUser!.email!),
         builder: (BuildContext context, AsyncSnapshot<DocumentSnapshot> snapshot) {
           if (!snapshot.hasData) {
+            //HANDLE SIGN IN OF GOOGLE
+            if (FirebaseAuth.instance.currentUser!.providerData[0].providerId == 'google.com') {
+              context.read<UserProvider>().fetchUserById(FirebaseAuth.instance.currentUser!.uid).then((existingUser) {
+                print("CHECKING EXISTING USER");
+                if (!existingUser.exists) {
+                  print("USER DOES NOT EXIST");
+                  final googleUserData = FirebaseAuth.instance.currentUser!.providerData[0];
+                  final name = googleUserData.displayName!.split(' ');
+                  final number = googleUserData.phoneNumber?.toString() ?? '';
+                  final user = AppUser(
+                      id: FirebaseAuth.instance.currentUser!.uid,
+                      firstName: name.first,
+                      lastName: name.last,
+                      address: ['', ''],
+                      contactNumber: number,
+                      city: '',
+                      province: '',
+                      zipCode: '',
+                      userEmail: googleUserData.email!,
+                      userPassword: '',
+                      userType: 'donor');
+                  context.read<UserProvider>().addUser(user).then((value) => context.read<UserProvider>().fetchUsers());
+                } else {
+                  final userData = existingUser.data() as Map<String, dynamic>;
+                  final user = AppUser.fromJson(userData);
+                  debugPrint("THIS IS THE CURRENT USER: ${user.toJson()}");
+
+                  final passwordCredential = EmailAuthProvider.credential(email: user.userEmail, password: user.userPassword);
+                  FirebaseAuth.instance.currentUser!.linkWithCredential(passwordCredential);
+                }
+              });
+            }
+
             return const Center(
               child: CircularProgressIndicator(),
             );
           } else {
             // Access the user data
-              final userData = snapshot.data!.data();
-              // Ensure the user data includes a 'firstName' field
-              if (userData == null || !(userData as Map<String, dynamic>).containsKey('firstName')) {
-                return const Text('User not found');
-              }
+            final userData = snapshot.data!.data();
+            // Ensure the user data includes a 'firstName' field
+            if (userData == null || !(userData as Map<String, dynamic>).containsKey('firstName')) {
+              return const Text('User not found');
+            }
 
-              // Create the user object
-              final AppUser user = AppUser.fromJson(Map<String, dynamic>.from(userData as Map<String, dynamic>)
-              ..addAll({'id': snapshot.data!.id}));
-              
-              if (user.userType == 'donor') {
-                return const DonorNavigationPage();
-              } else if (user.userType == 'organization') {
-                return const OrgNavigationpage();
-              } else {
-                return const AdminNavigationBar();
-              }
+            // Create the user object
+            final AppUser user = AppUser.fromJson(Map<String, dynamic>.from(userData as Map<String, dynamic>)..addAll({'id': snapshot.data!.id}));
+
+            if (user.userType == 'donor') {
+              return const DonorNavigationPage();
+            } else if (user.userType == 'organization') {
+              return const OrgNavigationpage();
+            } else {
+              return const AdminNavigationBar();
+            }
           }
         },
       ),

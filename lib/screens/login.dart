@@ -100,32 +100,7 @@ class _LoginPageState extends State<LoginPage> {
       padding: const EdgeInsets.symmetric(vertical: 16.0),
       child: ElevatedButton(
         onPressed: () async {
-          UserCredential? credential = await context.read<UserAuthProvider>().signInWithGoogle();
-          final existingUser = await context.read<UserProvider>().fetchUserById(credential!.user!.uid);
-          if (!existingUser.exists) {
-            final googleUserData = credential!.user!.providerData[0];
-            final name = googleUserData.displayName!.split(' ');
-            final user = AppUser(
-                firstName: name.first,
-                lastName: name.last,
-                address: ['', ''],
-                contactNumber: googleUserData.phoneNumber!,
-                city: '',
-                province: '',
-                zipCode: '',
-                userEmail: googleUserData.email!,
-                userPassword: '',
-                userType: 'donor');
-            context.read<UserProvider>().addUser(user);
-            return;
-          }
-
-          final userData = existingUser.data() as Map<String, dynamic>;
-          final user = AppUser.fromJson(userData);
-          debugPrint("THIS IS THE CURRENT USER: ${user.toJson()}");
-
-          final passwordCredential = EmailAuthProvider.credential(email: user.userEmail, password: user.userPassword);
-          await FirebaseAuth.instance.currentUser!.linkWithCredential(passwordCredential);
+          await context.read<UserAuthProvider>().signInWithGoogle();
         },
         style: ElevatedButton.styleFrom(
           // styling the button
