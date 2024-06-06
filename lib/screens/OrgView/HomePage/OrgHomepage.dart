@@ -332,7 +332,7 @@ class _DonationCardState extends State<DonationCard> {
                             .read<DonationDriveProvider>()
                             .editDonationDrive(widget.drive);
                       },
-                      activeColor: Colors.green,
+                      activeColor: const Color(0xFF23BE61),
                     ),
                     IconButton(
                       onPressed: () async {
@@ -341,8 +341,9 @@ class _DonationCardState extends State<DonationCard> {
                             .deleteDonationDrive(widget.drive);
                       },
                       icon: const Icon(
-                        Icons.delete_sweep,
-                        color: Colors.red,
+                        IconData(0xe517, fontFamily: 'MaterialIcons'),
+                        color: Color(0xFF931A25),
+                        size: 30,
                       ),
                     ),
                   ],
